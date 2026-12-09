@@ -51,7 +51,7 @@ import com.invoicepdfs.JSON;
 /**
  * WebhookDeliveryOut
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-09T00:00:42.844117029Z[Etc/UTC]", comments = "Generator version: 7.7.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-09T04:28:19.583431294Z[Etc/UTC]", comments = "Generator version: 7.7.0")
 public class WebhookDeliveryOut {
   public static final String SERIALIZED_NAME_ID = "id";
   @SerializedName(SERIALIZED_NAME_ID)
