@@ -52,7 +52,7 @@ import com.invoicepdfs.JSON;
 /**
  * BatchItemInput
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-08T23:48:14.246023554Z[Etc/UTC]", comments = "Generator version: 7.7.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-09T00:00:42.844117029Z[Etc/UTC]", comments = "Generator version: 7.7.0")
 public class BatchItemInput {
   public static final String SERIALIZED_NAME_EXTERNAL_ID = "external_id";
   @SerializedName(SERIALIZED_NAME_EXTERNAL_ID)
