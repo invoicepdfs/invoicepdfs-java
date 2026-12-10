@@ -49,7 +49,7 @@ import com.invoicepdfs.JSON;
 /**
  * NumberingSequenceCreateRequest
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-09T18:59:23.715138220Z[Etc/UTC]", comments = "Generator version: 7.7.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-10T07:59:49.566496098Z[Etc/UTC]", comments = "Generator version: 7.7.0")
 public class NumberingSequenceCreateRequest {
   public static final String SERIALIZED_NAME_NAME = "name";
   @SerializedName(SERIALIZED_NAME_NAME)
