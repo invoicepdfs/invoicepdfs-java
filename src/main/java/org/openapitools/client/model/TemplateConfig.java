@@ -1,6 +1,6 @@
 /*
  * InvoicePDFs
- * InvoicePDFs turns a JSON document into a polished PDF — invoices, credit notes, quotes, receipts, proformas, purchase orders and delivery notes. The API validates your data, computes totals correctly (tax, discounts, shipping), and returns a downloadable, professional PDF.  This package is the official client for the InvoicePDFs API, generated from the OpenAPI specification.  Documentation: https://invoicepdfs.com
+ * Invoices, quotes, receipts, purchase orders and other commercial documents as PDFs and e-invoices. Two deterministic steps, with no AI compute in either: your JSON becomes a correct document (totals, tax and discounts in Decimal, never floats), and that document is rendered as a PDF or an EN 16931 e-invoice (Factur-X, Peppol, XRechnung). Same JSON in, same totals and same document out, every time, without spending model tokens.  This package is the official client for the InvoicePDFs API, generated from the OpenAPI specification.  Documentation: https://invoicepdfs.com
  *
  * The version of the OpenAPI document: 0.3.0
  * 
@@ -50,7 +50,7 @@ import com.invoicepdfs.JSON;
 /**
  * What a custom template is: a built-in design plus the brand to render it in.  A custom template is not a design of its own — it names one of the built-ins in &#x60;&#x60;base_template_id&#x60;&#x60; and carries the values below, which are the same ones &#x60;&#x60;data.branding&#x60;&#x60; carries. They are applied *underneath* a request&#39;s own branding, so a document that states a colour still wins and one template can serve several brands.  Typed rather than the free-form object it used to be: nothing read that object, so every key in it was equally correct and a caller could keep sending &#x60;&#x60;primary_colour&#x60;&#x60; forever without a word back. Unset here means \&quot;the template has no opinion\&quot; — unlike &#x60;&#x60;Branding&#x60;&#x60;, whose every field has a non-empty default and so cannot say that.
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-10T07:59:49.566496098Z[Etc/UTC]", comments = "Generator version: 7.7.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-12T03:30:15.677789496Z[Etc/UTC]", comments = "Generator version: 7.7.0")
 public class TemplateConfig {
   public static final String SERIALIZED_NAME_PRIMARY_COLOR = "primary_color";
   @SerializedName(SERIALIZED_NAME_PRIMARY_COLOR)

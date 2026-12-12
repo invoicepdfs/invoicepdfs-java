@@ -1,6 +1,6 @@
 /*
  * InvoicePDFs
- * InvoicePDFs turns a JSON document into a polished PDF — invoices, credit notes, quotes, receipts, proformas, purchase orders and delivery notes. The API validates your data, computes totals correctly (tax, discounts, shipping), and returns a downloadable, professional PDF.  This package is the official client for the InvoicePDFs API, generated from the OpenAPI specification.  Documentation: https://invoicepdfs.com
+ * Invoices, quotes, receipts, purchase orders and other commercial documents as PDFs and e-invoices. Two deterministic steps, with no AI compute in either: your JSON becomes a correct document (totals, tax and discounts in Decimal, never floats), and that document is rendered as a PDF or an EN 16931 e-invoice (Factur-X, Peppol, XRechnung). Same JSON in, same totals and same document out, every time, without spending model tokens.  This package is the official client for the InvoicePDFs API, generated from the OpenAPI specification.  Documentation: https://invoicepdfs.com
  *
  * The version of the OpenAPI document: 0.3.0
  * 
@@ -52,7 +52,7 @@ import com.invoicepdfs.JSON;
 /**
  * Why a render failed, in the same shape the synchronous path returns.  A synchronous render of a document EN 16931 would reject answers &#x60;422 compliance_failed&#x60; with every violation at once — a list of fields to go and fill in. A queued render has to be able to say the same thing: the caller who chose &#x60;async&#x60; did not choose a worse answer.
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-10T07:59:49.566496098Z[Etc/UTC]", comments = "Generator version: 7.7.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-12T03:30:15.677789496Z[Etc/UTC]", comments = "Generator version: 7.7.0")
 public class RenderFailureOut {
   public static final String SERIALIZED_NAME_CODE = "code";
   @SerializedName(SERIALIZED_NAME_CODE)

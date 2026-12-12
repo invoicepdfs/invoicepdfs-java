@@ -1,6 +1,6 @@
 /*
  * InvoicePDFs
- * InvoicePDFs turns a JSON document into a polished PDF — invoices, credit notes, quotes, receipts, proformas, purchase orders and delivery notes. The API validates your data, computes totals correctly (tax, discounts, shipping), and returns a downloadable, professional PDF.  This package is the official client for the InvoicePDFs API, generated from the OpenAPI specification.  Documentation: https://invoicepdfs.com
+ * Invoices, quotes, receipts, purchase orders and other commercial documents as PDFs and e-invoices. Two deterministic steps, with no AI compute in either: your JSON becomes a correct document (totals, tax and discounts in Decimal, never floats), and that document is rendered as a PDF or an EN 16931 e-invoice (Factur-X, Peppol, XRechnung). Same JSON in, same totals and same document out, every time, without spending model tokens.  This package is the official client for the InvoicePDFs API, generated from the OpenAPI specification.  Documentation: https://invoicepdfs.com
  *
  * The version of the OpenAPI document: 0.3.0
  * 
@@ -52,7 +52,7 @@ import com.invoicepdfs.JSON;
 /**
  * What this PDF was held to, for a render that carries embedded XML.  Absent on a plain &#x60;pdf&#x60;: no ruleset was applied, so there is no claim to report. A render that was produced at all satisfied every fatal rule that ran — the render is refused otherwise — so the useful questions are which rules those were, and whether all of them ran.
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-10T07:59:49.566496098Z[Etc/UTC]", comments = "Generator version: 7.7.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-12T03:30:15.677789496Z[Etc/UTC]", comments = "Generator version: 7.7.0")
 public class RenderComplianceOut {
   public static final String SERIALIZED_NAME_PROFILE = "profile";
   @SerializedName(SERIALIZED_NAME_PROFILE)
