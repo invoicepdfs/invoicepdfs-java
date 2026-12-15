@@ -50,7 +50,7 @@ import com.invoicepdfs.JSON;
 /**
  * TemplateVersionCreateRequest
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-12T20:39:13.571050301Z[Etc/UTC]", comments = "Generator version: 7.7.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-15T05:32:09.387641081Z[Etc/UTC]", comments = "Generator version: 7.7.0")
 public class TemplateVersionCreateRequest {
   public static final String SERIALIZED_NAME_LABEL = "label";
   @SerializedName(SERIALIZED_NAME_LABEL)
