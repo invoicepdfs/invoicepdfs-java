@@ -36,7 +36,7 @@ public class Example {
     HTTPBearer.setBearerToken("BEARER TOKEN");
 
     AuditLogApi apiInstance = new AuditLogApi(defaultClient);
-    String auditEventId = "auditEventId_example"; // String | 
+    String auditEventId = "auditEventId_example"; // String | The audit event's `id`, from the audit event list.
     try {
       AuditEventResponse result = apiInstance.getAuditEvent(auditEventId);
       System.out.println(result);
@@ -55,7 +55,7 @@ public class Example {
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **auditEventId** | **String**|  | |
+| **auditEventId** | **String**| The audit event&#39;s &#x60;id&#x60;, from the audit event list. | |
 
 ### Return type
 
@@ -104,11 +104,11 @@ public class Example {
     HTTPBearer.setBearerToken("BEARER TOKEN");
 
     AuditLogApi apiInstance = new AuditLogApi(defaultClient);
-    Integer limit = 50; // Integer | 
-    String cursor = "cursor_example"; // String | 
-    String action = "action_example"; // String | 
-    String resourceType = "resourceType_example"; // String | 
-    String resourceId = "resourceId_example"; // String | 
+    Integer limit = 50; // Integer | How many items to return in this page. Fewer come back on the last page.
+    String cursor = "cursor_example"; // String | Where the page starts: the `pagination.next_cursor` from the previous page's response. Omit it for the first page; when `pagination.has_more` is false there are no more pages.
+    String action = "action_example"; // String | Only events with this action, such as `customer.created` or `api_key.revoked`.
+    String resourceType = "resourceType_example"; // String | Only events about this kind of object, such as `customer`.
+    String resourceId = "resourceId_example"; // String | Only events about the object with this `id`.
     try {
       AuditEventsListResponse result = apiInstance.listAuditEvents(limit, cursor, action, resourceType, resourceId);
       System.out.println(result);
@@ -127,11 +127,11 @@ public class Example {
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **limit** | **Integer**|  | [optional] [default to 50] |
-| **cursor** | **String**|  | [optional] |
-| **action** | **String**|  | [optional] |
-| **resourceType** | **String**|  | [optional] |
-| **resourceId** | **String**|  | [optional] |
+| **limit** | **Integer**| How many items to return in this page. Fewer come back on the last page. | [optional] [default to 50] |
+| **cursor** | **String**| Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages. | [optional] |
+| **action** | **String**| Only events with this action, such as &#x60;customer.created&#x60; or &#x60;api_key.revoked&#x60;. | [optional] |
+| **resourceType** | **String**| Only events about this kind of object, such as &#x60;customer&#x60;. | [optional] |
+| **resourceId** | **String**| Only events about the object with this &#x60;id&#x60;. | [optional] |
 
 ### Return type
 

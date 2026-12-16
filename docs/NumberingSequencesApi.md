@@ -41,7 +41,7 @@ public class Example {
     HTTPBearer.setBearerToken("BEARER TOKEN");
 
     NumberingSequencesApi apiInstance = new NumberingSequencesApi(defaultClient);
-    String sequenceId = "sequenceId_example"; // String | 
+    String sequenceId = "sequenceId_example"; // String | The numbering sequence's `id`, as returned when it was created or listed.
     try {
       NumberingNextResponse result = apiInstance.consumeSequenceNumber(sequenceId);
       System.out.println(result);
@@ -60,7 +60,7 @@ public class Example {
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **sequenceId** | **String**|  | |
+| **sequenceId** | **String**| The numbering sequence&#39;s &#x60;id&#x60;, as returned when it was created or listed. | |
 
 ### Return type
 
@@ -177,7 +177,7 @@ public class Example {
     HTTPBearer.setBearerToken("BEARER TOKEN");
 
     NumberingSequencesApi apiInstance = new NumberingSequencesApi(defaultClient);
-    String sequenceId = "sequenceId_example"; // String | 
+    String sequenceId = "sequenceId_example"; // String | The numbering sequence's `id`, as returned when it was created or listed.
     try {
       SimpleBoolResponse result = apiInstance.deleteSequence(sequenceId);
       System.out.println(result);
@@ -196,7 +196,7 @@ public class Example {
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **sequenceId** | **String**|  | |
+| **sequenceId** | **String**| The numbering sequence&#39;s &#x60;id&#x60;, as returned when it was created or listed. | |
 
 ### Return type
 
@@ -245,7 +245,7 @@ public class Example {
     HTTPBearer.setBearerToken("BEARER TOKEN");
 
     NumberingSequencesApi apiInstance = new NumberingSequencesApi(defaultClient);
-    String sequenceId = "sequenceId_example"; // String | 
+    String sequenceId = "sequenceId_example"; // String | The numbering sequence's `id`, as returned when it was created or listed.
     try {
       NumberingSequenceResponse result = apiInstance.getSequence(sequenceId);
       System.out.println(result);
@@ -264,7 +264,7 @@ public class Example {
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **sequenceId** | **String**|  | |
+| **sequenceId** | **String**| The numbering sequence&#39;s &#x60;id&#x60;, as returned when it was created or listed. | |
 
 ### Return type
 
@@ -313,8 +313,8 @@ public class Example {
     HTTPBearer.setBearerToken("BEARER TOKEN");
 
     NumberingSequencesApi apiInstance = new NumberingSequencesApi(defaultClient);
-    Integer limit = 50; // Integer | 
-    String cursor = "cursor_example"; // String | 
+    Integer limit = 50; // Integer | How many items to return in this page. Fewer come back on the last page.
+    String cursor = "cursor_example"; // String | Where the page starts: the `pagination.next_cursor` from the previous page's response. Omit it for the first page; when `pagination.has_more` is false there are no more pages.
     try {
       NumberingSequencesListResponse result = apiInstance.listSequences(limit, cursor);
       System.out.println(result);
@@ -333,8 +333,8 @@ public class Example {
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **limit** | **Integer**|  | [optional] [default to 50] |
-| **cursor** | **String**|  | [optional] |
+| **limit** | **Integer**| How many items to return in this page. Fewer come back on the last page. | [optional] [default to 50] |
+| **cursor** | **String**| Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages. | [optional] |
 
 ### Return type
 
@@ -383,7 +383,7 @@ public class Example {
     HTTPBearer.setBearerToken("BEARER TOKEN");
 
     NumberingSequencesApi apiInstance = new NumberingSequencesApi(defaultClient);
-    String sequenceId = "sequenceId_example"; // String | 
+    String sequenceId = "sequenceId_example"; // String | The numbering sequence's `id`, as returned when it was created or listed.
     try {
       NumberingSequencePreviewResponse result = apiInstance.previewSequence(sequenceId);
       System.out.println(result);
@@ -402,7 +402,7 @@ public class Example {
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **sequenceId** | **String**|  | |
+| **sequenceId** | **String**| The numbering sequence&#39;s &#x60;id&#x60;, as returned when it was created or listed. | |
 
 ### Return type
 
@@ -451,7 +451,7 @@ public class Example {
     HTTPBearer.setBearerToken("BEARER TOKEN");
 
     NumberingSequencesApi apiInstance = new NumberingSequencesApi(defaultClient);
-    String sequenceId = "sequenceId_example"; // String | 
+    String sequenceId = "sequenceId_example"; // String | The numbering sequence's `id`, as returned when it was created or listed.
     NumberingSequencePatchRequest numberingSequencePatchRequest = new NumberingSequencePatchRequest(); // NumberingSequencePatchRequest | 
     try {
       NumberingSequenceResponse result = apiInstance.updateSequence(sequenceId, numberingSequencePatchRequest);
@@ -471,7 +471,7 @@ public class Example {
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **sequenceId** | **String**|  | |
+| **sequenceId** | **String**| The numbering sequence&#39;s &#x60;id&#x60;, as returned when it was created or listed. | |
 | **numberingSequencePatchRequest** | [**NumberingSequencePatchRequest**](NumberingSequencePatchRequest.md)|  | |
 
 ### Return type

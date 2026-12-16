@@ -76,7 +76,7 @@ public class ComplianceApi {
 
     /**
      * Build call for downloadDocumentXml
-     * @param documentId  (required)
+     * @param documentId The document&#39;s &#x60;id&#x60;, as returned when it was created or listed. (required)
      * @param profile Which ruleset to write this against. No default: a document valid under one can be rejected by another, so the choice is the request. (required)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
@@ -157,7 +157,7 @@ public class ComplianceApi {
     /**
      * Download Document Xml
      * The e-invoicing XML for a document already stored here.  Reads &#x60;data_json&#x60; directly rather than going through the render path&#39;s reconstruction: the status, the logo and the source document&#39;s number are all attached there for the *PDF*, and none of them belong in the XML. The credit note&#39;s BG-3 reference is already in the stored payload, resolved when the document was written.
-     * @param documentId  (required)
+     * @param documentId The document&#39;s &#x60;id&#x60;, as returned when it was created or listed. (required)
      * @param profile Which ruleset to write this against. No default: a document valid under one can be rejected by another, so the choice is the request. (required)
      * @return String
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -176,7 +176,7 @@ public class ComplianceApi {
     /**
      * Download Document Xml
      * The e-invoicing XML for a document already stored here.  Reads &#x60;data_json&#x60; directly rather than going through the render path&#39;s reconstruction: the status, the logo and the source document&#39;s number are all attached there for the *PDF*, and none of them belong in the XML. The credit note&#39;s BG-3 reference is already in the stored payload, resolved when the document was written.
-     * @param documentId  (required)
+     * @param documentId The document&#39;s &#x60;id&#x60;, as returned when it was created or listed. (required)
      * @param profile Which ruleset to write this against. No default: a document valid under one can be rejected by another, so the choice is the request. (required)
      * @return ApiResponse&lt;String&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -196,7 +196,7 @@ public class ComplianceApi {
     /**
      * Download Document Xml (asynchronously)
      * The e-invoicing XML for a document already stored here.  Reads &#x60;data_json&#x60; directly rather than going through the render path&#39;s reconstruction: the status, the logo and the source document&#39;s number are all attached there for the *PDF*, and none of them belong in the XML. The credit note&#39;s BG-3 reference is already in the stored payload, resolved when the document was written.
-     * @param documentId  (required)
+     * @param documentId The document&#39;s &#x60;id&#x60;, as returned when it was created or listed. (required)
      * @param profile Which ruleset to write this against. No default: a document valid under one can be rejected by another, so the choice is the request. (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -287,7 +287,7 @@ public class ComplianceApi {
 
     /**
      * Render Document Xml
-     * The e-invoicing XML for a document, without storing anything.  Takes the same body as &#x60;/validate-compliance&#x60;, and the pairing is the point: check first, then take the XML once it passes. Nothing here validates against the ruleset — a document missing mandatory fields serialises to XML missing those elements, which is a more useful artefact to look at than a refusal, and &#x60;/validate-compliance&#x60; is where the refusal belongs.  The syntax is not a parameter. It follows from the profile, because a profile already is a syntax plus a ruleset, and asking a caller for both is asking them to know that Peppol means UBL.
+     * Produce the e-invoicing XML for a document supplied inline, storing nothing.  Use it to get the file to send through a Peppol access point or to a German public buyer. Takes the same body as &#x60;validate_compliance&#x60;, and the pairing is the point: check there first, then take the XML once it passes. Nothing here checks the ruleset — a document missing mandatory fields serializes to XML missing those elements, so this does not tell you the file will be accepted. For a document stored here, use &#x60;download_document_xml&#x60;.  The syntax follows from &#x60;profile&#x60; — UBL for Peppol BIS and &#x60;xrechnung_ubl&#x60;, CII for Factur-X and &#x60;xrechnung_cii&#x60; — so it is not a separate input.  Returns the XML itself (&#x60;application/xml&#x60;), named after the document number and profile. A 422 explains a refusal: an unknown &#x60;profile&#x60;, a &#x60;document_type&#x60; with no e-invoice form (invoices and credit notes have one), a document that states no &#x60;tax_scheme&#x60;, or invalid arithmetic.
      * @param documentComplianceRequest  (required)
      * @return String
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -305,7 +305,7 @@ public class ComplianceApi {
 
     /**
      * Render Document Xml
-     * The e-invoicing XML for a document, without storing anything.  Takes the same body as &#x60;/validate-compliance&#x60;, and the pairing is the point: check first, then take the XML once it passes. Nothing here validates against the ruleset — a document missing mandatory fields serialises to XML missing those elements, which is a more useful artefact to look at than a refusal, and &#x60;/validate-compliance&#x60; is where the refusal belongs.  The syntax is not a parameter. It follows from the profile, because a profile already is a syntax plus a ruleset, and asking a caller for both is asking them to know that Peppol means UBL.
+     * Produce the e-invoicing XML for a document supplied inline, storing nothing.  Use it to get the file to send through a Peppol access point or to a German public buyer. Takes the same body as &#x60;validate_compliance&#x60;, and the pairing is the point: check there first, then take the XML once it passes. Nothing here checks the ruleset — a document missing mandatory fields serializes to XML missing those elements, so this does not tell you the file will be accepted. For a document stored here, use &#x60;download_document_xml&#x60;.  The syntax follows from &#x60;profile&#x60; — UBL for Peppol BIS and &#x60;xrechnung_ubl&#x60;, CII for Factur-X and &#x60;xrechnung_cii&#x60; — so it is not a separate input.  Returns the XML itself (&#x60;application/xml&#x60;), named after the document number and profile. A 422 explains a refusal: an unknown &#x60;profile&#x60;, a &#x60;document_type&#x60; with no e-invoice form (invoices and credit notes have one), a document that states no &#x60;tax_scheme&#x60;, or invalid arithmetic.
      * @param documentComplianceRequest  (required)
      * @return ApiResponse&lt;String&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -324,7 +324,7 @@ public class ComplianceApi {
 
     /**
      * Render Document Xml (asynchronously)
-     * The e-invoicing XML for a document, without storing anything.  Takes the same body as &#x60;/validate-compliance&#x60;, and the pairing is the point: check first, then take the XML once it passes. Nothing here validates against the ruleset — a document missing mandatory fields serialises to XML missing those elements, which is a more useful artefact to look at than a refusal, and &#x60;/validate-compliance&#x60; is where the refusal belongs.  The syntax is not a parameter. It follows from the profile, because a profile already is a syntax plus a ruleset, and asking a caller for both is asking them to know that Peppol means UBL.
+     * Produce the e-invoicing XML for a document supplied inline, storing nothing.  Use it to get the file to send through a Peppol access point or to a German public buyer. Takes the same body as &#x60;validate_compliance&#x60;, and the pairing is the point: check there first, then take the XML once it passes. Nothing here checks the ruleset — a document missing mandatory fields serializes to XML missing those elements, so this does not tell you the file will be accepted. For a document stored here, use &#x60;download_document_xml&#x60;.  The syntax follows from &#x60;profile&#x60; — UBL for Peppol BIS and &#x60;xrechnung_ubl&#x60;, CII for Factur-X and &#x60;xrechnung_cii&#x60; — so it is not a separate input.  Returns the XML itself (&#x60;application/xml&#x60;), named after the document number and profile. A 422 explains a refusal: an unknown &#x60;profile&#x60;, a &#x60;document_type&#x60; with no e-invoice form (invoices and credit notes have one), a document that states no &#x60;tax_scheme&#x60;, or invalid arithmetic.
      * @param documentComplianceRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -414,7 +414,7 @@ public class ComplianceApi {
 
     /**
      * Validate Compliance
-     * Check a document against an e-invoicing ruleset without rendering it.  Costs no renders: nothing is stored and no PDF is produced, so a caller can check every invoice they are about to send rather than discovering the problem from a rejection weeks later.  Two tiers run, and both are reported. The mandatory-field check names a field of the request you can go and change. Schematron then serializes the document and runs the **published rules at a pinned version** over the result — the same artefacts an access point runs — so a finding here quotes the rule id a rejection notice would quote.  Read &#x60;valid&#x60; together with &#x60;fully_checked&#x60;: &#x60;valid&#x60; says nothing fatal was found, and &#x60;rulesets&#x60; says what actually ran to find it.
+     * Check a document against an e-invoicing ruleset, without rendering or storing it.  Use it before sending an e-invoice — Peppol, XRechnung, Factur-X — and before &#x60;render_document&#x60; with &#x60;format: facturx_pdf&#x60;, which refuses a document that fails. It costs no render and stores nothing, so check every document. Takes the same body as &#x60;render_document_xml&#x60;, which produces the XML once this passes. For structure only, &#x60;validate_document&#x60; is cheaper.  Two tiers run. The mandatory-field check names a field of the request to change; Schematron then serializes the document and runs the published rules at the version in &#x60;ruleset_version&#x60; — the artefacts an access point runs — so a finding quotes the rule id a rejection notice would quote.  Returns &#x60;data&#x60;: &#x60;valid&#x60; (nothing fatal found), &#x60;fully_checked&#x60; (every ruleset ran), &#x60;rulesets&#x60; (what ran), &#x60;in_scope&#x60;, and &#x60;violations&#x60;, each with &#x60;rule&#x60;, &#x60;path&#x60;, &#x60;message&#x60;, &#x60;severity&#x60; and &#x60;ruleset&#x60;; warnings do not make a document invalid. An unknown &#x60;profile&#x60; is a 422 listing the valid ones, as is a body whose arithmetic is invalid.
      * @param documentComplianceRequest  (required)
      * @return DocumentComplianceResponse
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -432,7 +432,7 @@ public class ComplianceApi {
 
     /**
      * Validate Compliance
-     * Check a document against an e-invoicing ruleset without rendering it.  Costs no renders: nothing is stored and no PDF is produced, so a caller can check every invoice they are about to send rather than discovering the problem from a rejection weeks later.  Two tiers run, and both are reported. The mandatory-field check names a field of the request you can go and change. Schematron then serializes the document and runs the **published rules at a pinned version** over the result — the same artefacts an access point runs — so a finding here quotes the rule id a rejection notice would quote.  Read &#x60;valid&#x60; together with &#x60;fully_checked&#x60;: &#x60;valid&#x60; says nothing fatal was found, and &#x60;rulesets&#x60; says what actually ran to find it.
+     * Check a document against an e-invoicing ruleset, without rendering or storing it.  Use it before sending an e-invoice — Peppol, XRechnung, Factur-X — and before &#x60;render_document&#x60; with &#x60;format: facturx_pdf&#x60;, which refuses a document that fails. It costs no render and stores nothing, so check every document. Takes the same body as &#x60;render_document_xml&#x60;, which produces the XML once this passes. For structure only, &#x60;validate_document&#x60; is cheaper.  Two tiers run. The mandatory-field check names a field of the request to change; Schematron then serializes the document and runs the published rules at the version in &#x60;ruleset_version&#x60; — the artefacts an access point runs — so a finding quotes the rule id a rejection notice would quote.  Returns &#x60;data&#x60;: &#x60;valid&#x60; (nothing fatal found), &#x60;fully_checked&#x60; (every ruleset ran), &#x60;rulesets&#x60; (what ran), &#x60;in_scope&#x60;, and &#x60;violations&#x60;, each with &#x60;rule&#x60;, &#x60;path&#x60;, &#x60;message&#x60;, &#x60;severity&#x60; and &#x60;ruleset&#x60;; warnings do not make a document invalid. An unknown &#x60;profile&#x60; is a 422 listing the valid ones, as is a body whose arithmetic is invalid.
      * @param documentComplianceRequest  (required)
      * @return ApiResponse&lt;DocumentComplianceResponse&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -451,7 +451,7 @@ public class ComplianceApi {
 
     /**
      * Validate Compliance (asynchronously)
-     * Check a document against an e-invoicing ruleset without rendering it.  Costs no renders: nothing is stored and no PDF is produced, so a caller can check every invoice they are about to send rather than discovering the problem from a rejection weeks later.  Two tiers run, and both are reported. The mandatory-field check names a field of the request you can go and change. Schematron then serializes the document and runs the **published rules at a pinned version** over the result — the same artefacts an access point runs — so a finding here quotes the rule id a rejection notice would quote.  Read &#x60;valid&#x60; together with &#x60;fully_checked&#x60;: &#x60;valid&#x60; says nothing fatal was found, and &#x60;rulesets&#x60; says what actually ran to find it.
+     * Check a document against an e-invoicing ruleset, without rendering or storing it.  Use it before sending an e-invoice — Peppol, XRechnung, Factur-X — and before &#x60;render_document&#x60; with &#x60;format: facturx_pdf&#x60;, which refuses a document that fails. It costs no render and stores nothing, so check every document. Takes the same body as &#x60;render_document_xml&#x60;, which produces the XML once this passes. For structure only, &#x60;validate_document&#x60; is cheaper.  Two tiers run. The mandatory-field check names a field of the request to change; Schematron then serializes the document and runs the published rules at the version in &#x60;ruleset_version&#x60; — the artefacts an access point runs — so a finding quotes the rule id a rejection notice would quote.  Returns &#x60;data&#x60;: &#x60;valid&#x60; (nothing fatal found), &#x60;fully_checked&#x60; (every ruleset ran), &#x60;rulesets&#x60; (what ran), &#x60;in_scope&#x60;, and &#x60;violations&#x60;, each with &#x60;rule&#x60;, &#x60;path&#x60;, &#x60;message&#x60;, &#x60;severity&#x60; and &#x60;ruleset&#x60;; warnings do not make a document invalid. An unknown &#x60;profile&#x60; is a 422 listing the valid ones, as is a body whose arithmetic is invalid.
      * @param documentComplianceRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call

@@ -50,7 +50,7 @@ import com.invoicepdfs.JSON;
 /**
  * DocumentTemplateRef
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-16T17:44:47.139324387Z[Etc/UTC]", comments = "Generator version: 7.7.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-16T19:37:35.041114323Z[Etc/UTC]", comments = "Generator version: 7.7.0")
 public class DocumentTemplateRef {
   public static final String SERIALIZED_NAME_ID = "id";
   @SerializedName(SERIALIZED_NAME_ID)
@@ -69,7 +69,7 @@ public class DocumentTemplateRef {
   }
 
   /**
-   * Get id
+   * Which design to print with: a built-in template such as &#x60;tpl_modern&#x60; or &#x60;tpl_classic&#x60;, or the &#x60;id&#x60; of a custom template.
    * @return id
    */
   @javax.annotation.Nonnull

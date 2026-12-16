@@ -108,7 +108,7 @@ public class Example {
     HTTPBearer.setBearerToken("BEARER TOKEN");
 
     ApiKeysApi apiInstance = new ApiKeysApi(defaultClient);
-    String apiKeyId = "apiKeyId_example"; // String | 
+    String apiKeyId = "apiKeyId_example"; // String | The API key's `id` — not the secret key itself — as returned when it was created or listed.
     try {
       ApiKeyDetailResponse result = apiInstance.getApiKey(apiKeyId);
       System.out.println(result);
@@ -127,7 +127,7 @@ public class Example {
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **apiKeyId** | **String**|  | |
+| **apiKeyId** | **String**| The API key&#39;s &#x60;id&#x60; — not the secret key itself — as returned when it was created or listed. | |
 
 ### Return type
 
@@ -239,7 +239,7 @@ public class Example {
     HTTPBearer.setBearerToken("BEARER TOKEN");
 
     ApiKeysApi apiInstance = new ApiKeysApi(defaultClient);
-    String apiKeyId = "apiKeyId_example"; // String | 
+    String apiKeyId = "apiKeyId_example"; // String | The API key's `id` — not the secret key itself — as returned when it was created or listed.
     try {
       ApiKeyRevokeResponse result = apiInstance.revokeApiKey(apiKeyId);
       System.out.println(result);
@@ -258,7 +258,7 @@ public class Example {
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **apiKeyId** | **String**|  | |
+| **apiKeyId** | **String**| The API key&#39;s &#x60;id&#x60; — not the secret key itself — as returned when it was created or listed. | |
 
 ### Return type
 
@@ -307,7 +307,7 @@ public class Example {
     HTTPBearer.setBearerToken("BEARER TOKEN");
 
     ApiKeysApi apiInstance = new ApiKeysApi(defaultClient);
-    String apiKeyId = "apiKeyId_example"; // String | 
+    String apiKeyId = "apiKeyId_example"; // String | The API key's `id` — not the secret key itself — as returned when it was created or listed.
     try {
       ApiKeyRotateResponse result = apiInstance.rotateApiKey(apiKeyId);
       System.out.println(result);
@@ -326,7 +326,7 @@ public class Example {
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **apiKeyId** | **String**|  | |
+| **apiKeyId** | **String**| The API key&#39;s &#x60;id&#x60; — not the secret key itself — as returned when it was created or listed. | |
 
 ### Return type
 
@@ -375,7 +375,7 @@ public class Example {
     HTTPBearer.setBearerToken("BEARER TOKEN");
 
     ApiKeysApi apiInstance = new ApiKeysApi(defaultClient);
-    String apiKeyId = "apiKeyId_example"; // String | 
+    String apiKeyId = "apiKeyId_example"; // String | The API key's `id` — not the secret key itself — as returned when it was created or listed.
     ApiKeyPatchRequest apiKeyPatchRequest = new ApiKeyPatchRequest(); // ApiKeyPatchRequest | 
     try {
       ApiKeyDetailResponse result = apiInstance.updateApiKey(apiKeyId, apiKeyPatchRequest);
@@ -395,7 +395,7 @@ public class Example {
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **apiKeyId** | **String**|  | |
+| **apiKeyId** | **String**| The API key&#39;s &#x60;id&#x60; — not the secret key itself — as returned when it was created or listed. | |
 | **apiKeyPatchRequest** | [**ApiKeyPatchRequest**](ApiKeyPatchRequest.md)|  | |
 
 ### Return type

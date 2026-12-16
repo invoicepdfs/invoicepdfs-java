@@ -49,10 +49,10 @@ import com.invoicepdfs.JSON;
 /**
  * DocumentOutputOptions
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-16T17:44:47.139324387Z[Etc/UTC]", comments = "Generator version: 7.7.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-16T19:37:35.041114323Z[Etc/UTC]", comments = "Generator version: 7.7.0")
 public class DocumentOutputOptions {
   /**
-   * Gets or Sets format
+   * &#x60;pdf&#x60; for a plain PDF. &#x60;facturx_pdf&#x60; embeds the EN 16931 CII XML in a PDF/A-3 (Factur-X / ZUGFeRD); only invoices and credit notes can be hybrid, and the document must pass the e-invoicing rules.
    */
   @JsonAdapter(FormatEnum.Adapter.class)
   public enum FormatEnum {
@@ -108,7 +108,7 @@ public class DocumentOutputOptions {
   private FormatEnum format = FormatEnum.PDF;
 
   /**
-   * Gets or Sets delivery
+   * &#x60;url&#x60; answers with JSON carrying a signed &#x60;download_url&#x60;. &#x60;binary&#x60; answers with the PDF bytes themselves; it cannot be combined with &#x60;async&#x60; mode.
    */
   @JsonAdapter(DeliveryEnum.Adapter.class)
   public enum DeliveryEnum {
@@ -232,7 +232,7 @@ public class DocumentOutputOptions {
   }
 
   /**
-   * Get format
+   * &#x60;pdf&#x60; for a plain PDF. &#x60;facturx_pdf&#x60; embeds the EN 16931 CII XML in a PDF/A-3 (Factur-X / ZUGFeRD); only invoices and credit notes can be hybrid, and the document must pass the e-invoicing rules.
    * @return format
    */
   @javax.annotation.Nullable
@@ -251,7 +251,7 @@ public class DocumentOutputOptions {
   }
 
   /**
-   * Get delivery
+   * &#x60;url&#x60; answers with JSON carrying a signed &#x60;download_url&#x60;. &#x60;binary&#x60; answers with the PDF bytes themselves; it cannot be combined with &#x60;async&#x60; mode.
    * @return delivery
    */
   @javax.annotation.Nullable

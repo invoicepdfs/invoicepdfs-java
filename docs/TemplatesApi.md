@@ -113,7 +113,7 @@ public class Example {
     HTTPBearer.setBearerToken("BEARER TOKEN");
 
     TemplatesApi apiInstance = new TemplatesApi(defaultClient);
-    String templateId = "templateId_example"; // String | 
+    String templateId = "templateId_example"; // String | The template's `id`: a built-in one such as `tpl_classic`, or the `id` of a custom template you created.
     try {
       apiInstance.deleteTemplate(templateId);
     } catch (ApiException e) {
@@ -131,7 +131,7 @@ public class Example {
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **templateId** | **String**|  | |
+| **templateId** | **String**| The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_classic&#x60;, or the &#x60;id&#x60; of a custom template you created. | |
 
 ### Return type
 
@@ -180,7 +180,7 @@ public class Example {
     HTTPBearer.setBearerToken("BEARER TOKEN");
 
     TemplatesApi apiInstance = new TemplatesApi(defaultClient);
-    String templateId = "templateId_example"; // String | 
+    String templateId = "templateId_example"; // String | The template's `id`: a built-in one such as `tpl_classic`, or the `id` of a custom template you created.
     try {
       CustomTemplateResponse result = apiInstance.duplicateTemplate(templateId);
       System.out.println(result);
@@ -199,7 +199,7 @@ public class Example {
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **templateId** | **String**|  | |
+| **templateId** | **String**| The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_classic&#x60;, or the &#x60;id&#x60; of a custom template you created. | |
 
 ### Return type
 
@@ -248,7 +248,7 @@ public class Example {
     HTTPBearer.setBearerToken("BEARER TOKEN");
 
     TemplatesApi apiInstance = new TemplatesApi(defaultClient);
-    String templateId = "templateId_example"; // String | 
+    String templateId = "templateId_example"; // String | The template's `id`: a built-in one such as `tpl_classic`, or the `id` of a custom template you created.
     try {
       TemplateDetailResponse result = apiInstance.getBuiltinTemplate(templateId);
       System.out.println(result);
@@ -267,7 +267,7 @@ public class Example {
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **templateId** | **String**|  | |
+| **templateId** | **String**| The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_classic&#x60;, or the &#x60;id&#x60; of a custom template you created. | |
 
 ### Return type
 
@@ -316,7 +316,7 @@ public class Example {
     HTTPBearer.setBearerToken("BEARER TOKEN");
 
     TemplatesApi apiInstance = new TemplatesApi(defaultClient);
-    String templateId = "templateId_example"; // String | 
+    String templateId = "templateId_example"; // String | The template's `id`: a built-in one such as `tpl_classic`, or the `id` of a custom template you created.
     try {
       CustomTemplateResponse result = apiInstance.getCustomTemplate(templateId);
       System.out.println(result);
@@ -335,7 +335,7 @@ public class Example {
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **templateId** | **String**|  | |
+| **templateId** | **String**| The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_classic&#x60;, or the &#x60;id&#x60; of a custom template you created. | |
 
 ### Return type
 
@@ -384,7 +384,7 @@ public class Example {
     HTTPBearer.setBearerToken("BEARER TOKEN");
 
     TemplatesApi apiInstance = new TemplatesApi(defaultClient);
-    String templateId = "templateId_example"; // String | 
+    String templateId = "templateId_example"; // String | The template's `id`: a built-in one such as `tpl_classic`, or the `id` of a custom template you created.
     try {
       TemplateDetailResponse result = apiInstance.getTemplate(templateId);
       System.out.println(result);
@@ -403,7 +403,7 @@ public class Example {
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **templateId** | **String**|  | |
+| **templateId** | **String**| The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_classic&#x60;, or the &#x60;id&#x60; of a custom template you created. | |
 
 ### Return type
 
@@ -452,8 +452,8 @@ public class Example {
     HTTPBearer.setBearerToken("BEARER TOKEN");
 
     TemplatesApi apiInstance = new TemplatesApi(defaultClient);
-    Integer limit = 50; // Integer | 
-    String cursor = "cursor_example"; // String | 
+    Integer limit = 50; // Integer | How many items to return in this page. Fewer come back on the last page.
+    String cursor = "cursor_example"; // String | Where the page starts: the `pagination.next_cursor` from the previous page's response. Omit it for the first page; when `pagination.has_more` is false there are no more pages.
     try {
       CustomTemplatesListResponse result = apiInstance.listCustomTemplates(limit, cursor);
       System.out.println(result);
@@ -472,8 +472,8 @@ public class Example {
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **limit** | **Integer**|  | [optional] [default to 50] |
-| **cursor** | **String**|  | [optional] |
+| **limit** | **Integer**| How many items to return in this page. Fewer come back on the last page. | [optional] [default to 50] |
+| **cursor** | **String**| Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages. | [optional] |
 
 ### Return type
 
@@ -500,7 +500,7 @@ public class Example {
 
 List Templates
 
-The built-in templates every account can render with.  Your own designs are listed separately by &#x60;list_custom_templates&#x60;.
+List the built-in designs every account can render with.  Use it to find a valid template id before rendering — the &#x60;template_id&#x60; of &#x60;create_document_render&#x60; or &#x60;template.id&#x60; of &#x60;render_document&#x60;. Your own designs are listed separately by &#x60;list_custom_templates&#x60;.  Returns &#x60;data&#x60;, every built-in template with its &#x60;template_id&#x60; (such as &#x60;tpl_modern&#x60;) and &#x60;name&#x60;. There is no paging; the list is short.
 
 ### Example
 ```java
@@ -585,10 +585,10 @@ public class Example {
     HTTPBearer.setBearerToken("BEARER TOKEN");
 
     TemplatesApi apiInstance = new TemplatesApi(defaultClient);
-    String templateId = "templateId_example"; // String | 
+    String templateId = "templateId_example"; // String | The template's `id`: a built-in one such as `tpl_classic`, or the `id` of a custom template you created.
     DocumentRenderRequest documentRenderRequest = new DocumentRenderRequest(); // DocumentRenderRequest | 
     Integer version = 56; // Integer | Preview the config this version recorded rather than the template's current config. Only a custom (`ctpl_`) template has versions.
-    String idempotencyKey = "idempotencyKey_example"; // String | 
+    String idempotencyKey = "idempotencyKey_example"; // String | Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection.
     try {
       RenderResponse result = apiInstance.previewTemplate(templateId, documentRenderRequest, version, idempotencyKey);
       System.out.println(result);
@@ -607,10 +607,10 @@ public class Example {
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **templateId** | **String**|  | |
+| **templateId** | **String**| The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_classic&#x60;, or the &#x60;id&#x60; of a custom template you created. | |
 | **documentRenderRequest** | [**DocumentRenderRequest**](DocumentRenderRequest.md)|  | |
 | **version** | **Integer**| Preview the config this version recorded rather than the template&#39;s current config. Only a custom (&#x60;ctpl_&#x60;) template has versions. | [optional] |
-| **idempotencyKey** | **String**|  | [optional] |
+| **idempotencyKey** | **String**| Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection. | [optional] |
 
 ### Return type
 
@@ -659,7 +659,7 @@ public class Example {
     HTTPBearer.setBearerToken("BEARER TOKEN");
 
     TemplatesApi apiInstance = new TemplatesApi(defaultClient);
-    String templateId = "templateId_example"; // String | 
+    String templateId = "templateId_example"; // String | The template's `id`: a built-in one such as `tpl_classic`, or the `id` of a custom template you created.
     try {
       CustomTemplateResponse result = apiInstance.publishTemplate(templateId);
       System.out.println(result);
@@ -678,7 +678,7 @@ public class Example {
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **templateId** | **String**|  | |
+| **templateId** | **String**| The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_classic&#x60;, or the &#x60;id&#x60; of a custom template you created. | |
 
 ### Return type
 
@@ -727,7 +727,7 @@ public class Example {
     HTTPBearer.setBearerToken("BEARER TOKEN");
 
     TemplatesApi apiInstance = new TemplatesApi(defaultClient);
-    String templateId = "templateId_example"; // String | 
+    String templateId = "templateId_example"; // String | The template's `id`: a built-in one such as `tpl_classic`, or the `id` of a custom template you created.
     TemplatePatchRequest templatePatchRequest = new TemplatePatchRequest(); // TemplatePatchRequest | 
     try {
       CustomTemplateResponse result = apiInstance.updateTemplate(templateId, templatePatchRequest);
@@ -747,7 +747,7 @@ public class Example {
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **templateId** | **String**|  | |
+| **templateId** | **String**| The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_classic&#x60;, or the &#x60;id&#x60; of a custom template you created. | |
 | **templatePatchRequest** | [**TemplatePatchRequest**](TemplatePatchRequest.md)|  | |
 
 ### Return type

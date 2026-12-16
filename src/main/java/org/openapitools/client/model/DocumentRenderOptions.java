@@ -50,7 +50,7 @@ import com.invoicepdfs.JSON;
 /**
  * Render options for a document that is already stored.  For &#x60;&#x60;POST /documents/{id}/renders&#x60;&#x60;. The stateless &#x60;&#x60;POST /documents/render&#x60;&#x60; takes the whole document inline instead.
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-16T17:44:47.139324387Z[Etc/UTC]", comments = "Generator version: 7.7.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-16T19:37:35.041114323Z[Etc/UTC]", comments = "Generator version: 7.7.0")
 public class DocumentRenderOptions {
   public static final String SERIALIZED_NAME_TEMPLATE_ID = "template_id";
   @SerializedName(SERIALIZED_NAME_TEMPLATE_ID)
@@ -133,7 +133,7 @@ public class DocumentRenderOptions {
   }
 
   /**
-   * Get templateId
+   * Which design to print with: a built-in template such as &#x60;tpl_modern&#x60; or &#x60;tpl_classic&#x60;, or the &#x60;id&#x60; of a custom template.
    * @return templateId
    */
   @javax.annotation.Nullable
@@ -172,7 +172,7 @@ public class DocumentRenderOptions {
   }
 
   /**
-   * Get pageSize
+   * &#x60;LETTER&#x60; or &#x60;A4&#x60;.
    * @return pageSize
    */
   @javax.annotation.Nullable

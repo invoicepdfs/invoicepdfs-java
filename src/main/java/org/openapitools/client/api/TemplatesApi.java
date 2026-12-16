@@ -210,7 +210,7 @@ public class TemplatesApi {
     }
     /**
      * Build call for deleteTemplate
-     * @param templateId  (required)
+     * @param templateId The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_classic&#x60;, or the &#x60;id&#x60; of a custom template you created. (required)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -280,7 +280,7 @@ public class TemplatesApi {
     /**
      * Delete Template
      * Remove a custom template.  &#x60;409&#x60; if a document or a recurring schedule still names it.
-     * @param templateId  (required)
+     * @param templateId The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_classic&#x60;, or the &#x60;id&#x60; of a custom template you created. (required)
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table summary="Response Details" border="1">
@@ -296,7 +296,7 @@ public class TemplatesApi {
     /**
      * Delete Template
      * Remove a custom template.  &#x60;409&#x60; if a document or a recurring schedule still names it.
-     * @param templateId  (required)
+     * @param templateId The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_classic&#x60;, or the &#x60;id&#x60; of a custom template you created. (required)
      * @return ApiResponse&lt;Void&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -314,7 +314,7 @@ public class TemplatesApi {
     /**
      * Delete Template (asynchronously)
      * Remove a custom template.  &#x60;409&#x60; if a document or a recurring schedule still names it.
-     * @param templateId  (required)
+     * @param templateId The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_classic&#x60;, or the &#x60;id&#x60; of a custom template you created. (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -333,7 +333,7 @@ public class TemplatesApi {
     }
     /**
      * Build call for duplicateTemplate
-     * @param templateId  (required)
+     * @param templateId The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_classic&#x60;, or the &#x60;id&#x60; of a custom template you created. (required)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -403,7 +403,7 @@ public class TemplatesApi {
     /**
      * Duplicate Template
      * Copy a custom template into a new &#x60;draft&#x60;, to change without affecting the original.
-     * @param templateId  (required)
+     * @param templateId The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_classic&#x60;, or the &#x60;id&#x60; of a custom template you created. (required)
      * @return CustomTemplateResponse
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -421,7 +421,7 @@ public class TemplatesApi {
     /**
      * Duplicate Template
      * Copy a custom template into a new &#x60;draft&#x60;, to change without affecting the original.
-     * @param templateId  (required)
+     * @param templateId The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_classic&#x60;, or the &#x60;id&#x60; of a custom template you created. (required)
      * @return ApiResponse&lt;CustomTemplateResponse&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -440,7 +440,7 @@ public class TemplatesApi {
     /**
      * Duplicate Template (asynchronously)
      * Copy a custom template into a new &#x60;draft&#x60;, to change without affecting the original.
-     * @param templateId  (required)
+     * @param templateId The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_classic&#x60;, or the &#x60;id&#x60; of a custom template you created. (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -460,7 +460,7 @@ public class TemplatesApi {
     }
     /**
      * Build call for getBuiltinTemplate
-     * @param templateId  (required)
+     * @param templateId The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_classic&#x60;, or the &#x60;id&#x60; of a custom template you created. (required)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -530,7 +530,7 @@ public class TemplatesApi {
     /**
      * Get Builtin Template
      * One built-in template: its id, name and the options it accepts.
-     * @param templateId  (required)
+     * @param templateId The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_classic&#x60;, or the &#x60;id&#x60; of a custom template you created. (required)
      * @return TemplateDetailResponse
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -548,7 +548,7 @@ public class TemplatesApi {
     /**
      * Get Builtin Template
      * One built-in template: its id, name and the options it accepts.
-     * @param templateId  (required)
+     * @param templateId The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_classic&#x60;, or the &#x60;id&#x60; of a custom template you created. (required)
      * @return ApiResponse&lt;TemplateDetailResponse&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -567,7 +567,7 @@ public class TemplatesApi {
     /**
      * Get Builtin Template (asynchronously)
      * One built-in template: its id, name and the options it accepts.
-     * @param templateId  (required)
+     * @param templateId The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_classic&#x60;, or the &#x60;id&#x60; of a custom template you created. (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -587,7 +587,7 @@ public class TemplatesApi {
     }
     /**
      * Build call for getCustomTemplate
-     * @param templateId  (required)
+     * @param templateId The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_classic&#x60;, or the &#x60;id&#x60; of a custom template you created. (required)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -657,7 +657,7 @@ public class TemplatesApi {
     /**
      * Get Custom Template
      * One of this account&#39;s templates.
-     * @param templateId  (required)
+     * @param templateId The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_classic&#x60;, or the &#x60;id&#x60; of a custom template you created. (required)
      * @return CustomTemplateResponse
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -675,7 +675,7 @@ public class TemplatesApi {
     /**
      * Get Custom Template
      * One of this account&#39;s templates.
-     * @param templateId  (required)
+     * @param templateId The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_classic&#x60;, or the &#x60;id&#x60; of a custom template you created. (required)
      * @return ApiResponse&lt;CustomTemplateResponse&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -694,7 +694,7 @@ public class TemplatesApi {
     /**
      * Get Custom Template (asynchronously)
      * One of this account&#39;s templates.
-     * @param templateId  (required)
+     * @param templateId The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_classic&#x60;, or the &#x60;id&#x60; of a custom template you created. (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -714,7 +714,7 @@ public class TemplatesApi {
     }
     /**
      * Build call for getTemplate
-     * @param templateId  (required)
+     * @param templateId The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_classic&#x60;, or the &#x60;id&#x60; of a custom template you created. (required)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -784,7 +784,7 @@ public class TemplatesApi {
     /**
      * Get Template
      * One built-in template: its id, name and the options it accepts.
-     * @param templateId  (required)
+     * @param templateId The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_classic&#x60;, or the &#x60;id&#x60; of a custom template you created. (required)
      * @return TemplateDetailResponse
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -802,7 +802,7 @@ public class TemplatesApi {
     /**
      * Get Template
      * One built-in template: its id, name and the options it accepts.
-     * @param templateId  (required)
+     * @param templateId The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_classic&#x60;, or the &#x60;id&#x60; of a custom template you created. (required)
      * @return ApiResponse&lt;TemplateDetailResponse&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -821,7 +821,7 @@ public class TemplatesApi {
     /**
      * Get Template (asynchronously)
      * One built-in template: its id, name and the options it accepts.
-     * @param templateId  (required)
+     * @param templateId The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_classic&#x60;, or the &#x60;id&#x60; of a custom template you created. (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -841,8 +841,8 @@ public class TemplatesApi {
     }
     /**
      * Build call for listCustomTemplates
-     * @param limit  (optional, default to 50)
-     * @param cursor  (optional)
+     * @param limit How many items to return in this page. Fewer come back on the last page. (optional, default to 50)
+     * @param cursor Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages. (optional)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -914,8 +914,8 @@ public class TemplatesApi {
     /**
      * List Custom Templates
      * Templates this account has designed, newest first. Cursor-paginated.
-     * @param limit  (optional, default to 50)
-     * @param cursor  (optional)
+     * @param limit How many items to return in this page. Fewer come back on the last page. (optional, default to 50)
+     * @param cursor Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages. (optional)
      * @return CustomTemplatesListResponse
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -933,8 +933,8 @@ public class TemplatesApi {
     /**
      * List Custom Templates
      * Templates this account has designed, newest first. Cursor-paginated.
-     * @param limit  (optional, default to 50)
-     * @param cursor  (optional)
+     * @param limit How many items to return in this page. Fewer come back on the last page. (optional, default to 50)
+     * @param cursor Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages. (optional)
      * @return ApiResponse&lt;CustomTemplatesListResponse&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -953,8 +953,8 @@ public class TemplatesApi {
     /**
      * List Custom Templates (asynchronously)
      * Templates this account has designed, newest first. Cursor-paginated.
-     * @param limit  (optional, default to 50)
-     * @param cursor  (optional)
+     * @param limit How many items to return in this page. Fewer come back on the last page. (optional, default to 50)
+     * @param cursor Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages. (optional)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -1035,7 +1035,7 @@ public class TemplatesApi {
 
     /**
      * List Templates
-     * The built-in templates every account can render with.  Your own designs are listed separately by &#x60;list_custom_templates&#x60;.
+     * List the built-in designs every account can render with.  Use it to find a valid template id before rendering — the &#x60;template_id&#x60; of &#x60;create_document_render&#x60; or &#x60;template.id&#x60; of &#x60;render_document&#x60;. Your own designs are listed separately by &#x60;list_custom_templates&#x60;.  Returns &#x60;data&#x60;, every built-in template with its &#x60;template_id&#x60; (such as &#x60;tpl_modern&#x60;) and &#x60;name&#x60;. There is no paging; the list is short.
      * @return TemplatesListResponse
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -1051,7 +1051,7 @@ public class TemplatesApi {
 
     /**
      * List Templates
-     * The built-in templates every account can render with.  Your own designs are listed separately by &#x60;list_custom_templates&#x60;.
+     * List the built-in designs every account can render with.  Use it to find a valid template id before rendering — the &#x60;template_id&#x60; of &#x60;create_document_render&#x60; or &#x60;template.id&#x60; of &#x60;render_document&#x60;. Your own designs are listed separately by &#x60;list_custom_templates&#x60;.  Returns &#x60;data&#x60;, every built-in template with its &#x60;template_id&#x60; (such as &#x60;tpl_modern&#x60;) and &#x60;name&#x60;. There is no paging; the list is short.
      * @return ApiResponse&lt;TemplatesListResponse&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -1068,7 +1068,7 @@ public class TemplatesApi {
 
     /**
      * List Templates (asynchronously)
-     * The built-in templates every account can render with.  Your own designs are listed separately by &#x60;list_custom_templates&#x60;.
+     * List the built-in designs every account can render with.  Use it to find a valid template id before rendering — the &#x60;template_id&#x60; of &#x60;create_document_render&#x60; or &#x60;template.id&#x60; of &#x60;render_document&#x60;. Your own designs are listed separately by &#x60;list_custom_templates&#x60;.  Returns &#x60;data&#x60;, every built-in template with its &#x60;template_id&#x60; (such as &#x60;tpl_modern&#x60;) and &#x60;name&#x60;. There is no paging; the list is short.
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -1087,10 +1087,10 @@ public class TemplatesApi {
     }
     /**
      * Build call for previewTemplate
-     * @param templateId  (required)
+     * @param templateId The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_classic&#x60;, or the &#x60;id&#x60; of a custom template you created. (required)
      * @param documentRenderRequest  (required)
      * @param version Preview the config this version recorded rather than the template&#39;s current config. Only a custom (&#x60;ctpl_&#x60;) template has versions. (optional)
-     * @param idempotencyKey  (optional)
+     * @param idempotencyKey Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection. (optional)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -1175,10 +1175,10 @@ public class TemplatesApi {
     /**
      * Preview Template
      * Render a template against sample data to see how it looks.  **This is a real render**: it counts against the monthly quota and is metered like any other, because it does the same work. Use it to check a design, not as a way to render documents.
-     * @param templateId  (required)
+     * @param templateId The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_classic&#x60;, or the &#x60;id&#x60; of a custom template you created. (required)
      * @param documentRenderRequest  (required)
      * @param version Preview the config this version recorded rather than the template&#39;s current config. Only a custom (&#x60;ctpl_&#x60;) template has versions. (optional)
-     * @param idempotencyKey  (optional)
+     * @param idempotencyKey Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection. (optional)
      * @return RenderResponse
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -1196,10 +1196,10 @@ public class TemplatesApi {
     /**
      * Preview Template
      * Render a template against sample data to see how it looks.  **This is a real render**: it counts against the monthly quota and is metered like any other, because it does the same work. Use it to check a design, not as a way to render documents.
-     * @param templateId  (required)
+     * @param templateId The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_classic&#x60;, or the &#x60;id&#x60; of a custom template you created. (required)
      * @param documentRenderRequest  (required)
      * @param version Preview the config this version recorded rather than the template&#39;s current config. Only a custom (&#x60;ctpl_&#x60;) template has versions. (optional)
-     * @param idempotencyKey  (optional)
+     * @param idempotencyKey Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection. (optional)
      * @return ApiResponse&lt;RenderResponse&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -1218,10 +1218,10 @@ public class TemplatesApi {
     /**
      * Preview Template (asynchronously)
      * Render a template against sample data to see how it looks.  **This is a real render**: it counts against the monthly quota and is metered like any other, because it does the same work. Use it to check a design, not as a way to render documents.
-     * @param templateId  (required)
+     * @param templateId The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_classic&#x60;, or the &#x60;id&#x60; of a custom template you created. (required)
      * @param documentRenderRequest  (required)
      * @param version Preview the config this version recorded rather than the template&#39;s current config. Only a custom (&#x60;ctpl_&#x60;) template has versions. (optional)
-     * @param idempotencyKey  (optional)
+     * @param idempotencyKey Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection. (optional)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -1241,7 +1241,7 @@ public class TemplatesApi {
     }
     /**
      * Build call for publishTemplate
-     * @param templateId  (required)
+     * @param templateId The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_classic&#x60;, or the &#x60;id&#x60; of a custom template you created. (required)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -1311,7 +1311,7 @@ public class TemplatesApi {
     /**
      * Publish Template
      * Mark a custom template &#x60;published&#x60;.  &#x60;409&#x60; if it is published already. Publishing is what makes a version pinnable, so a document rendered months from now can still be reproduced.
-     * @param templateId  (required)
+     * @param templateId The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_classic&#x60;, or the &#x60;id&#x60; of a custom template you created. (required)
      * @return CustomTemplateResponse
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -1329,7 +1329,7 @@ public class TemplatesApi {
     /**
      * Publish Template
      * Mark a custom template &#x60;published&#x60;.  &#x60;409&#x60; if it is published already. Publishing is what makes a version pinnable, so a document rendered months from now can still be reproduced.
-     * @param templateId  (required)
+     * @param templateId The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_classic&#x60;, or the &#x60;id&#x60; of a custom template you created. (required)
      * @return ApiResponse&lt;CustomTemplateResponse&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -1348,7 +1348,7 @@ public class TemplatesApi {
     /**
      * Publish Template (asynchronously)
      * Mark a custom template &#x60;published&#x60;.  &#x60;409&#x60; if it is published already. Publishing is what makes a version pinnable, so a document rendered months from now can still be reproduced.
-     * @param templateId  (required)
+     * @param templateId The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_classic&#x60;, or the &#x60;id&#x60; of a custom template you created. (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -1368,7 +1368,7 @@ public class TemplatesApi {
     }
     /**
      * Build call for updateTemplate
-     * @param templateId  (required)
+     * @param templateId The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_classic&#x60;, or the &#x60;id&#x60; of a custom template you created. (required)
      * @param templatePatchRequest  (required)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
@@ -1445,7 +1445,7 @@ public class TemplatesApi {
     /**
      * Update Template
      * Change a custom template. Only the fields you send are changed.
-     * @param templateId  (required)
+     * @param templateId The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_classic&#x60;, or the &#x60;id&#x60; of a custom template you created. (required)
      * @param templatePatchRequest  (required)
      * @return CustomTemplateResponse
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -1464,7 +1464,7 @@ public class TemplatesApi {
     /**
      * Update Template
      * Change a custom template. Only the fields you send are changed.
-     * @param templateId  (required)
+     * @param templateId The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_classic&#x60;, or the &#x60;id&#x60; of a custom template you created. (required)
      * @param templatePatchRequest  (required)
      * @return ApiResponse&lt;CustomTemplateResponse&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -1484,7 +1484,7 @@ public class TemplatesApi {
     /**
      * Update Template (asynchronously)
      * Change a custom template. Only the fields you send are changed.
-     * @param templateId  (required)
+     * @param templateId The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_classic&#x60;, or the &#x60;id&#x60; of a custom template you created. (required)
      * @param templatePatchRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call

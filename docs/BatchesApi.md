@@ -40,7 +40,7 @@ public class Example {
     HTTPBearer.setBearerToken("BEARER TOKEN");
 
     BatchesApi apiInstance = new BatchesApi(defaultClient);
-    String batchId = "batchId_example"; // String | 
+    String batchId = "batchId_example"; // String | The batch's `id`, as returned when the batch was submitted.
     try {
       BatchResponse result = apiInstance.cancelBatch(batchId);
       System.out.println(result);
@@ -59,7 +59,7 @@ public class Example {
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **batchId** | **String**|  | |
+| **batchId** | **String**| The batch&#39;s &#x60;id&#x60;, as returned when the batch was submitted. | |
 
 ### Return type
 
@@ -176,7 +176,7 @@ public class Example {
     HTTPBearer.setBearerToken("BEARER TOKEN");
 
     BatchesApi apiInstance = new BatchesApi(defaultClient);
-    String batchId = "batchId_example"; // String | 
+    String batchId = "batchId_example"; // String | The batch's `id`, as returned when the batch was submitted.
     try {
       File result = apiInstance.downloadBatch(batchId);
       System.out.println(result);
@@ -195,7 +195,7 @@ public class Example {
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **batchId** | **String**|  | |
+| **batchId** | **String**| The batch&#39;s &#x60;id&#x60;, as returned when the batch was submitted. | |
 
 ### Return type
 
@@ -244,7 +244,7 @@ public class Example {
     HTTPBearer.setBearerToken("BEARER TOKEN");
 
     BatchesApi apiInstance = new BatchesApi(defaultClient);
-    String batchId = "batchId_example"; // String | 
+    String batchId = "batchId_example"; // String | The batch's `id`, as returned when the batch was submitted.
     try {
       BatchResponse result = apiInstance.getBatch(batchId);
       System.out.println(result);
@@ -263,7 +263,7 @@ public class Example {
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **batchId** | **String**|  | |
+| **batchId** | **String**| The batch&#39;s &#x60;id&#x60;, as returned when the batch was submitted. | |
 
 ### Return type
 
@@ -312,9 +312,9 @@ public class Example {
     HTTPBearer.setBearerToken("BEARER TOKEN");
 
     BatchesApi apiInstance = new BatchesApi(defaultClient);
-    String batchId = "batchId_example"; // String | 
-    Integer limit = 50; // Integer | 
-    String cursor = "cursor_example"; // String | 
+    String batchId = "batchId_example"; // String | The batch's `id`, as returned when the batch was submitted.
+    Integer limit = 50; // Integer | How many items to return in this page. Fewer come back on the last page.
+    String cursor = "cursor_example"; // String | Where the page starts: the `pagination.next_cursor` from the previous page's response. Omit it for the first page; when `pagination.has_more` is false there are no more pages.
     try {
       BatchItemsListResponse result = apiInstance.listBatchItems(batchId, limit, cursor);
       System.out.println(result);
@@ -333,9 +333,9 @@ public class Example {
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **batchId** | **String**|  | |
-| **limit** | **Integer**|  | [optional] [default to 50] |
-| **cursor** | **String**|  | [optional] |
+| **batchId** | **String**| The batch&#39;s &#x60;id&#x60;, as returned when the batch was submitted. | |
+| **limit** | **Integer**| How many items to return in this page. Fewer come back on the last page. | [optional] [default to 50] |
+| **cursor** | **String**| Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages. | [optional] |
 
 ### Return type
 
@@ -384,8 +384,8 @@ public class Example {
     HTTPBearer.setBearerToken("BEARER TOKEN");
 
     BatchesApi apiInstance = new BatchesApi(defaultClient);
-    Integer limit = 50; // Integer | 
-    String cursor = "cursor_example"; // String | 
+    Integer limit = 50; // Integer | How many items to return in this page. Fewer come back on the last page.
+    String cursor = "cursor_example"; // String | Where the page starts: the `pagination.next_cursor` from the previous page's response. Omit it for the first page; when `pagination.has_more` is false there are no more pages.
     try {
       BatchesListResponse result = apiInstance.listBatches(limit, cursor);
       System.out.println(result);
@@ -404,8 +404,8 @@ public class Example {
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **limit** | **Integer**|  | [optional] [default to 50] |
-| **cursor** | **String**|  | [optional] |
+| **limit** | **Integer**| How many items to return in this page. Fewer come back on the last page. | [optional] [default to 50] |
+| **cursor** | **String**| Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages. | [optional] |
 
 ### Return type
 

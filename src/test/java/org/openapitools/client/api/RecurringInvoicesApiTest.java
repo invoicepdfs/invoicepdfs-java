@@ -53,7 +53,7 @@ public class RecurringInvoicesApiTest {
     /**
      * Create Recurring Invoice
      *
-     * Set up a schedule that issues invoices on its own.  Starts &#x60;active&#x60;, so the first invoice is issued when the schedule next falls due. The invoices it produces are ordinary documents — read them with &#x60;list_generated_invoices&#x60;.
+     * Set up a schedule that issues an invoice on its own every period.  Use it for repeat billing — a monthly retainer, a yearly licence. It needs a &#x60;business_profile_id&#x60; and &#x60;customer_id&#x60;, and an &#x60;invoice_template&#x60; that every issued invoice copies. The schedule starts &#x60;active&#x60;: the first invoice is issued on &#x60;start_date&#x60; and then every &#x60;interval&#x60; periods of &#x60;frequency&#x60;, until &#x60;end_date&#x60; or &#x60;max_occurrences&#x60;. With &#x60;auto_finalize&#x60; each one is finalized as it is issued; otherwise it waits as a &#x60;draft&#x60;. Pause, resume or cancel it with &#x60;recurring_transition&#x60;.  Returns &#x60;data&#x60;, the schedule with its &#x60;id&#x60; (starts &#x60;rinv_&#x60;) and &#x60;next_occurrence_date&#x60;. The invoices it issues are ordinary documents; read them with &#x60;list_generated_invoices&#x60;. An unknown profile or customer is a 404.
      *
      * @throws ApiException if the Api call fails
      */
@@ -81,7 +81,7 @@ public class RecurringInvoicesApiTest {
     /**
      * List Generated Invoices
      *
-     * The invoices one schedule has actually issued, newest first.  The documents produced by this schedule, as opposed to &#x60;list_recurring_invoices&#x60;, which lists the schedules themselves.
+     * List the invoices one schedule has actually issued, newest first.  Use it to see what a schedule has billed so far. These are the documents it produced; &#x60;list_recurring_invoices&#x60; lists the schedules themselves. Each item is a full document record, the same shape &#x60;get_document&#x60; returns — number, status, dates and totals — so there is no need to fetch them one by one.  Returns &#x60;data&#x60;, a page of documents, and &#x60;pagination&#x60;; while &#x60;pagination.has_more&#x60; is true, pass &#x60;pagination.next_cursor&#x60; as &#x60;cursor&#x60; for the next page. An unknown schedule id is a 404.
      *
      * @throws ApiException if the Api call fails
      */
@@ -97,7 +97,7 @@ public class RecurringInvoicesApiTest {
     /**
      * List Recurring Invoices
      *
-     * The schedules on this account, newest first.  These are the recurring definitions, not the invoices they produce; for those, use &#x60;list_generated_invoices&#x60;. Narrow with &#x60;status&#x60;.
+     * List the recurring schedules on this account, newest first.  Use it to find a schedule&#39;s &#x60;id&#x60;, or to see which are &#x60;active&#x60;, &#x60;paused&#x60;, &#x60;cancelled&#x60; or &#x60;completed&#x60; (filter with &#x60;status&#x60;). These are the schedules, not the invoices they produce; for those, use &#x60;list_generated_invoices&#x60;.  Returns &#x60;data&#x60;, a page of schedules — each with its &#x60;frequency&#x60;, &#x60;next_occurrence_date&#x60;, &#x60;occurrences_created&#x60; and status — and &#x60;pagination&#x60;; while &#x60;pagination.has_more&#x60; is true, pass &#x60;pagination.next_cursor&#x60; as &#x60;cursor&#x60; for the next page.
      *
      * @throws ApiException if the Api call fails
      */

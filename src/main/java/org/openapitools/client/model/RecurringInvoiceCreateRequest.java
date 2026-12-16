@@ -52,7 +52,7 @@ import com.invoicepdfs.JSON;
 /**
  * RecurringInvoiceCreateRequest
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-16T17:44:47.139324387Z[Etc/UTC]", comments = "Generator version: 7.7.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-16T19:37:35.041114323Z[Etc/UTC]", comments = "Generator version: 7.7.0")
 public class RecurringInvoiceCreateRequest {
   public static final String SERIALIZED_NAME_BUSINESS_PROFILE_ID = "business_profile_id";
   @SerializedName(SERIALIZED_NAME_BUSINESS_PROFILE_ID)
@@ -103,7 +103,7 @@ public class RecurringInvoiceCreateRequest {
   }
 
   /**
-   * Get businessProfileId
+   * The &#x60;id&#x60; of the business profile each invoice is issued as (starts &#x60;biz_&#x60;).
    * @return businessProfileId
    */
   @javax.annotation.Nonnull
@@ -122,7 +122,7 @@ public class RecurringInvoiceCreateRequest {
   }
 
   /**
-   * Get customerId
+   * The &#x60;id&#x60; of the stored customer each invoice bills (starts &#x60;cus_&#x60;).
    * @return customerId
    */
   @javax.annotation.Nonnull

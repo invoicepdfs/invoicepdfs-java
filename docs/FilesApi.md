@@ -37,7 +37,7 @@ public class Example {
     HTTPBearer.setBearerToken("BEARER TOKEN");
 
     FilesApi apiInstance = new FilesApi(defaultClient);
-    String fileId = "fileId_example"; // String | 
+    String fileId = "fileId_example"; // String | The file's `id`, as returned when it was uploaded.
     try {
       SimpleBoolResponse result = apiInstance.deleteFile(fileId);
       System.out.println(result);
@@ -56,7 +56,7 @@ public class Example {
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **fileId** | **String**|  | |
+| **fileId** | **String**| The file&#39;s &#x60;id&#x60;, as returned when it was uploaded. | |
 
 ### Return type
 
@@ -105,7 +105,7 @@ public class Example {
     HTTPBearer.setBearerToken("BEARER TOKEN");
 
     FilesApi apiInstance = new FilesApi(defaultClient);
-    String fileId = "fileId_example"; // String | 
+    String fileId = "fileId_example"; // String | The file's `id`, as returned when it was uploaded.
     try {
       FileResponse result = apiInstance.getFile(fileId);
       System.out.println(result);
@@ -124,7 +124,7 @@ public class Example {
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **fileId** | **String**|  | |
+| **fileId** | **String**| The file&#39;s &#x60;id&#x60;, as returned when it was uploaded. | |
 
 ### Return type
 
@@ -174,7 +174,7 @@ public class Example {
 
     FilesApi apiInstance = new FilesApi(defaultClient);
     File _file = new File("/path/to/file"); // File | 
-    String idempotencyKey = "idempotencyKey_example"; // String | 
+    String idempotencyKey = "idempotencyKey_example"; // String | Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection.
     try {
       FileResponse result = apiInstance.uploadFile(_file, idempotencyKey);
       System.out.println(result);
@@ -194,7 +194,7 @@ public class Example {
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
 | **_file** | **File**|  | |
-| **idempotencyKey** | **String**|  | [optional] |
+| **idempotencyKey** | **String**| Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection. | [optional] |
 
 ### Return type
 

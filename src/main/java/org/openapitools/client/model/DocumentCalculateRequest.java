@@ -50,10 +50,10 @@ import com.invoicepdfs.JSON;
 /**
  * DocumentCalculateRequest
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-16T17:44:47.139324387Z[Etc/UTC]", comments = "Generator version: 7.7.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-16T19:37:35.041114323Z[Etc/UTC]", comments = "Generator version: 7.7.0")
 public class DocumentCalculateRequest {
   /**
-   * Gets or Sets documentType
+   * Which kind of document: &#x60;invoice&#x60;, &#x60;credit_note&#x60;, &#x60;debit_note&#x60;, &#x60;quote&#x60;, &#x60;receipt&#x60;, &#x60;proforma&#x60;, &#x60;purchase_order&#x60; or &#x60;delivery_note&#x60;. Types differ in title and labels, not in the shape of &#x60;data&#x60;.
    */
   @JsonAdapter(DocumentTypeEnum.Adapter.class)
   public enum DocumentTypeEnum {
@@ -133,7 +133,7 @@ public class DocumentCalculateRequest {
   }
 
   /**
-   * Get documentType
+   * Which kind of document: &#x60;invoice&#x60;, &#x60;credit_note&#x60;, &#x60;debit_note&#x60;, &#x60;quote&#x60;, &#x60;receipt&#x60;, &#x60;proforma&#x60;, &#x60;purchase_order&#x60; or &#x60;delivery_note&#x60;. Types differ in title and labels, not in the shape of &#x60;data&#x60;.
    * @return documentType
    */
   @javax.annotation.Nullable

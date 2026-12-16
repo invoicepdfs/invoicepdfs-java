@@ -208,7 +208,7 @@ public class ApiKeysApi {
     }
     /**
      * Build call for getApiKey
-     * @param apiKeyId  (required)
+     * @param apiKeyId The API key&#39;s &#x60;id&#x60; — not the secret key itself — as returned when it was created or listed. (required)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -278,7 +278,7 @@ public class ApiKeysApi {
     /**
      * Get Api Key
      * One API key&#39;s details by id, without the key itself.
-     * @param apiKeyId  (required)
+     * @param apiKeyId The API key&#39;s &#x60;id&#x60; — not the secret key itself — as returned when it was created or listed. (required)
      * @return ApiKeyDetailResponse
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -296,7 +296,7 @@ public class ApiKeysApi {
     /**
      * Get Api Key
      * One API key&#39;s details by id, without the key itself.
-     * @param apiKeyId  (required)
+     * @param apiKeyId The API key&#39;s &#x60;id&#x60; — not the secret key itself — as returned when it was created or listed. (required)
      * @return ApiResponse&lt;ApiKeyDetailResponse&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -315,7 +315,7 @@ public class ApiKeysApi {
     /**
      * Get Api Key (asynchronously)
      * One API key&#39;s details by id, without the key itself.
-     * @param apiKeyId  (required)
+     * @param apiKeyId The API key&#39;s &#x60;id&#x60; — not the secret key itself — as returned when it was created or listed. (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -448,7 +448,7 @@ public class ApiKeysApi {
     }
     /**
      * Build call for revokeApiKey
-     * @param apiKeyId  (required)
+     * @param apiKeyId The API key&#39;s &#x60;id&#x60; — not the secret key itself — as returned when it was created or listed. (required)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -518,7 +518,7 @@ public class ApiKeysApi {
     /**
      * Revoke Api Key
      * Stop an API key working, permanently.  Takes effect immediately and cannot be undone — issue a new key with &#x60;create_api_key&#x60; instead. The record is kept, so the key still appears in &#x60;list_api_keys&#x60; with a revoked date and the audit log stays readable.  Revoking an already-revoked key succeeds and changes nothing.
-     * @param apiKeyId  (required)
+     * @param apiKeyId The API key&#39;s &#x60;id&#x60; — not the secret key itself — as returned when it was created or listed. (required)
      * @return ApiKeyRevokeResponse
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -536,7 +536,7 @@ public class ApiKeysApi {
     /**
      * Revoke Api Key
      * Stop an API key working, permanently.  Takes effect immediately and cannot be undone — issue a new key with &#x60;create_api_key&#x60; instead. The record is kept, so the key still appears in &#x60;list_api_keys&#x60; with a revoked date and the audit log stays readable.  Revoking an already-revoked key succeeds and changes nothing.
-     * @param apiKeyId  (required)
+     * @param apiKeyId The API key&#39;s &#x60;id&#x60; — not the secret key itself — as returned when it was created or listed. (required)
      * @return ApiResponse&lt;ApiKeyRevokeResponse&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -555,7 +555,7 @@ public class ApiKeysApi {
     /**
      * Revoke Api Key (asynchronously)
      * Stop an API key working, permanently.  Takes effect immediately and cannot be undone — issue a new key with &#x60;create_api_key&#x60; instead. The record is kept, so the key still appears in &#x60;list_api_keys&#x60; with a revoked date and the audit log stays readable.  Revoking an already-revoked key succeeds and changes nothing.
-     * @param apiKeyId  (required)
+     * @param apiKeyId The API key&#39;s &#x60;id&#x60; — not the secret key itself — as returned when it was created or listed. (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -575,7 +575,7 @@ public class ApiKeysApi {
     }
     /**
      * Build call for rotateApiKey
-     * @param apiKeyId  (required)
+     * @param apiKeyId The API key&#39;s &#x60;id&#x60; — not the secret key itself — as returned when it was created or listed. (required)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -645,7 +645,7 @@ public class ApiKeysApi {
     /**
      * Rotate Api Key
      * Revoke the existing key and create a new one with the same name.
-     * @param apiKeyId  (required)
+     * @param apiKeyId The API key&#39;s &#x60;id&#x60; — not the secret key itself — as returned when it was created or listed. (required)
      * @return ApiKeyRotateResponse
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -663,7 +663,7 @@ public class ApiKeysApi {
     /**
      * Rotate Api Key
      * Revoke the existing key and create a new one with the same name.
-     * @param apiKeyId  (required)
+     * @param apiKeyId The API key&#39;s &#x60;id&#x60; — not the secret key itself — as returned when it was created or listed. (required)
      * @return ApiResponse&lt;ApiKeyRotateResponse&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -682,7 +682,7 @@ public class ApiKeysApi {
     /**
      * Rotate Api Key (asynchronously)
      * Revoke the existing key and create a new one with the same name.
-     * @param apiKeyId  (required)
+     * @param apiKeyId The API key&#39;s &#x60;id&#x60; — not the secret key itself — as returned when it was created or listed. (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -702,7 +702,7 @@ public class ApiKeysApi {
     }
     /**
      * Build call for updateApiKey
-     * @param apiKeyId  (required)
+     * @param apiKeyId The API key&#39;s &#x60;id&#x60; — not the secret key itself — as returned when it was created or listed. (required)
      * @param apiKeyPatchRequest  (required)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
@@ -779,7 +779,7 @@ public class ApiKeysApi {
     /**
      * Update Api Key
      * Rename an API key.  The key itself is unchanged and keeps working. To replace the secret while keeping the record, use &#x60;rotate_api_key&#x60;.
-     * @param apiKeyId  (required)
+     * @param apiKeyId The API key&#39;s &#x60;id&#x60; — not the secret key itself — as returned when it was created or listed. (required)
      * @param apiKeyPatchRequest  (required)
      * @return ApiKeyDetailResponse
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -798,7 +798,7 @@ public class ApiKeysApi {
     /**
      * Update Api Key
      * Rename an API key.  The key itself is unchanged and keeps working. To replace the secret while keeping the record, use &#x60;rotate_api_key&#x60;.
-     * @param apiKeyId  (required)
+     * @param apiKeyId The API key&#39;s &#x60;id&#x60; — not the secret key itself — as returned when it was created or listed. (required)
      * @param apiKeyPatchRequest  (required)
      * @return ApiResponse&lt;ApiKeyDetailResponse&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -818,7 +818,7 @@ public class ApiKeysApi {
     /**
      * Update Api Key (asynchronously)
      * Rename an API key.  The key itself is unchanged and keeps working. To replace the secret while keeping the record, use &#x60;rotate_api_key&#x60;.
-     * @param apiKeyId  (required)
+     * @param apiKeyId The API key&#39;s &#x60;id&#x60; — not the secret key itself — as returned when it was created or listed. (required)
      * @param apiKeyPatchRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call

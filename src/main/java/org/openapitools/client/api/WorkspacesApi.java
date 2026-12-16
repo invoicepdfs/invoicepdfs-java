@@ -83,9 +83,9 @@ public class WorkspacesApi {
 
     /**
      * Build call for addWorkspaceMember
-     * @param workspaceId  (required)
+     * @param workspaceId The workspace&#39;s &#x60;id&#x60;, as returned when it was created or listed. (required)
      * @param workspaceMemberCreateRequest  (required)
-     * @param idempotencyKey  (optional)
+     * @param idempotencyKey Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection. (optional)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -165,9 +165,9 @@ public class WorkspacesApi {
     /**
      * Add Workspace Member
      * Add someone to a workspace by email address.  Refused with 409 if that email is already a member. The address does not have to belong to an existing account.
-     * @param workspaceId  (required)
+     * @param workspaceId The workspace&#39;s &#x60;id&#x60;, as returned when it was created or listed. (required)
      * @param workspaceMemberCreateRequest  (required)
-     * @param idempotencyKey  (optional)
+     * @param idempotencyKey Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection. (optional)
      * @return WorkspaceMembersListResponse
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -185,9 +185,9 @@ public class WorkspacesApi {
     /**
      * Add Workspace Member
      * Add someone to a workspace by email address.  Refused with 409 if that email is already a member. The address does not have to belong to an existing account.
-     * @param workspaceId  (required)
+     * @param workspaceId The workspace&#39;s &#x60;id&#x60;, as returned when it was created or listed. (required)
      * @param workspaceMemberCreateRequest  (required)
-     * @param idempotencyKey  (optional)
+     * @param idempotencyKey Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection. (optional)
      * @return ApiResponse&lt;WorkspaceMembersListResponse&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -206,9 +206,9 @@ public class WorkspacesApi {
     /**
      * Add Workspace Member (asynchronously)
      * Add someone to a workspace by email address.  Refused with 409 if that email is already a member. The address does not have to belong to an existing account.
-     * @param workspaceId  (required)
+     * @param workspaceId The workspace&#39;s &#x60;id&#x60;, as returned when it was created or listed. (required)
      * @param workspaceMemberCreateRequest  (required)
-     * @param idempotencyKey  (optional)
+     * @param idempotencyKey Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection. (optional)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -229,7 +229,7 @@ public class WorkspacesApi {
     /**
      * Build call for createWorkspace
      * @param workspaceCreateRequest  (required)
-     * @param idempotencyKey  (optional)
+     * @param idempotencyKey Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection. (optional)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -304,7 +304,7 @@ public class WorkspacesApi {
      * Create Workspace
      * Create a workspace, owned by this account.  The creating account is added as its first member with the &#x60;owner&#x60; role.  Send an &#x60;Idempotency-Key&#x60; header to make retrying safe: a repeat with the same key and body returns the original workspace instead of a second one.
      * @param workspaceCreateRequest  (required)
-     * @param idempotencyKey  (optional)
+     * @param idempotencyKey Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection. (optional)
      * @return WorkspaceResponse
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -323,7 +323,7 @@ public class WorkspacesApi {
      * Create Workspace
      * Create a workspace, owned by this account.  The creating account is added as its first member with the &#x60;owner&#x60; role.  Send an &#x60;Idempotency-Key&#x60; header to make retrying safe: a repeat with the same key and body returns the original workspace instead of a second one.
      * @param workspaceCreateRequest  (required)
-     * @param idempotencyKey  (optional)
+     * @param idempotencyKey Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection. (optional)
      * @return ApiResponse&lt;WorkspaceResponse&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -343,7 +343,7 @@ public class WorkspacesApi {
      * Create Workspace (asynchronously)
      * Create a workspace, owned by this account.  The creating account is added as its first member with the &#x60;owner&#x60; role.  Send an &#x60;Idempotency-Key&#x60; header to make retrying safe: a repeat with the same key and body returns the original workspace instead of a second one.
      * @param workspaceCreateRequest  (required)
-     * @param idempotencyKey  (optional)
+     * @param idempotencyKey Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection. (optional)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -363,7 +363,7 @@ public class WorkspacesApi {
     }
     /**
      * Build call for deleteWorkspace
-     * @param workspaceId  (required)
+     * @param workspaceId The workspace&#39;s &#x60;id&#x60;, as returned when it was created or listed. (required)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -433,7 +433,7 @@ public class WorkspacesApi {
     /**
      * Delete Workspace
      * Delete a workspace and its membership list.  Every member record goes with it. This cannot be undone, and documents are unaffected — they belong to the account, not the workspace.
-     * @param workspaceId  (required)
+     * @param workspaceId The workspace&#39;s &#x60;id&#x60;, as returned when it was created or listed. (required)
      * @return SimpleBoolResponse
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -451,7 +451,7 @@ public class WorkspacesApi {
     /**
      * Delete Workspace
      * Delete a workspace and its membership list.  Every member record goes with it. This cannot be undone, and documents are unaffected — they belong to the account, not the workspace.
-     * @param workspaceId  (required)
+     * @param workspaceId The workspace&#39;s &#x60;id&#x60;, as returned when it was created or listed. (required)
      * @return ApiResponse&lt;SimpleBoolResponse&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -470,7 +470,7 @@ public class WorkspacesApi {
     /**
      * Delete Workspace (asynchronously)
      * Delete a workspace and its membership list.  Every member record goes with it. This cannot be undone, and documents are unaffected — they belong to the account, not the workspace.
-     * @param workspaceId  (required)
+     * @param workspaceId The workspace&#39;s &#x60;id&#x60;, as returned when it was created or listed. (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -490,7 +490,7 @@ public class WorkspacesApi {
     }
     /**
      * Build call for getWorkspace
-     * @param workspaceId  (required)
+     * @param workspaceId The workspace&#39;s &#x60;id&#x60;, as returned when it was created or listed. (required)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -560,7 +560,7 @@ public class WorkspacesApi {
     /**
      * Get Workspace
      * One workspace by id.
-     * @param workspaceId  (required)
+     * @param workspaceId The workspace&#39;s &#x60;id&#x60;, as returned when it was created or listed. (required)
      * @return WorkspaceResponse
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -578,7 +578,7 @@ public class WorkspacesApi {
     /**
      * Get Workspace
      * One workspace by id.
-     * @param workspaceId  (required)
+     * @param workspaceId The workspace&#39;s &#x60;id&#x60;, as returned when it was created or listed. (required)
      * @return ApiResponse&lt;WorkspaceResponse&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -597,7 +597,7 @@ public class WorkspacesApi {
     /**
      * Get Workspace (asynchronously)
      * One workspace by id.
-     * @param workspaceId  (required)
+     * @param workspaceId The workspace&#39;s &#x60;id&#x60;, as returned when it was created or listed. (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -617,7 +617,7 @@ public class WorkspacesApi {
     }
     /**
      * Build call for listWorkspaceMembers
-     * @param workspaceId  (required)
+     * @param workspaceId The workspace&#39;s &#x60;id&#x60;, as returned when it was created or listed. (required)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -687,7 +687,7 @@ public class WorkspacesApi {
     /**
      * List Workspace Members
      * Everyone on a workspace, with their role.
-     * @param workspaceId  (required)
+     * @param workspaceId The workspace&#39;s &#x60;id&#x60;, as returned when it was created or listed. (required)
      * @return WorkspaceMembersListResponse
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -705,7 +705,7 @@ public class WorkspacesApi {
     /**
      * List Workspace Members
      * Everyone on a workspace, with their role.
-     * @param workspaceId  (required)
+     * @param workspaceId The workspace&#39;s &#x60;id&#x60;, as returned when it was created or listed. (required)
      * @return ApiResponse&lt;WorkspaceMembersListResponse&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -724,7 +724,7 @@ public class WorkspacesApi {
     /**
      * List Workspace Members (asynchronously)
      * Everyone on a workspace, with their role.
-     * @param workspaceId  (required)
+     * @param workspaceId The workspace&#39;s &#x60;id&#x60;, as returned when it was created or listed. (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -744,8 +744,8 @@ public class WorkspacesApi {
     }
     /**
      * Build call for listWorkspaces
-     * @param limit  (optional, default to 50)
-     * @param cursor  (optional)
+     * @param limit How many items to return in this page. Fewer come back on the last page. (optional, default to 50)
+     * @param cursor Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages. (optional)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -817,8 +817,8 @@ public class WorkspacesApi {
     /**
      * List Workspaces
      * Workspaces this account owns, newest first.
-     * @param limit  (optional, default to 50)
-     * @param cursor  (optional)
+     * @param limit How many items to return in this page. Fewer come back on the last page. (optional, default to 50)
+     * @param cursor Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages. (optional)
      * @return WorkspacesListResponse
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -836,8 +836,8 @@ public class WorkspacesApi {
     /**
      * List Workspaces
      * Workspaces this account owns, newest first.
-     * @param limit  (optional, default to 50)
-     * @param cursor  (optional)
+     * @param limit How many items to return in this page. Fewer come back on the last page. (optional, default to 50)
+     * @param cursor Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages. (optional)
      * @return ApiResponse&lt;WorkspacesListResponse&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -856,8 +856,8 @@ public class WorkspacesApi {
     /**
      * List Workspaces (asynchronously)
      * Workspaces this account owns, newest first.
-     * @param limit  (optional, default to 50)
-     * @param cursor  (optional)
+     * @param limit How many items to return in this page. Fewer come back on the last page. (optional, default to 50)
+     * @param cursor Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages. (optional)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -877,8 +877,8 @@ public class WorkspacesApi {
     }
     /**
      * Build call for removeWorkspaceMember
-     * @param workspaceId  (required)
-     * @param memberId  (required)
+     * @param workspaceId The workspace&#39;s &#x60;id&#x60;, as returned when it was created or listed. (required)
+     * @param memberId The workspace member&#39;s &#x60;id&#x60;, from the workspace&#39;s member list. (required)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -954,8 +954,8 @@ public class WorkspacesApi {
     /**
      * Remove Workspace Member
      * Remove someone from a workspace.  Removes the membership only; nothing they created is affected.
-     * @param workspaceId  (required)
-     * @param memberId  (required)
+     * @param workspaceId The workspace&#39;s &#x60;id&#x60;, as returned when it was created or listed. (required)
+     * @param memberId The workspace member&#39;s &#x60;id&#x60;, from the workspace&#39;s member list. (required)
      * @return SimpleBoolResponse
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -973,8 +973,8 @@ public class WorkspacesApi {
     /**
      * Remove Workspace Member
      * Remove someone from a workspace.  Removes the membership only; nothing they created is affected.
-     * @param workspaceId  (required)
-     * @param memberId  (required)
+     * @param workspaceId The workspace&#39;s &#x60;id&#x60;, as returned when it was created or listed. (required)
+     * @param memberId The workspace member&#39;s &#x60;id&#x60;, from the workspace&#39;s member list. (required)
      * @return ApiResponse&lt;SimpleBoolResponse&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -993,8 +993,8 @@ public class WorkspacesApi {
     /**
      * Remove Workspace Member (asynchronously)
      * Remove someone from a workspace.  Removes the membership only; nothing they created is affected.
-     * @param workspaceId  (required)
-     * @param memberId  (required)
+     * @param workspaceId The workspace&#39;s &#x60;id&#x60;, as returned when it was created or listed. (required)
+     * @param memberId The workspace member&#39;s &#x60;id&#x60;, from the workspace&#39;s member list. (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -1014,9 +1014,9 @@ public class WorkspacesApi {
     }
     /**
      * Build call for updateWorkspace
-     * @param workspaceId  (required)
+     * @param workspaceId The workspace&#39;s &#x60;id&#x60;, as returned when it was created or listed. (required)
      * @param workspacePatchRequest  (required)
-     * @param idempotencyKey  (optional)
+     * @param idempotencyKey Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection. (optional)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -1096,9 +1096,9 @@ public class WorkspacesApi {
     /**
      * Update Workspace
      * Rename a workspace.  Only the fields you send are changed.
-     * @param workspaceId  (required)
+     * @param workspaceId The workspace&#39;s &#x60;id&#x60;, as returned when it was created or listed. (required)
      * @param workspacePatchRequest  (required)
-     * @param idempotencyKey  (optional)
+     * @param idempotencyKey Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection. (optional)
      * @return WorkspaceResponse
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -1116,9 +1116,9 @@ public class WorkspacesApi {
     /**
      * Update Workspace
      * Rename a workspace.  Only the fields you send are changed.
-     * @param workspaceId  (required)
+     * @param workspaceId The workspace&#39;s &#x60;id&#x60;, as returned when it was created or listed. (required)
      * @param workspacePatchRequest  (required)
-     * @param idempotencyKey  (optional)
+     * @param idempotencyKey Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection. (optional)
      * @return ApiResponse&lt;WorkspaceResponse&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -1137,9 +1137,9 @@ public class WorkspacesApi {
     /**
      * Update Workspace (asynchronously)
      * Rename a workspace.  Only the fields you send are changed.
-     * @param workspaceId  (required)
+     * @param workspaceId The workspace&#39;s &#x60;id&#x60;, as returned when it was created or listed. (required)
      * @param workspacePatchRequest  (required)
-     * @param idempotencyKey  (optional)
+     * @param idempotencyKey Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection. (optional)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -1159,8 +1159,8 @@ public class WorkspacesApi {
     }
     /**
      * Build call for updateWorkspaceMember
-     * @param workspaceId  (required)
-     * @param memberId  (required)
+     * @param workspaceId The workspace&#39;s &#x60;id&#x60;, as returned when it was created or listed. (required)
+     * @param memberId The workspace member&#39;s &#x60;id&#x60;, from the workspace&#39;s member list. (required)
      * @param workspaceMemberPatchRequest  (required)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
@@ -1243,8 +1243,8 @@ public class WorkspacesApi {
     /**
      * Update Workspace Member
      * Change a member&#39;s role.
-     * @param workspaceId  (required)
-     * @param memberId  (required)
+     * @param workspaceId The workspace&#39;s &#x60;id&#x60;, as returned when it was created or listed. (required)
+     * @param memberId The workspace member&#39;s &#x60;id&#x60;, from the workspace&#39;s member list. (required)
      * @param workspaceMemberPatchRequest  (required)
      * @return WorkspaceMemberOut
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -1263,8 +1263,8 @@ public class WorkspacesApi {
     /**
      * Update Workspace Member
      * Change a member&#39;s role.
-     * @param workspaceId  (required)
-     * @param memberId  (required)
+     * @param workspaceId The workspace&#39;s &#x60;id&#x60;, as returned when it was created or listed. (required)
+     * @param memberId The workspace member&#39;s &#x60;id&#x60;, from the workspace&#39;s member list. (required)
      * @param workspaceMemberPatchRequest  (required)
      * @return ApiResponse&lt;WorkspaceMemberOut&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -1284,8 +1284,8 @@ public class WorkspacesApi {
     /**
      * Update Workspace Member (asynchronously)
      * Change a member&#39;s role.
-     * @param workspaceId  (required)
-     * @param memberId  (required)
+     * @param workspaceId The workspace&#39;s &#x60;id&#x60;, as returned when it was created or listed. (required)
+     * @param memberId The workspace member&#39;s &#x60;id&#x60;, from the workspace&#39;s member list. (required)
      * @param workspaceMemberPatchRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call

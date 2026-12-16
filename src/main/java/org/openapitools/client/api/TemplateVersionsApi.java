@@ -77,7 +77,7 @@ public class TemplateVersionsApi {
 
     /**
      * Build call for createTemplateVersion
-     * @param templateId  (required)
+     * @param templateId The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_classic&#x60;, or the &#x60;id&#x60; of a custom template you created. (required)
      * @param templateVersionCreateRequest  (required)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
@@ -154,7 +154,7 @@ public class TemplateVersionsApi {
     /**
      * Create Template Version
      * Snapshot a template&#39;s current configuration as a new version.  A document can pin a version, so a render months later reproduces the design that was live when it was issued rather than today&#39;s.
-     * @param templateId  (required)
+     * @param templateId The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_classic&#x60;, or the &#x60;id&#x60; of a custom template you created. (required)
      * @param templateVersionCreateRequest  (required)
      * @return TemplateVersionResponse
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -173,7 +173,7 @@ public class TemplateVersionsApi {
     /**
      * Create Template Version
      * Snapshot a template&#39;s current configuration as a new version.  A document can pin a version, so a render months later reproduces the design that was live when it was issued rather than today&#39;s.
-     * @param templateId  (required)
+     * @param templateId The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_classic&#x60;, or the &#x60;id&#x60; of a custom template you created. (required)
      * @param templateVersionCreateRequest  (required)
      * @return ApiResponse&lt;TemplateVersionResponse&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -193,7 +193,7 @@ public class TemplateVersionsApi {
     /**
      * Create Template Version (asynchronously)
      * Snapshot a template&#39;s current configuration as a new version.  A document can pin a version, so a render months later reproduces the design that was live when it was issued rather than today&#39;s.
-     * @param templateId  (required)
+     * @param templateId The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_classic&#x60;, or the &#x60;id&#x60; of a custom template you created. (required)
      * @param templateVersionCreateRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -214,8 +214,8 @@ public class TemplateVersionsApi {
     }
     /**
      * Build call for getTemplateVersion
-     * @param templateId  (required)
-     * @param version  (required)
+     * @param templateId The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_classic&#x60;, or the &#x60;id&#x60; of a custom template you created. (required)
+     * @param version The template version&#39;s number, from the template&#39;s version list. (required)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -291,8 +291,8 @@ public class TemplateVersionsApi {
     /**
      * Get Template Version
      * One version&#39;s stored configuration.
-     * @param templateId  (required)
-     * @param version  (required)
+     * @param templateId The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_classic&#x60;, or the &#x60;id&#x60; of a custom template you created. (required)
+     * @param version The template version&#39;s number, from the template&#39;s version list. (required)
      * @return TemplateVersionResponse
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -310,8 +310,8 @@ public class TemplateVersionsApi {
     /**
      * Get Template Version
      * One version&#39;s stored configuration.
-     * @param templateId  (required)
-     * @param version  (required)
+     * @param templateId The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_classic&#x60;, or the &#x60;id&#x60; of a custom template you created. (required)
+     * @param version The template version&#39;s number, from the template&#39;s version list. (required)
      * @return ApiResponse&lt;TemplateVersionResponse&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -330,8 +330,8 @@ public class TemplateVersionsApi {
     /**
      * Get Template Version (asynchronously)
      * One version&#39;s stored configuration.
-     * @param templateId  (required)
-     * @param version  (required)
+     * @param templateId The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_classic&#x60;, or the &#x60;id&#x60; of a custom template you created. (required)
+     * @param version The template version&#39;s number, from the template&#39;s version list. (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -351,7 +351,7 @@ public class TemplateVersionsApi {
     }
     /**
      * Build call for listTemplateVersions
-     * @param templateId  (required)
+     * @param templateId The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_classic&#x60;, or the &#x60;id&#x60; of a custom template you created. (required)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -421,7 +421,7 @@ public class TemplateVersionsApi {
     /**
      * List Template Versions
      * Every published version of a custom template, newest first.
-     * @param templateId  (required)
+     * @param templateId The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_classic&#x60;, or the &#x60;id&#x60; of a custom template you created. (required)
      * @return TemplateVersionsListResponse
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -439,7 +439,7 @@ public class TemplateVersionsApi {
     /**
      * List Template Versions
      * Every published version of a custom template, newest first.
-     * @param templateId  (required)
+     * @param templateId The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_classic&#x60;, or the &#x60;id&#x60; of a custom template you created. (required)
      * @return ApiResponse&lt;TemplateVersionsListResponse&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -458,7 +458,7 @@ public class TemplateVersionsApi {
     /**
      * List Template Versions (asynchronously)
      * Every published version of a custom template, newest first.
-     * @param templateId  (required)
+     * @param templateId The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_classic&#x60;, or the &#x60;id&#x60; of a custom template you created. (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -478,8 +478,8 @@ public class TemplateVersionsApi {
     }
     /**
      * Build call for restoreTemplateVersion
-     * @param templateId  (required)
-     * @param version  (required)
+     * @param templateId The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_classic&#x60;, or the &#x60;id&#x60; of a custom template you created. (required)
+     * @param version The template version&#39;s number, from the template&#39;s version list. (required)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -555,8 +555,8 @@ public class TemplateVersionsApi {
     /**
      * Restore Template Version
      * Put a template back to the config a version recorded.  The template moves; the version does not. Restoring v1 over v3&#39;s config does not delete v3 or renumber anything — the next snapshot is v4, and the history stays a record of what happened rather than a record of the last decision. Take a version first if the config being replaced is worth keeping.
-     * @param templateId  (required)
-     * @param version  (required)
+     * @param templateId The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_classic&#x60;, or the &#x60;id&#x60; of a custom template you created. (required)
+     * @param version The template version&#39;s number, from the template&#39;s version list. (required)
      * @return TemplateVersionResponse
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -574,8 +574,8 @@ public class TemplateVersionsApi {
     /**
      * Restore Template Version
      * Put a template back to the config a version recorded.  The template moves; the version does not. Restoring v1 over v3&#39;s config does not delete v3 or renumber anything — the next snapshot is v4, and the history stays a record of what happened rather than a record of the last decision. Take a version first if the config being replaced is worth keeping.
-     * @param templateId  (required)
-     * @param version  (required)
+     * @param templateId The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_classic&#x60;, or the &#x60;id&#x60; of a custom template you created. (required)
+     * @param version The template version&#39;s number, from the template&#39;s version list. (required)
      * @return ApiResponse&lt;TemplateVersionResponse&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -594,8 +594,8 @@ public class TemplateVersionsApi {
     /**
      * Restore Template Version (asynchronously)
      * Put a template back to the config a version recorded.  The template moves; the version does not. Restoring v1 over v3&#39;s config does not delete v3 or renumber anything — the next snapshot is v4, and the history stays a record of what happened rather than a record of the last decision. Take a version first if the config being replaced is worth keeping.
-     * @param templateId  (required)
-     * @param version  (required)
+     * @param templateId The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_classic&#x60;, or the &#x60;id&#x60; of a custom template you created. (required)
+     * @param version The template version&#39;s number, from the template&#39;s version list. (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object

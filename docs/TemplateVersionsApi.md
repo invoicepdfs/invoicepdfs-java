@@ -38,7 +38,7 @@ public class Example {
     HTTPBearer.setBearerToken("BEARER TOKEN");
 
     TemplateVersionsApi apiInstance = new TemplateVersionsApi(defaultClient);
-    String templateId = "templateId_example"; // String | 
+    String templateId = "templateId_example"; // String | The template's `id`: a built-in one such as `tpl_classic`, or the `id` of a custom template you created.
     TemplateVersionCreateRequest templateVersionCreateRequest = new TemplateVersionCreateRequest(); // TemplateVersionCreateRequest | 
     try {
       TemplateVersionResponse result = apiInstance.createTemplateVersion(templateId, templateVersionCreateRequest);
@@ -58,7 +58,7 @@ public class Example {
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **templateId** | **String**|  | |
+| **templateId** | **String**| The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_classic&#x60;, or the &#x60;id&#x60; of a custom template you created. | |
 | **templateVersionCreateRequest** | [**TemplateVersionCreateRequest**](TemplateVersionCreateRequest.md)|  | |
 
 ### Return type
@@ -108,8 +108,8 @@ public class Example {
     HTTPBearer.setBearerToken("BEARER TOKEN");
 
     TemplateVersionsApi apiInstance = new TemplateVersionsApi(defaultClient);
-    String templateId = "templateId_example"; // String | 
-    Integer version = 56; // Integer | 
+    String templateId = "templateId_example"; // String | The template's `id`: a built-in one such as `tpl_classic`, or the `id` of a custom template you created.
+    Integer version = 56; // Integer | The template version's number, from the template's version list.
     try {
       TemplateVersionResponse result = apiInstance.getTemplateVersion(templateId, version);
       System.out.println(result);
@@ -128,8 +128,8 @@ public class Example {
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **templateId** | **String**|  | |
-| **version** | **Integer**|  | |
+| **templateId** | **String**| The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_classic&#x60;, or the &#x60;id&#x60; of a custom template you created. | |
+| **version** | **Integer**| The template version&#39;s number, from the template&#39;s version list. | |
 
 ### Return type
 
@@ -178,7 +178,7 @@ public class Example {
     HTTPBearer.setBearerToken("BEARER TOKEN");
 
     TemplateVersionsApi apiInstance = new TemplateVersionsApi(defaultClient);
-    String templateId = "templateId_example"; // String | 
+    String templateId = "templateId_example"; // String | The template's `id`: a built-in one such as `tpl_classic`, or the `id` of a custom template you created.
     try {
       TemplateVersionsListResponse result = apiInstance.listTemplateVersions(templateId);
       System.out.println(result);
@@ -197,7 +197,7 @@ public class Example {
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **templateId** | **String**|  | |
+| **templateId** | **String**| The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_classic&#x60;, or the &#x60;id&#x60; of a custom template you created. | |
 
 ### Return type
 
@@ -246,8 +246,8 @@ public class Example {
     HTTPBearer.setBearerToken("BEARER TOKEN");
 
     TemplateVersionsApi apiInstance = new TemplateVersionsApi(defaultClient);
-    String templateId = "templateId_example"; // String | 
-    Integer version = 56; // Integer | 
+    String templateId = "templateId_example"; // String | The template's `id`: a built-in one such as `tpl_classic`, or the `id` of a custom template you created.
+    Integer version = 56; // Integer | The template version's number, from the template's version list.
     try {
       TemplateVersionResponse result = apiInstance.restoreTemplateVersion(templateId, version);
       System.out.println(result);
@@ -266,8 +266,8 @@ public class Example {
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **templateId** | **String**|  | |
-| **version** | **Integer**|  | |
+| **templateId** | **String**| The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_classic&#x60;, or the &#x60;id&#x60; of a custom template you created. | |
+| **version** | **Integer**| The template version&#39;s number, from the template&#39;s version list. | |
 
 ### Return type
 

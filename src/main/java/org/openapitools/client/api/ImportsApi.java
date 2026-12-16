@@ -76,7 +76,7 @@ public class ImportsApi {
 
     /**
      * Build call for cancelImport
-     * @param importId  (required)
+     * @param importId The import&#39;s &#x60;id&#x60;, as returned when the file was uploaded. (required)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -146,7 +146,7 @@ public class ImportsApi {
     /**
      * Cancel Import
      * Discard an import without creating anything. Only while it is &#x60;pending&#x60; or &#x60;processing&#x60;.
-     * @param importId  (required)
+     * @param importId The import&#39;s &#x60;id&#x60;, as returned when the file was uploaded. (required)
      * @return ImportResponse
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -164,7 +164,7 @@ public class ImportsApi {
     /**
      * Cancel Import
      * Discard an import without creating anything. Only while it is &#x60;pending&#x60; or &#x60;processing&#x60;.
-     * @param importId  (required)
+     * @param importId The import&#39;s &#x60;id&#x60;, as returned when the file was uploaded. (required)
      * @return ApiResponse&lt;ImportResponse&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -183,7 +183,7 @@ public class ImportsApi {
     /**
      * Cancel Import (asynchronously)
      * Discard an import without creating anything. Only while it is &#x60;pending&#x60; or &#x60;processing&#x60;.
-     * @param importId  (required)
+     * @param importId The import&#39;s &#x60;id&#x60;, as returned when the file was uploaded. (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -203,7 +203,7 @@ public class ImportsApi {
     }
     /**
      * Build call for confirmImport
-     * @param importId  (required)
+     * @param importId The import&#39;s &#x60;id&#x60;, as returned when the file was uploaded. (required)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -273,7 +273,7 @@ public class ImportsApi {
     /**
      * Confirm Import
      * Commit a reviewed import, creating its documents.  Only from &#x60;pending&#x60; — an import already confirmed or cancelled returns &#x60;409&#x60;.
-     * @param importId  (required)
+     * @param importId The import&#39;s &#x60;id&#x60;, as returned when the file was uploaded. (required)
      * @return ImportResponse
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -291,7 +291,7 @@ public class ImportsApi {
     /**
      * Confirm Import
      * Commit a reviewed import, creating its documents.  Only from &#x60;pending&#x60; — an import already confirmed or cancelled returns &#x60;409&#x60;.
-     * @param importId  (required)
+     * @param importId The import&#39;s &#x60;id&#x60;, as returned when the file was uploaded. (required)
      * @return ApiResponse&lt;ImportResponse&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -310,7 +310,7 @@ public class ImportsApi {
     /**
      * Confirm Import (asynchronously)
      * Commit a reviewed import, creating its documents.  Only from &#x60;pending&#x60; — an import already confirmed or cancelled returns &#x60;409&#x60;.
-     * @param importId  (required)
+     * @param importId The import&#39;s &#x60;id&#x60;, as returned when the file was uploaded. (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -457,7 +457,7 @@ public class ImportsApi {
     }
     /**
      * Build call for getImport
-     * @param importId  (required)
+     * @param importId The import&#39;s &#x60;id&#x60;, as returned when the file was uploaded. (required)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -527,7 +527,7 @@ public class ImportsApi {
     /**
      * Get Import
      * An import&#39;s status and how many rows it holds.
-     * @param importId  (required)
+     * @param importId The import&#39;s &#x60;id&#x60;, as returned when the file was uploaded. (required)
      * @return ImportResponse
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -545,7 +545,7 @@ public class ImportsApi {
     /**
      * Get Import
      * An import&#39;s status and how many rows it holds.
-     * @param importId  (required)
+     * @param importId The import&#39;s &#x60;id&#x60;, as returned when the file was uploaded. (required)
      * @return ApiResponse&lt;ImportResponse&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -564,7 +564,7 @@ public class ImportsApi {
     /**
      * Get Import (asynchronously)
      * An import&#39;s status and how many rows it holds.
-     * @param importId  (required)
+     * @param importId The import&#39;s &#x60;id&#x60;, as returned when the file was uploaded. (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object

@@ -75,8 +75,8 @@ public class LogsApi {
 
     /**
      * Build call for listLogs
-     * @param status  (optional, default to )
-     * @param limit  (optional, default to 100)
+     * @param status &#x60;success&#x60; for requests answered below 400, &#x60;error&#x60; for 400 and above. Omit it for both. (optional, default to )
+     * @param limit How many items to return in this page. Fewer come back on the last page. (optional, default to 100)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -148,8 +148,8 @@ public class LogsApi {
     /**
      * List Logs
      * Recent API requests made with your keys, newest first.  Method, path, status, duration and the request and response bodies, so you can see what an integration actually sent rather than what it meant to.  Filter to &#x60;success&#x60; or &#x60;error&#x60; with &#x60;status&#x60;. How long these are kept depends on the plan — &#x60;get_usage_limits&#x60; reports the retention.
-     * @param status  (optional, default to )
-     * @param limit  (optional, default to 100)
+     * @param status &#x60;success&#x60; for requests answered below 400, &#x60;error&#x60; for 400 and above. Omit it for both. (optional, default to )
+     * @param limit How many items to return in this page. Fewer come back on the last page. (optional, default to 100)
      * @return ApiRequestLogsListResponse
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -167,8 +167,8 @@ public class LogsApi {
     /**
      * List Logs
      * Recent API requests made with your keys, newest first.  Method, path, status, duration and the request and response bodies, so you can see what an integration actually sent rather than what it meant to.  Filter to &#x60;success&#x60; or &#x60;error&#x60; with &#x60;status&#x60;. How long these are kept depends on the plan — &#x60;get_usage_limits&#x60; reports the retention.
-     * @param status  (optional, default to )
-     * @param limit  (optional, default to 100)
+     * @param status &#x60;success&#x60; for requests answered below 400, &#x60;error&#x60; for 400 and above. Omit it for both. (optional, default to )
+     * @param limit How many items to return in this page. Fewer come back on the last page. (optional, default to 100)
      * @return ApiResponse&lt;ApiRequestLogsListResponse&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -187,8 +187,8 @@ public class LogsApi {
     /**
      * List Logs (asynchronously)
      * Recent API requests made with your keys, newest first.  Method, path, status, duration and the request and response bodies, so you can see what an integration actually sent rather than what it meant to.  Filter to &#x60;success&#x60; or &#x60;error&#x60; with &#x60;status&#x60;. How long these are kept depends on the plan — &#x60;get_usage_limits&#x60; reports the retention.
-     * @param status  (optional, default to )
-     * @param limit  (optional, default to 100)
+     * @param status &#x60;success&#x60; for requests answered below 400, &#x60;error&#x60; for 400 and above. Omit it for both. (optional, default to )
+     * @param limit How many items to return in this page. Fewer come back on the last page. (optional, default to 100)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object

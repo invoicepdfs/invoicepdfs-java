@@ -38,7 +38,7 @@ public class Example {
     HTTPBearer.setBearerToken("BEARER TOKEN");
 
     JobsApi apiInstance = new JobsApi(defaultClient);
-    String jobId = "jobId_example"; // String | 
+    String jobId = "jobId_example"; // String | The job's `id`, as returned when the job was started.
     try {
       JobResponse result = apiInstance.cancelJob(jobId);
       System.out.println(result);
@@ -57,7 +57,7 @@ public class Example {
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **jobId** | **String**|  | |
+| **jobId** | **String**| The job&#39;s &#x60;id&#x60;, as returned when the job was started. | |
 
 ### Return type
 
@@ -106,7 +106,7 @@ public class Example {
     HTTPBearer.setBearerToken("BEARER TOKEN");
 
     JobsApi apiInstance = new JobsApi(defaultClient);
-    String jobId = "jobId_example"; // String | 
+    String jobId = "jobId_example"; // String | The job's `id`, as returned when the job was started.
     try {
       JobResponse result = apiInstance.getJob(jobId);
       System.out.println(result);
@@ -125,7 +125,7 @@ public class Example {
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **jobId** | **String**|  | |
+| **jobId** | **String**| The job&#39;s &#x60;id&#x60;, as returned when the job was started. | |
 
 ### Return type
 
@@ -174,8 +174,8 @@ public class Example {
     HTTPBearer.setBearerToken("BEARER TOKEN");
 
     JobsApi apiInstance = new JobsApi(defaultClient);
-    Integer limit = 50; // Integer | 
-    String cursor = "cursor_example"; // String | 
+    Integer limit = 50; // Integer | How many items to return in this page. Fewer come back on the last page.
+    String cursor = "cursor_example"; // String | Where the page starts: the `pagination.next_cursor` from the previous page's response. Omit it for the first page; when `pagination.has_more` is false there are no more pages.
     try {
       JobsListResponse result = apiInstance.listJobs(limit, cursor);
       System.out.println(result);
@@ -194,8 +194,8 @@ public class Example {
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **limit** | **Integer**|  | [optional] [default to 50] |
-| **cursor** | **String**|  | [optional] |
+| **limit** | **Integer**| How many items to return in this page. Fewer come back on the last page. | [optional] [default to 50] |
+| **cursor** | **String**| Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages. | [optional] |
 
 ### Return type
 
@@ -244,7 +244,7 @@ public class Example {
     HTTPBearer.setBearerToken("BEARER TOKEN");
 
     JobsApi apiInstance = new JobsApi(defaultClient);
-    String jobId = "jobId_example"; // String | 
+    String jobId = "jobId_example"; // String | The job's `id`, as returned when the job was started.
     try {
       JobResponse result = apiInstance.retryJob(jobId);
       System.out.println(result);
@@ -263,7 +263,7 @@ public class Example {
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **jobId** | **String**|  | |
+| **jobId** | **String**| The job&#39;s &#x60;id&#x60;, as returned when the job was started. | |
 
 ### Return type
 

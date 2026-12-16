@@ -37,7 +37,7 @@ public class Example {
     HTTPBearer.setBearerToken("BEARER TOKEN");
 
     DocumentAttachmentsApi apiInstance = new DocumentAttachmentsApi(defaultClient);
-    String documentId = "documentId_example"; // String | 
+    String documentId = "documentId_example"; // String | The document's `id`, as returned when it was created or listed.
     InvoiceAttachmentCreateRequest invoiceAttachmentCreateRequest = new InvoiceAttachmentCreateRequest(); // InvoiceAttachmentCreateRequest | 
     try {
       InvoiceAttachmentResponse result = apiInstance.createDocumentAttachment(documentId, invoiceAttachmentCreateRequest);
@@ -57,7 +57,7 @@ public class Example {
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **documentId** | **String**|  | |
+| **documentId** | **String**| The document&#39;s &#x60;id&#x60;, as returned when it was created or listed. | |
 | **invoiceAttachmentCreateRequest** | [**InvoiceAttachmentCreateRequest**](InvoiceAttachmentCreateRequest.md)|  | |
 
 ### Return type
@@ -107,8 +107,8 @@ public class Example {
     HTTPBearer.setBearerToken("BEARER TOKEN");
 
     DocumentAttachmentsApi apiInstance = new DocumentAttachmentsApi(defaultClient);
-    String documentId = "documentId_example"; // String | 
-    String attachmentId = "attachmentId_example"; // String | 
+    String documentId = "documentId_example"; // String | The document's `id`, as returned when it was created or listed.
+    String attachmentId = "attachmentId_example"; // String | The attachment's `id`, from the document's attachment list.
     try {
       SimpleBoolResponse result = apiInstance.deleteDocumentAttachment(documentId, attachmentId);
       System.out.println(result);
@@ -127,8 +127,8 @@ public class Example {
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **documentId** | **String**|  | |
-| **attachmentId** | **String**|  | |
+| **documentId** | **String**| The document&#39;s &#x60;id&#x60;, as returned when it was created or listed. | |
+| **attachmentId** | **String**| The attachment&#39;s &#x60;id&#x60;, from the document&#39;s attachment list. | |
 
 ### Return type
 
@@ -177,7 +177,7 @@ public class Example {
     HTTPBearer.setBearerToken("BEARER TOKEN");
 
     DocumentAttachmentsApi apiInstance = new DocumentAttachmentsApi(defaultClient);
-    String documentId = "documentId_example"; // String | 
+    String documentId = "documentId_example"; // String | The document's `id`, as returned when it was created or listed.
     try {
       InvoiceAttachmentsListResponse result = apiInstance.listDocumentAttachments(documentId);
       System.out.println(result);
@@ -196,7 +196,7 @@ public class Example {
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **documentId** | **String**|  | |
+| **documentId** | **String**| The document&#39;s &#x60;id&#x60;, as returned when it was created or listed. | |
 
 ### Return type
 

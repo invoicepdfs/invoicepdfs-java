@@ -210,7 +210,7 @@ public class WebhooksApi {
     }
     /**
      * Build call for deleteWebhookEndpoint
-     * @param endpointId  (required)
+     * @param endpointId The webhook endpoint&#39;s &#x60;id&#x60;, as returned when it was created or listed. (required)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -280,7 +280,7 @@ public class WebhooksApi {
     /**
      * Delete Webhook Endpoint
      * Remove an endpoint and its delivery history.  The endpoint&#39;s delivery records are deleted with it, including any still waiting to be retried. To stop deliveries without losing the history, set &#x60;is_active&#x60; to false instead.
-     * @param endpointId  (required)
+     * @param endpointId The webhook endpoint&#39;s &#x60;id&#x60;, as returned when it was created or listed. (required)
      * @return SimpleBoolResponse
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -298,7 +298,7 @@ public class WebhooksApi {
     /**
      * Delete Webhook Endpoint
      * Remove an endpoint and its delivery history.  The endpoint&#39;s delivery records are deleted with it, including any still waiting to be retried. To stop deliveries without losing the history, set &#x60;is_active&#x60; to false instead.
-     * @param endpointId  (required)
+     * @param endpointId The webhook endpoint&#39;s &#x60;id&#x60;, as returned when it was created or listed. (required)
      * @return ApiResponse&lt;SimpleBoolResponse&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -317,7 +317,7 @@ public class WebhooksApi {
     /**
      * Delete Webhook Endpoint (asynchronously)
      * Remove an endpoint and its delivery history.  The endpoint&#39;s delivery records are deleted with it, including any still waiting to be retried. To stop deliveries without losing the history, set &#x60;is_active&#x60; to false instead.
-     * @param endpointId  (required)
+     * @param endpointId The webhook endpoint&#39;s &#x60;id&#x60;, as returned when it was created or listed. (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -337,7 +337,7 @@ public class WebhooksApi {
     }
     /**
      * Build call for getWebhookDelivery
-     * @param deliveryId  (required)
+     * @param deliveryId The delivery&#39;s &#x60;id&#x60;, from the list of deliveries. (required)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -407,7 +407,7 @@ public class WebhooksApi {
     /**
      * Get Webhook Delivery
      * One webhook delivery by id — an HTTP POST to one of your endpoints.  Not to be confused with &#x60;get_delivery&#x60;, which is an email sent to a customer.
-     * @param deliveryId  (required)
+     * @param deliveryId The delivery&#39;s &#x60;id&#x60;, from the list of deliveries. (required)
      * @return WebhookDeliveryResponse
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -425,7 +425,7 @@ public class WebhooksApi {
     /**
      * Get Webhook Delivery
      * One webhook delivery by id — an HTTP POST to one of your endpoints.  Not to be confused with &#x60;get_delivery&#x60;, which is an email sent to a customer.
-     * @param deliveryId  (required)
+     * @param deliveryId The delivery&#39;s &#x60;id&#x60;, from the list of deliveries. (required)
      * @return ApiResponse&lt;WebhookDeliveryResponse&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -444,7 +444,7 @@ public class WebhooksApi {
     /**
      * Get Webhook Delivery (asynchronously)
      * One webhook delivery by id — an HTTP POST to one of your endpoints.  Not to be confused with &#x60;get_delivery&#x60;, which is an email sent to a customer.
-     * @param deliveryId  (required)
+     * @param deliveryId The delivery&#39;s &#x60;id&#x60;, from the list of deliveries. (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -464,7 +464,7 @@ public class WebhooksApi {
     }
     /**
      * Build call for getWebhookEndpoint
-     * @param endpointId  (required)
+     * @param endpointId The webhook endpoint&#39;s &#x60;id&#x60;, as returned when it was created or listed. (required)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -534,7 +534,7 @@ public class WebhooksApi {
     /**
      * Get Webhook Endpoint
      * One webhook endpoint by id.
-     * @param endpointId  (required)
+     * @param endpointId The webhook endpoint&#39;s &#x60;id&#x60;, as returned when it was created or listed. (required)
      * @return WebhookEndpointResponse
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -552,7 +552,7 @@ public class WebhooksApi {
     /**
      * Get Webhook Endpoint
      * One webhook endpoint by id.
-     * @param endpointId  (required)
+     * @param endpointId The webhook endpoint&#39;s &#x60;id&#x60;, as returned when it was created or listed. (required)
      * @return ApiResponse&lt;WebhookEndpointResponse&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -571,7 +571,7 @@ public class WebhooksApi {
     /**
      * Get Webhook Endpoint (asynchronously)
      * One webhook endpoint by id.
-     * @param endpointId  (required)
+     * @param endpointId The webhook endpoint&#39;s &#x60;id&#x60;, as returned when it was created or listed. (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -591,8 +591,8 @@ public class WebhooksApi {
     }
     /**
      * Build call for listWebhookDeliveries
-     * @param limit  (optional, default to 50)
-     * @param cursor  (optional)
+     * @param limit How many items to return in this page. Fewer come back on the last page. (optional, default to 50)
+     * @param cursor Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages. (optional)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -664,8 +664,8 @@ public class WebhooksApi {
     /**
      * List Webhook Deliveries
      * Every webhook delivery attempt on the account, newest first.  One row per attempt to POST an event to one of your endpoints, with the HTTP status and attempt count. For emails sent to your customers, see &#x60;get_delivery&#x60;.
-     * @param limit  (optional, default to 50)
-     * @param cursor  (optional)
+     * @param limit How many items to return in this page. Fewer come back on the last page. (optional, default to 50)
+     * @param cursor Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages. (optional)
      * @return WebhookDeliveriesListResponse
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -683,8 +683,8 @@ public class WebhooksApi {
     /**
      * List Webhook Deliveries
      * Every webhook delivery attempt on the account, newest first.  One row per attempt to POST an event to one of your endpoints, with the HTTP status and attempt count. For emails sent to your customers, see &#x60;get_delivery&#x60;.
-     * @param limit  (optional, default to 50)
-     * @param cursor  (optional)
+     * @param limit How many items to return in this page. Fewer come back on the last page. (optional, default to 50)
+     * @param cursor Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages. (optional)
      * @return ApiResponse&lt;WebhookDeliveriesListResponse&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -703,8 +703,8 @@ public class WebhooksApi {
     /**
      * List Webhook Deliveries (asynchronously)
      * Every webhook delivery attempt on the account, newest first.  One row per attempt to POST an event to one of your endpoints, with the HTTP status and attempt count. For emails sent to your customers, see &#x60;get_delivery&#x60;.
-     * @param limit  (optional, default to 50)
-     * @param cursor  (optional)
+     * @param limit How many items to return in this page. Fewer come back on the last page. (optional, default to 50)
+     * @param cursor Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages. (optional)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -724,8 +724,8 @@ public class WebhooksApi {
     }
     /**
      * Build call for listWebhookEndpoints
-     * @param limit  (optional, default to 50)
-     * @param cursor  (optional)
+     * @param limit How many items to return in this page. Fewer come back on the last page. (optional, default to 50)
+     * @param cursor Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages. (optional)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -797,8 +797,8 @@ public class WebhooksApi {
     /**
      * List Webhook Endpoints
      * Every webhook endpoint registered on the account, newest first.
-     * @param limit  (optional, default to 50)
-     * @param cursor  (optional)
+     * @param limit How many items to return in this page. Fewer come back on the last page. (optional, default to 50)
+     * @param cursor Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages. (optional)
      * @return WebhookEndpointsListResponse
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -816,8 +816,8 @@ public class WebhooksApi {
     /**
      * List Webhook Endpoints
      * Every webhook endpoint registered on the account, newest first.
-     * @param limit  (optional, default to 50)
-     * @param cursor  (optional)
+     * @param limit How many items to return in this page. Fewer come back on the last page. (optional, default to 50)
+     * @param cursor Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages. (optional)
      * @return ApiResponse&lt;WebhookEndpointsListResponse&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -836,8 +836,8 @@ public class WebhooksApi {
     /**
      * List Webhook Endpoints (asynchronously)
      * Every webhook endpoint registered on the account, newest first.
-     * @param limit  (optional, default to 50)
-     * @param cursor  (optional)
+     * @param limit How many items to return in this page. Fewer come back on the last page. (optional, default to 50)
+     * @param cursor Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages. (optional)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -857,7 +857,7 @@ public class WebhooksApi {
     }
     /**
      * Build call for retryWebhookDelivery
-     * @param deliveryId  (required)
+     * @param deliveryId The delivery&#39;s &#x60;id&#x60;, from the list of deliveries. (required)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -927,7 +927,7 @@ public class WebhooksApi {
     /**
      * Retry Webhook Delivery
      * Send a failed or pending webhook delivery again, immediately.  Resets the attempt counter on the same delivery and dispatches it without waiting for the retry schedule. Failed deliveries are already retried automatically with backoff, so this is for after those are exhausted — or to send a delivery created by &#x60;test_webhook_endpoint&#x60;.  Refused with 409 in any other status. To re-send an email, use &#x60;retry_delivery&#x60;.
-     * @param deliveryId  (required)
+     * @param deliveryId The delivery&#39;s &#x60;id&#x60;, from the list of deliveries. (required)
      * @return WebhookDeliveryResponse
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -945,7 +945,7 @@ public class WebhooksApi {
     /**
      * Retry Webhook Delivery
      * Send a failed or pending webhook delivery again, immediately.  Resets the attempt counter on the same delivery and dispatches it without waiting for the retry schedule. Failed deliveries are already retried automatically with backoff, so this is for after those are exhausted — or to send a delivery created by &#x60;test_webhook_endpoint&#x60;.  Refused with 409 in any other status. To re-send an email, use &#x60;retry_delivery&#x60;.
-     * @param deliveryId  (required)
+     * @param deliveryId The delivery&#39;s &#x60;id&#x60;, from the list of deliveries. (required)
      * @return ApiResponse&lt;WebhookDeliveryResponse&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -964,7 +964,7 @@ public class WebhooksApi {
     /**
      * Retry Webhook Delivery (asynchronously)
      * Send a failed or pending webhook delivery again, immediately.  Resets the attempt counter on the same delivery and dispatches it without waiting for the retry schedule. Failed deliveries are already retried automatically with backoff, so this is for after those are exhausted — or to send a delivery created by &#x60;test_webhook_endpoint&#x60;.  Refused with 409 in any other status. To re-send an email, use &#x60;retry_delivery&#x60;.
-     * @param deliveryId  (required)
+     * @param deliveryId The delivery&#39;s &#x60;id&#x60;, from the list of deliveries. (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -984,7 +984,7 @@ public class WebhooksApi {
     }
     /**
      * Build call for rotateWebhookSecret
-     * @param endpointId  (required)
+     * @param endpointId The webhook endpoint&#39;s &#x60;id&#x60;, as returned when it was created or listed. (required)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -1054,7 +1054,7 @@ public class WebhooksApi {
     /**
      * Rotate Webhook Secret
      * Issue a new signing secret and return it.  This is the only response that contains the secret, so it is also how you obtain the first one after creating an endpoint. The previous secret stops being accepted immediately: signatures computed with it will not verify.
-     * @param endpointId  (required)
+     * @param endpointId The webhook endpoint&#39;s &#x60;id&#x60;, as returned when it was created or listed. (required)
      * @return WebhookSecretResponse
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -1072,7 +1072,7 @@ public class WebhooksApi {
     /**
      * Rotate Webhook Secret
      * Issue a new signing secret and return it.  This is the only response that contains the secret, so it is also how you obtain the first one after creating an endpoint. The previous secret stops being accepted immediately: signatures computed with it will not verify.
-     * @param endpointId  (required)
+     * @param endpointId The webhook endpoint&#39;s &#x60;id&#x60;, as returned when it was created or listed. (required)
      * @return ApiResponse&lt;WebhookSecretResponse&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -1091,7 +1091,7 @@ public class WebhooksApi {
     /**
      * Rotate Webhook Secret (asynchronously)
      * Issue a new signing secret and return it.  This is the only response that contains the secret, so it is also how you obtain the first one after creating an endpoint. The previous secret stops being accepted immediately: signatures computed with it will not verify.
-     * @param endpointId  (required)
+     * @param endpointId The webhook endpoint&#39;s &#x60;id&#x60;, as returned when it was created or listed. (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -1111,7 +1111,7 @@ public class WebhooksApi {
     }
     /**
      * Build call for testWebhookEndpoint
-     * @param endpointId  (required)
+     * @param endpointId The webhook endpoint&#39;s &#x60;id&#x60;, as returned when it was created or listed. (required)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -1181,7 +1181,7 @@ public class WebhooksApi {
     /**
      * Test Webhook Endpoint
      * Send a test event to this endpoint.  Delivers a &#x60;test&#x60; event immediately, so you can confirm the URL is reachable and your signature check works before real events depend on it.  Returns straight away with the delivery in &#x60;pending&#x60;; follow it with &#x60;get_webhook_delivery&#x60; to see whether it arrived.
-     * @param endpointId  (required)
+     * @param endpointId The webhook endpoint&#39;s &#x60;id&#x60;, as returned when it was created or listed. (required)
      * @return WebhookDeliveryResponse
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -1199,7 +1199,7 @@ public class WebhooksApi {
     /**
      * Test Webhook Endpoint
      * Send a test event to this endpoint.  Delivers a &#x60;test&#x60; event immediately, so you can confirm the URL is reachable and your signature check works before real events depend on it.  Returns straight away with the delivery in &#x60;pending&#x60;; follow it with &#x60;get_webhook_delivery&#x60; to see whether it arrived.
-     * @param endpointId  (required)
+     * @param endpointId The webhook endpoint&#39;s &#x60;id&#x60;, as returned when it was created or listed. (required)
      * @return ApiResponse&lt;WebhookDeliveryResponse&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -1218,7 +1218,7 @@ public class WebhooksApi {
     /**
      * Test Webhook Endpoint (asynchronously)
      * Send a test event to this endpoint.  Delivers a &#x60;test&#x60; event immediately, so you can confirm the URL is reachable and your signature check works before real events depend on it.  Returns straight away with the delivery in &#x60;pending&#x60;; follow it with &#x60;get_webhook_delivery&#x60; to see whether it arrived.
-     * @param endpointId  (required)
+     * @param endpointId The webhook endpoint&#39;s &#x60;id&#x60;, as returned when it was created or listed. (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -1238,7 +1238,7 @@ public class WebhooksApi {
     }
     /**
      * Build call for updateWebhookEndpoint
-     * @param endpointId  (required)
+     * @param endpointId The webhook endpoint&#39;s &#x60;id&#x60;, as returned when it was created or listed. (required)
      * @param webhookEndpointPatchRequest  (required)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
@@ -1315,7 +1315,7 @@ public class WebhooksApi {
     /**
      * Update Webhook Endpoint
      * Change an endpoint&#39;s URL, description, event list or active flag.  Only the fields you send are changed. Setting &#x60;is_active&#x60; to false stops new deliveries while keeping the endpoint and its history, which is the reversible alternative to deleting it.
-     * @param endpointId  (required)
+     * @param endpointId The webhook endpoint&#39;s &#x60;id&#x60;, as returned when it was created or listed. (required)
      * @param webhookEndpointPatchRequest  (required)
      * @return WebhookEndpointResponse
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -1334,7 +1334,7 @@ public class WebhooksApi {
     /**
      * Update Webhook Endpoint
      * Change an endpoint&#39;s URL, description, event list or active flag.  Only the fields you send are changed. Setting &#x60;is_active&#x60; to false stops new deliveries while keeping the endpoint and its history, which is the reversible alternative to deleting it.
-     * @param endpointId  (required)
+     * @param endpointId The webhook endpoint&#39;s &#x60;id&#x60;, as returned when it was created or listed. (required)
      * @param webhookEndpointPatchRequest  (required)
      * @return ApiResponse&lt;WebhookEndpointResponse&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -1354,7 +1354,7 @@ public class WebhooksApi {
     /**
      * Update Webhook Endpoint (asynchronously)
      * Change an endpoint&#39;s URL, description, event list or active flag.  Only the fields you send are changed. Setting &#x60;is_active&#x60; to false stops new deliveries while keeping the endpoint and its history, which is the reversible alternative to deleting it.
-     * @param endpointId  (required)
+     * @param endpointId The webhook endpoint&#39;s &#x60;id&#x60;, as returned when it was created or listed. (required)
      * @param webhookEndpointPatchRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call

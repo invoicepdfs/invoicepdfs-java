@@ -80,7 +80,7 @@ public class CustomersApi {
     /**
      * Build call for createCustomer
      * @param customerCreate  (required)
-     * @param idempotencyKey  (optional)
+     * @param idempotencyKey Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection. (optional)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -153,9 +153,9 @@ public class CustomersApi {
 
     /**
      * Create Customer
-     * Store a customer you can bill repeatedly.  &#x60;tax_id&#x60; and &#x60;electronic_address&#x60; are what e-invoicing needs: a buyer VAT number and the Peppol identifier a receiver is addressed by. Neither is required for a plain PDF.
+     * Store a new customer you can bill repeatedly, and return it with its &#x60;id&#x60;.  Use it before creating a stored document or a recurring schedule, which take a &#x60;customer_id&#x60;. Stateless rendering does not need one — it takes the buyer inline. Every call creates a new customer; nothing is matched on name or email, so check &#x60;list_customers&#x60; first, and send an &#x60;Idempotency-Key&#x60; to make a retry safe. To change a customer use &#x60;update_customer&#x60;.  Only &#x60;name&#x60; is required. &#x60;tax_id&#x60; and &#x60;electronic_address&#x60; are what e-invoicing needs — a buyer VAT number and the Peppol identifier a receiver is addressed by — and neither is needed for a plain PDF.  Returns &#x60;data&#x60;, the stored customer, whose &#x60;id&#x60; (starts &#x60;cus_&#x60;) is the &#x60;customer_id&#x60; to pass on.
      * @param customerCreate  (required)
-     * @param idempotencyKey  (optional)
+     * @param idempotencyKey Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection. (optional)
      * @return CustomerResponse
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -172,9 +172,9 @@ public class CustomersApi {
 
     /**
      * Create Customer
-     * Store a customer you can bill repeatedly.  &#x60;tax_id&#x60; and &#x60;electronic_address&#x60; are what e-invoicing needs: a buyer VAT number and the Peppol identifier a receiver is addressed by. Neither is required for a plain PDF.
+     * Store a new customer you can bill repeatedly, and return it with its &#x60;id&#x60;.  Use it before creating a stored document or a recurring schedule, which take a &#x60;customer_id&#x60;. Stateless rendering does not need one — it takes the buyer inline. Every call creates a new customer; nothing is matched on name or email, so check &#x60;list_customers&#x60; first, and send an &#x60;Idempotency-Key&#x60; to make a retry safe. To change a customer use &#x60;update_customer&#x60;.  Only &#x60;name&#x60; is required. &#x60;tax_id&#x60; and &#x60;electronic_address&#x60; are what e-invoicing needs — a buyer VAT number and the Peppol identifier a receiver is addressed by — and neither is needed for a plain PDF.  Returns &#x60;data&#x60;, the stored customer, whose &#x60;id&#x60; (starts &#x60;cus_&#x60;) is the &#x60;customer_id&#x60; to pass on.
      * @param customerCreate  (required)
-     * @param idempotencyKey  (optional)
+     * @param idempotencyKey Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection. (optional)
      * @return ApiResponse&lt;CustomerResponse&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -192,9 +192,9 @@ public class CustomersApi {
 
     /**
      * Create Customer (asynchronously)
-     * Store a customer you can bill repeatedly.  &#x60;tax_id&#x60; and &#x60;electronic_address&#x60; are what e-invoicing needs: a buyer VAT number and the Peppol identifier a receiver is addressed by. Neither is required for a plain PDF.
+     * Store a new customer you can bill repeatedly, and return it with its &#x60;id&#x60;.  Use it before creating a stored document or a recurring schedule, which take a &#x60;customer_id&#x60;. Stateless rendering does not need one — it takes the buyer inline. Every call creates a new customer; nothing is matched on name or email, so check &#x60;list_customers&#x60; first, and send an &#x60;Idempotency-Key&#x60; to make a retry safe. To change a customer use &#x60;update_customer&#x60;.  Only &#x60;name&#x60; is required. &#x60;tax_id&#x60; and &#x60;electronic_address&#x60; are what e-invoicing needs — a buyer VAT number and the Peppol identifier a receiver is addressed by — and neither is needed for a plain PDF.  Returns &#x60;data&#x60;, the stored customer, whose &#x60;id&#x60; (starts &#x60;cus_&#x60;) is the &#x60;customer_id&#x60; to pass on.
      * @param customerCreate  (required)
-     * @param idempotencyKey  (optional)
+     * @param idempotencyKey Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection. (optional)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -214,7 +214,7 @@ public class CustomersApi {
     }
     /**
      * Build call for deleteCustomer
-     * @param customerId  (required)
+     * @param customerId The customer&#39;s &#x60;id&#x60; (starts &#x60;cus_&#x60;), as returned when it was created or listed. (required)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -285,7 +285,7 @@ public class CustomersApi {
     /**
      * Delete Customer
      * Remove a customer.  &#x60;409&#x60; if any document still references them, naming what does. History is kept rather than rewritten.
-     * @param customerId  (required)
+     * @param customerId The customer&#39;s &#x60;id&#x60; (starts &#x60;cus_&#x60;), as returned when it was created or listed. (required)
      * @return SimpleBoolResponse
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -304,7 +304,7 @@ public class CustomersApi {
     /**
      * Delete Customer
      * Remove a customer.  &#x60;409&#x60; if any document still references them, naming what does. History is kept rather than rewritten.
-     * @param customerId  (required)
+     * @param customerId The customer&#39;s &#x60;id&#x60; (starts &#x60;cus_&#x60;), as returned when it was created or listed. (required)
      * @return ApiResponse&lt;SimpleBoolResponse&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -324,7 +324,7 @@ public class CustomersApi {
     /**
      * Delete Customer (asynchronously)
      * Remove a customer.  &#x60;409&#x60; if any document still references them, naming what does. History is kept rather than rewritten.
-     * @param customerId  (required)
+     * @param customerId The customer&#39;s &#x60;id&#x60; (starts &#x60;cus_&#x60;), as returned when it was created or listed. (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -345,7 +345,7 @@ public class CustomersApi {
     }
     /**
      * Build call for getCustomer
-     * @param customerId  (required)
+     * @param customerId The customer&#39;s &#x60;id&#x60; (starts &#x60;cus_&#x60;), as returned when it was created or listed. (required)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -414,8 +414,8 @@ public class CustomersApi {
 
     /**
      * Get Customer
-     * One stored customer.
-     * @param customerId  (required)
+     * Fetch one stored customer by its id.  Use it to read a customer&#39;s current details — for example the email to send a document to. To find an id, use &#x60;list_customers&#x60;; to change a customer, use &#x60;update_customer&#x60;.  Returns &#x60;data&#x60;, the customer as stored: &#x60;name&#x60;, &#x60;contact_name&#x60;, &#x60;email&#x60;, &#x60;phone&#x60;, &#x60;tax_id&#x60;, &#x60;billing_address&#x60;, &#x60;shipping_address&#x60;, &#x60;electronic_address&#x60; and &#x60;metadata&#x60;, with its &#x60;id&#x60;, &#x60;created_at&#x60; and &#x60;updated_at&#x60;. An id that does not exist, or belongs to another account, is a 404 &#x60;not_found&#x60;.
+     * @param customerId The customer&#39;s &#x60;id&#x60; (starts &#x60;cus_&#x60;), as returned when it was created or listed. (required)
      * @return CustomerResponse
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -432,8 +432,8 @@ public class CustomersApi {
 
     /**
      * Get Customer
-     * One stored customer.
-     * @param customerId  (required)
+     * Fetch one stored customer by its id.  Use it to read a customer&#39;s current details — for example the email to send a document to. To find an id, use &#x60;list_customers&#x60;; to change a customer, use &#x60;update_customer&#x60;.  Returns &#x60;data&#x60;, the customer as stored: &#x60;name&#x60;, &#x60;contact_name&#x60;, &#x60;email&#x60;, &#x60;phone&#x60;, &#x60;tax_id&#x60;, &#x60;billing_address&#x60;, &#x60;shipping_address&#x60;, &#x60;electronic_address&#x60; and &#x60;metadata&#x60;, with its &#x60;id&#x60;, &#x60;created_at&#x60; and &#x60;updated_at&#x60;. An id that does not exist, or belongs to another account, is a 404 &#x60;not_found&#x60;.
+     * @param customerId The customer&#39;s &#x60;id&#x60; (starts &#x60;cus_&#x60;), as returned when it was created or listed. (required)
      * @return ApiResponse&lt;CustomerResponse&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -451,8 +451,8 @@ public class CustomersApi {
 
     /**
      * Get Customer (asynchronously)
-     * One stored customer.
-     * @param customerId  (required)
+     * Fetch one stored customer by its id.  Use it to read a customer&#39;s current details — for example the email to send a document to. To find an id, use &#x60;list_customers&#x60;; to change a customer, use &#x60;update_customer&#x60;.  Returns &#x60;data&#x60;, the customer as stored: &#x60;name&#x60;, &#x60;contact_name&#x60;, &#x60;email&#x60;, &#x60;phone&#x60;, &#x60;tax_id&#x60;, &#x60;billing_address&#x60;, &#x60;shipping_address&#x60;, &#x60;electronic_address&#x60; and &#x60;metadata&#x60;, with its &#x60;id&#x60;, &#x60;created_at&#x60; and &#x60;updated_at&#x60;. An id that does not exist, or belongs to another account, is a 404 &#x60;not_found&#x60;.
+     * @param customerId The customer&#39;s &#x60;id&#x60; (starts &#x60;cus_&#x60;), as returned when it was created or listed. (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -472,8 +472,8 @@ public class CustomersApi {
     }
     /**
      * Build call for listCustomers
-     * @param limit  (optional, default to 50)
-     * @param cursor  (optional)
+     * @param limit How many items to return in this page. Fewer come back on the last page. (optional, default to 50)
+     * @param cursor Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages. (optional)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -544,9 +544,9 @@ public class CustomersApi {
 
     /**
      * List Customers
-     * The people and companies you bill, newest first.  Cursor-paginated. A customer is optional — the stateless render endpoints take a buyer inline — but storing one lets a document reference it by id.
-     * @param limit  (optional, default to 50)
-     * @param cursor  (optional)
+     * List the people and companies you bill, newest first.  Use it to find a customer&#39;s &#x60;id&#x60; before creating a document or schedule for them, or to check whether a customer already exists before creating one. For a single customer whose id you know, &#x60;get_customer&#x60; is cheaper.  Returns &#x60;data&#x60;, a page of full customer records — the same shape &#x60;get_customer&#x60; returns — and &#x60;pagination&#x60;; while &#x60;pagination.has_more&#x60; is true, pass &#x60;pagination.next_cursor&#x60; as &#x60;cursor&#x60; for the next page.
+     * @param limit How many items to return in this page. Fewer come back on the last page. (optional, default to 50)
+     * @param cursor Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages. (optional)
      * @return CustomersListResponse
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -563,9 +563,9 @@ public class CustomersApi {
 
     /**
      * List Customers
-     * The people and companies you bill, newest first.  Cursor-paginated. A customer is optional — the stateless render endpoints take a buyer inline — but storing one lets a document reference it by id.
-     * @param limit  (optional, default to 50)
-     * @param cursor  (optional)
+     * List the people and companies you bill, newest first.  Use it to find a customer&#39;s &#x60;id&#x60; before creating a document or schedule for them, or to check whether a customer already exists before creating one. For a single customer whose id you know, &#x60;get_customer&#x60; is cheaper.  Returns &#x60;data&#x60;, a page of full customer records — the same shape &#x60;get_customer&#x60; returns — and &#x60;pagination&#x60;; while &#x60;pagination.has_more&#x60; is true, pass &#x60;pagination.next_cursor&#x60; as &#x60;cursor&#x60; for the next page.
+     * @param limit How many items to return in this page. Fewer come back on the last page. (optional, default to 50)
+     * @param cursor Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages. (optional)
      * @return ApiResponse&lt;CustomersListResponse&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -583,9 +583,9 @@ public class CustomersApi {
 
     /**
      * List Customers (asynchronously)
-     * The people and companies you bill, newest first.  Cursor-paginated. A customer is optional — the stateless render endpoints take a buyer inline — but storing one lets a document reference it by id.
-     * @param limit  (optional, default to 50)
-     * @param cursor  (optional)
+     * List the people and companies you bill, newest first.  Use it to find a customer&#39;s &#x60;id&#x60; before creating a document or schedule for them, or to check whether a customer already exists before creating one. For a single customer whose id you know, &#x60;get_customer&#x60; is cheaper.  Returns &#x60;data&#x60;, a page of full customer records — the same shape &#x60;get_customer&#x60; returns — and &#x60;pagination&#x60;; while &#x60;pagination.has_more&#x60; is true, pass &#x60;pagination.next_cursor&#x60; as &#x60;cursor&#x60; for the next page.
+     * @param limit How many items to return in this page. Fewer come back on the last page. (optional, default to 50)
+     * @param cursor Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages. (optional)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -605,9 +605,9 @@ public class CustomersApi {
     }
     /**
      * Build call for updateCustomer
-     * @param customerId  (required)
+     * @param customerId The customer&#39;s &#x60;id&#x60; (starts &#x60;cus_&#x60;), as returned when it was created or listed. (required)
      * @param customerPatch  (required)
-     * @param idempotencyKey  (optional)
+     * @param idempotencyKey Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection. (optional)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -686,10 +686,10 @@ public class CustomersApi {
 
     /**
      * Update Customer
-     * Change a stored customer.  Only the fields you send are changed — omit one to leave it alone, send &#x60;null&#x60; to clear it. Documents already issued keep the details they were issued with; this does not rewrite them.
-     * @param customerId  (required)
+     * Change the details of a stored customer.  Use it to correct or complete a customer — an address, a VAT number, a Peppol address — rather than creating a second one. Only the fields you send change: omit one to leave it alone, send &#x60;null&#x60; to clear it. An address or other object you send replaces the stored one whole. Documents already created keep the details they were issued with; this does not rewrite them.  Returns &#x60;data&#x60;, the customer as it now stands. An unknown id is a 404 &#x60;not_found&#x60;. Send an &#x60;Idempotency-Key&#x60; to make a retry safe.
+     * @param customerId The customer&#39;s &#x60;id&#x60; (starts &#x60;cus_&#x60;), as returned when it was created or listed. (required)
      * @param customerPatch  (required)
-     * @param idempotencyKey  (optional)
+     * @param idempotencyKey Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection. (optional)
      * @return CustomerResponse
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -706,10 +706,10 @@ public class CustomersApi {
 
     /**
      * Update Customer
-     * Change a stored customer.  Only the fields you send are changed — omit one to leave it alone, send &#x60;null&#x60; to clear it. Documents already issued keep the details they were issued with; this does not rewrite them.
-     * @param customerId  (required)
+     * Change the details of a stored customer.  Use it to correct or complete a customer — an address, a VAT number, a Peppol address — rather than creating a second one. Only the fields you send change: omit one to leave it alone, send &#x60;null&#x60; to clear it. An address or other object you send replaces the stored one whole. Documents already created keep the details they were issued with; this does not rewrite them.  Returns &#x60;data&#x60;, the customer as it now stands. An unknown id is a 404 &#x60;not_found&#x60;. Send an &#x60;Idempotency-Key&#x60; to make a retry safe.
+     * @param customerId The customer&#39;s &#x60;id&#x60; (starts &#x60;cus_&#x60;), as returned when it was created or listed. (required)
      * @param customerPatch  (required)
-     * @param idempotencyKey  (optional)
+     * @param idempotencyKey Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection. (optional)
      * @return ApiResponse&lt;CustomerResponse&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -727,10 +727,10 @@ public class CustomersApi {
 
     /**
      * Update Customer (asynchronously)
-     * Change a stored customer.  Only the fields you send are changed — omit one to leave it alone, send &#x60;null&#x60; to clear it. Documents already issued keep the details they were issued with; this does not rewrite them.
-     * @param customerId  (required)
+     * Change the details of a stored customer.  Use it to correct or complete a customer — an address, a VAT number, a Peppol address — rather than creating a second one. Only the fields you send change: omit one to leave it alone, send &#x60;null&#x60; to clear it. An address or other object you send replaces the stored one whole. Documents already created keep the details they were issued with; this does not rewrite them.  Returns &#x60;data&#x60;, the customer as it now stands. An unknown id is a 404 &#x60;not_found&#x60;. Send an &#x60;Idempotency-Key&#x60; to make a retry safe.
+     * @param customerId The customer&#39;s &#x60;id&#x60; (starts &#x60;cus_&#x60;), as returned when it was created or listed. (required)
      * @param customerPatch  (required)
-     * @param idempotencyKey  (optional)
+     * @param idempotencyKey Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection. (optional)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object

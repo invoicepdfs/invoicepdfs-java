@@ -7,7 +7,7 @@
 
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
-|**legalName** | **String** |  |  [optional] |
+|**legalName** | **String** | Your registered company name. Printed as the seller&#39;s legal name, and as the name too unless &#x60;display_name&#x60; is set. |  [optional] |
 |**displayName** | **String** |  |  [optional] |
 |**contactName** | **String** |  |  [optional] |
 |**email** | **String** |  |  [optional] |

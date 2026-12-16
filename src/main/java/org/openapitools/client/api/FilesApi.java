@@ -77,7 +77,7 @@ public class FilesApi {
 
     /**
      * Build call for deleteFile
-     * @param fileId  (required)
+     * @param fileId The file&#39;s &#x60;id&#x60;, as returned when it was uploaded. (required)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -147,7 +147,7 @@ public class FilesApi {
     /**
      * Delete File
      * Remove a stored file.  &#x60;409&#x60; if a branding profile or a document attachment still references it.
-     * @param fileId  (required)
+     * @param fileId The file&#39;s &#x60;id&#x60;, as returned when it was uploaded. (required)
      * @return SimpleBoolResponse
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -165,7 +165,7 @@ public class FilesApi {
     /**
      * Delete File
      * Remove a stored file.  &#x60;409&#x60; if a branding profile or a document attachment still references it.
-     * @param fileId  (required)
+     * @param fileId The file&#39;s &#x60;id&#x60;, as returned when it was uploaded. (required)
      * @return ApiResponse&lt;SimpleBoolResponse&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -184,7 +184,7 @@ public class FilesApi {
     /**
      * Delete File (asynchronously)
      * Remove a stored file.  &#x60;409&#x60; if a branding profile or a document attachment still references it.
-     * @param fileId  (required)
+     * @param fileId The file&#39;s &#x60;id&#x60;, as returned when it was uploaded. (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -204,7 +204,7 @@ public class FilesApi {
     }
     /**
      * Build call for getFile
-     * @param fileId  (required)
+     * @param fileId The file&#39;s &#x60;id&#x60;, as returned when it was uploaded. (required)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -274,7 +274,7 @@ public class FilesApi {
     /**
      * Get File
      * A stored file&#39;s metadata — name, type and size.
-     * @param fileId  (required)
+     * @param fileId The file&#39;s &#x60;id&#x60;, as returned when it was uploaded. (required)
      * @return FileResponse
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -292,7 +292,7 @@ public class FilesApi {
     /**
      * Get File
      * A stored file&#39;s metadata — name, type and size.
-     * @param fileId  (required)
+     * @param fileId The file&#39;s &#x60;id&#x60;, as returned when it was uploaded. (required)
      * @return ApiResponse&lt;FileResponse&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -311,7 +311,7 @@ public class FilesApi {
     /**
      * Get File (asynchronously)
      * A stored file&#39;s metadata — name, type and size.
-     * @param fileId  (required)
+     * @param fileId The file&#39;s &#x60;id&#x60;, as returned when it was uploaded. (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -332,7 +332,7 @@ public class FilesApi {
     /**
      * Build call for uploadFile
      * @param _file  (required)
-     * @param idempotencyKey  (optional)
+     * @param idempotencyKey Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection. (optional)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -411,7 +411,7 @@ public class FilesApi {
      * Upload File
      * Store a file and get an id for it.  Where logos and document attachments come from: upload once, then reference the returned &#x60;file_id&#x60; from a branding profile or an attachment.
      * @param _file  (required)
-     * @param idempotencyKey  (optional)
+     * @param idempotencyKey Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection. (optional)
      * @return FileResponse
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -430,7 +430,7 @@ public class FilesApi {
      * Upload File
      * Store a file and get an id for it.  Where logos and document attachments come from: upload once, then reference the returned &#x60;file_id&#x60; from a branding profile or an attachment.
      * @param _file  (required)
-     * @param idempotencyKey  (optional)
+     * @param idempotencyKey Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection. (optional)
      * @return ApiResponse&lt;FileResponse&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -450,7 +450,7 @@ public class FilesApi {
      * Upload File (asynchronously)
      * Store a file and get an id for it.  Where logos and document attachments come from: upload once, then reference the returned &#x60;file_id&#x60; from a branding profile or an attachment.
      * @param _file  (required)
-     * @param idempotencyKey  (optional)
+     * @param idempotencyKey Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection. (optional)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object

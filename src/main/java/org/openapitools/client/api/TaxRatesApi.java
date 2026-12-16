@@ -206,7 +206,7 @@ public class TaxRatesApi {
     }
     /**
      * Build call for deleteTaxRate
-     * @param taxRateId  (required)
+     * @param taxRateId The tax rate&#39;s &#x60;id&#x60;, as returned when it was created or listed. (required)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -276,7 +276,7 @@ public class TaxRatesApi {
     /**
      * Delete Tax Rate
      * Remove a stored tax rate. Documents already issued are unaffected.
-     * @param taxRateId  (required)
+     * @param taxRateId The tax rate&#39;s &#x60;id&#x60;, as returned when it was created or listed. (required)
      * @return SimpleBoolResponse
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -294,7 +294,7 @@ public class TaxRatesApi {
     /**
      * Delete Tax Rate
      * Remove a stored tax rate. Documents already issued are unaffected.
-     * @param taxRateId  (required)
+     * @param taxRateId The tax rate&#39;s &#x60;id&#x60;, as returned when it was created or listed. (required)
      * @return ApiResponse&lt;SimpleBoolResponse&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -313,7 +313,7 @@ public class TaxRatesApi {
     /**
      * Delete Tax Rate (asynchronously)
      * Remove a stored tax rate. Documents already issued are unaffected.
-     * @param taxRateId  (required)
+     * @param taxRateId The tax rate&#39;s &#x60;id&#x60;, as returned when it was created or listed. (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -333,7 +333,7 @@ public class TaxRatesApi {
     }
     /**
      * Build call for getTaxRate
-     * @param taxRateId  (required)
+     * @param taxRateId The tax rate&#39;s &#x60;id&#x60;, as returned when it was created or listed. (required)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -403,7 +403,7 @@ public class TaxRatesApi {
     /**
      * Get Tax Rate
      * One stored tax rate.
-     * @param taxRateId  (required)
+     * @param taxRateId The tax rate&#39;s &#x60;id&#x60;, as returned when it was created or listed. (required)
      * @return TaxRateResponse
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -421,7 +421,7 @@ public class TaxRatesApi {
     /**
      * Get Tax Rate
      * One stored tax rate.
-     * @param taxRateId  (required)
+     * @param taxRateId The tax rate&#39;s &#x60;id&#x60;, as returned when it was created or listed. (required)
      * @return ApiResponse&lt;TaxRateResponse&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -440,7 +440,7 @@ public class TaxRatesApi {
     /**
      * Get Tax Rate (asynchronously)
      * One stored tax rate.
-     * @param taxRateId  (required)
+     * @param taxRateId The tax rate&#39;s &#x60;id&#x60;, as returned when it was created or listed. (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -460,8 +460,8 @@ public class TaxRatesApi {
     }
     /**
      * Build call for listTaxRates
-     * @param limit  (optional, default to 50)
-     * @param cursor  (optional)
+     * @param limit How many items to return in this page. Fewer come back on the last page. (optional, default to 50)
+     * @param cursor Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages. (optional)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -533,8 +533,8 @@ public class TaxRatesApi {
     /**
      * List Tax Rates
      * Named tax rates you can apply by reference, newest first.  A convenience, not a requirement: a line item can state its rate inline instead. Storing one means a rate change is made in a single place.
-     * @param limit  (optional, default to 50)
-     * @param cursor  (optional)
+     * @param limit How many items to return in this page. Fewer come back on the last page. (optional, default to 50)
+     * @param cursor Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages. (optional)
      * @return TaxRatesListResponse
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -552,8 +552,8 @@ public class TaxRatesApi {
     /**
      * List Tax Rates
      * Named tax rates you can apply by reference, newest first.  A convenience, not a requirement: a line item can state its rate inline instead. Storing one means a rate change is made in a single place.
-     * @param limit  (optional, default to 50)
-     * @param cursor  (optional)
+     * @param limit How many items to return in this page. Fewer come back on the last page. (optional, default to 50)
+     * @param cursor Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages. (optional)
      * @return ApiResponse&lt;TaxRatesListResponse&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -572,8 +572,8 @@ public class TaxRatesApi {
     /**
      * List Tax Rates (asynchronously)
      * Named tax rates you can apply by reference, newest first.  A convenience, not a requirement: a line item can state its rate inline instead. Storing one means a rate change is made in a single place.
-     * @param limit  (optional, default to 50)
-     * @param cursor  (optional)
+     * @param limit How many items to return in this page. Fewer come back on the last page. (optional, default to 50)
+     * @param cursor Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages. (optional)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -593,7 +593,7 @@ public class TaxRatesApi {
     }
     /**
      * Build call for updateTaxRate
-     * @param taxRateId  (required)
+     * @param taxRateId The tax rate&#39;s &#x60;id&#x60;, as returned when it was created or listed. (required)
      * @param taxRatePatchRequest  (required)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
@@ -670,7 +670,7 @@ public class TaxRatesApi {
     /**
      * Update Tax Rate
      * Change a stored tax rate.  Documents already issued keep the rate they were calculated with. This affects future documents only.
-     * @param taxRateId  (required)
+     * @param taxRateId The tax rate&#39;s &#x60;id&#x60;, as returned when it was created or listed. (required)
      * @param taxRatePatchRequest  (required)
      * @return TaxRateResponse
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -689,7 +689,7 @@ public class TaxRatesApi {
     /**
      * Update Tax Rate
      * Change a stored tax rate.  Documents already issued keep the rate they were calculated with. This affects future documents only.
-     * @param taxRateId  (required)
+     * @param taxRateId The tax rate&#39;s &#x60;id&#x60;, as returned when it was created or listed. (required)
      * @param taxRatePatchRequest  (required)
      * @return ApiResponse&lt;TaxRateResponse&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -709,7 +709,7 @@ public class TaxRatesApi {
     /**
      * Update Tax Rate (asynchronously)
      * Change a stored tax rate.  Documents already issued keep the rate they were calculated with. This affects future documents only.
-     * @param taxRateId  (required)
+     * @param taxRateId The tax rate&#39;s &#x60;id&#x60;, as returned when it was created or listed. (required)
      * @param taxRatePatchRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call

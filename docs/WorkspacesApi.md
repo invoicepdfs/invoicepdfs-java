@@ -43,9 +43,9 @@ public class Example {
     HTTPBearer.setBearerToken("BEARER TOKEN");
 
     WorkspacesApi apiInstance = new WorkspacesApi(defaultClient);
-    String workspaceId = "workspaceId_example"; // String | 
+    String workspaceId = "workspaceId_example"; // String | The workspace's `id`, as returned when it was created or listed.
     WorkspaceMemberCreateRequest workspaceMemberCreateRequest = new WorkspaceMemberCreateRequest(); // WorkspaceMemberCreateRequest | 
-    String idempotencyKey = "idempotencyKey_example"; // String | 
+    String idempotencyKey = "idempotencyKey_example"; // String | Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection.
     try {
       WorkspaceMembersListResponse result = apiInstance.addWorkspaceMember(workspaceId, workspaceMemberCreateRequest, idempotencyKey);
       System.out.println(result);
@@ -64,9 +64,9 @@ public class Example {
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **workspaceId** | **String**|  | |
+| **workspaceId** | **String**| The workspace&#39;s &#x60;id&#x60;, as returned when it was created or listed. | |
 | **workspaceMemberCreateRequest** | [**WorkspaceMemberCreateRequest**](WorkspaceMemberCreateRequest.md)|  | |
-| **idempotencyKey** | **String**|  | [optional] |
+| **idempotencyKey** | **String**| Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection. | [optional] |
 
 ### Return type
 
@@ -116,7 +116,7 @@ public class Example {
 
     WorkspacesApi apiInstance = new WorkspacesApi(defaultClient);
     WorkspaceCreateRequest workspaceCreateRequest = new WorkspaceCreateRequest(); // WorkspaceCreateRequest | 
-    String idempotencyKey = "idempotencyKey_example"; // String | 
+    String idempotencyKey = "idempotencyKey_example"; // String | Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection.
     try {
       WorkspaceResponse result = apiInstance.createWorkspace(workspaceCreateRequest, idempotencyKey);
       System.out.println(result);
@@ -136,7 +136,7 @@ public class Example {
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
 | **workspaceCreateRequest** | [**WorkspaceCreateRequest**](WorkspaceCreateRequest.md)|  | |
-| **idempotencyKey** | **String**|  | [optional] |
+| **idempotencyKey** | **String**| Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection. | [optional] |
 
 ### Return type
 
@@ -185,7 +185,7 @@ public class Example {
     HTTPBearer.setBearerToken("BEARER TOKEN");
 
     WorkspacesApi apiInstance = new WorkspacesApi(defaultClient);
-    String workspaceId = "workspaceId_example"; // String | 
+    String workspaceId = "workspaceId_example"; // String | The workspace's `id`, as returned when it was created or listed.
     try {
       SimpleBoolResponse result = apiInstance.deleteWorkspace(workspaceId);
       System.out.println(result);
@@ -204,7 +204,7 @@ public class Example {
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **workspaceId** | **String**|  | |
+| **workspaceId** | **String**| The workspace&#39;s &#x60;id&#x60;, as returned when it was created or listed. | |
 
 ### Return type
 
@@ -253,7 +253,7 @@ public class Example {
     HTTPBearer.setBearerToken("BEARER TOKEN");
 
     WorkspacesApi apiInstance = new WorkspacesApi(defaultClient);
-    String workspaceId = "workspaceId_example"; // String | 
+    String workspaceId = "workspaceId_example"; // String | The workspace's `id`, as returned when it was created or listed.
     try {
       WorkspaceResponse result = apiInstance.getWorkspace(workspaceId);
       System.out.println(result);
@@ -272,7 +272,7 @@ public class Example {
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **workspaceId** | **String**|  | |
+| **workspaceId** | **String**| The workspace&#39;s &#x60;id&#x60;, as returned when it was created or listed. | |
 
 ### Return type
 
@@ -321,7 +321,7 @@ public class Example {
     HTTPBearer.setBearerToken("BEARER TOKEN");
 
     WorkspacesApi apiInstance = new WorkspacesApi(defaultClient);
-    String workspaceId = "workspaceId_example"; // String | 
+    String workspaceId = "workspaceId_example"; // String | The workspace's `id`, as returned when it was created or listed.
     try {
       WorkspaceMembersListResponse result = apiInstance.listWorkspaceMembers(workspaceId);
       System.out.println(result);
@@ -340,7 +340,7 @@ public class Example {
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **workspaceId** | **String**|  | |
+| **workspaceId** | **String**| The workspace&#39;s &#x60;id&#x60;, as returned when it was created or listed. | |
 
 ### Return type
 
@@ -389,8 +389,8 @@ public class Example {
     HTTPBearer.setBearerToken("BEARER TOKEN");
 
     WorkspacesApi apiInstance = new WorkspacesApi(defaultClient);
-    Integer limit = 50; // Integer | 
-    String cursor = "cursor_example"; // String | 
+    Integer limit = 50; // Integer | How many items to return in this page. Fewer come back on the last page.
+    String cursor = "cursor_example"; // String | Where the page starts: the `pagination.next_cursor` from the previous page's response. Omit it for the first page; when `pagination.has_more` is false there are no more pages.
     try {
       WorkspacesListResponse result = apiInstance.listWorkspaces(limit, cursor);
       System.out.println(result);
@@ -409,8 +409,8 @@ public class Example {
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **limit** | **Integer**|  | [optional] [default to 50] |
-| **cursor** | **String**|  | [optional] |
+| **limit** | **Integer**| How many items to return in this page. Fewer come back on the last page. | [optional] [default to 50] |
+| **cursor** | **String**| Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages. | [optional] |
 
 ### Return type
 
@@ -459,8 +459,8 @@ public class Example {
     HTTPBearer.setBearerToken("BEARER TOKEN");
 
     WorkspacesApi apiInstance = new WorkspacesApi(defaultClient);
-    String workspaceId = "workspaceId_example"; // String | 
-    String memberId = "memberId_example"; // String | 
+    String workspaceId = "workspaceId_example"; // String | The workspace's `id`, as returned when it was created or listed.
+    String memberId = "memberId_example"; // String | The workspace member's `id`, from the workspace's member list.
     try {
       SimpleBoolResponse result = apiInstance.removeWorkspaceMember(workspaceId, memberId);
       System.out.println(result);
@@ -479,8 +479,8 @@ public class Example {
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **workspaceId** | **String**|  | |
-| **memberId** | **String**|  | |
+| **workspaceId** | **String**| The workspace&#39;s &#x60;id&#x60;, as returned when it was created or listed. | |
+| **memberId** | **String**| The workspace member&#39;s &#x60;id&#x60;, from the workspace&#39;s member list. | |
 
 ### Return type
 
@@ -529,9 +529,9 @@ public class Example {
     HTTPBearer.setBearerToken("BEARER TOKEN");
 
     WorkspacesApi apiInstance = new WorkspacesApi(defaultClient);
-    String workspaceId = "workspaceId_example"; // String | 
+    String workspaceId = "workspaceId_example"; // String | The workspace's `id`, as returned when it was created or listed.
     WorkspacePatchRequest workspacePatchRequest = new WorkspacePatchRequest(); // WorkspacePatchRequest | 
-    String idempotencyKey = "idempotencyKey_example"; // String | 
+    String idempotencyKey = "idempotencyKey_example"; // String | Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection.
     try {
       WorkspaceResponse result = apiInstance.updateWorkspace(workspaceId, workspacePatchRequest, idempotencyKey);
       System.out.println(result);
@@ -550,9 +550,9 @@ public class Example {
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **workspaceId** | **String**|  | |
+| **workspaceId** | **String**| The workspace&#39;s &#x60;id&#x60;, as returned when it was created or listed. | |
 | **workspacePatchRequest** | [**WorkspacePatchRequest**](WorkspacePatchRequest.md)|  | |
-| **idempotencyKey** | **String**|  | [optional] |
+| **idempotencyKey** | **String**| Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection. | [optional] |
 
 ### Return type
 
@@ -601,8 +601,8 @@ public class Example {
     HTTPBearer.setBearerToken("BEARER TOKEN");
 
     WorkspacesApi apiInstance = new WorkspacesApi(defaultClient);
-    String workspaceId = "workspaceId_example"; // String | 
-    String memberId = "memberId_example"; // String | 
+    String workspaceId = "workspaceId_example"; // String | The workspace's `id`, as returned when it was created or listed.
+    String memberId = "memberId_example"; // String | The workspace member's `id`, from the workspace's member list.
     WorkspaceMemberPatchRequest workspaceMemberPatchRequest = new WorkspaceMemberPatchRequest(); // WorkspaceMemberPatchRequest | 
     try {
       WorkspaceMemberOut result = apiInstance.updateWorkspaceMember(workspaceId, memberId, workspaceMemberPatchRequest);
@@ -622,8 +622,8 @@ public class Example {
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **workspaceId** | **String**|  | |
-| **memberId** | **String**|  | |
+| **workspaceId** | **String**| The workspace&#39;s &#x60;id&#x60;, as returned when it was created or listed. | |
+| **memberId** | **String**| The workspace member&#39;s &#x60;id&#x60;, from the workspace&#39;s member list. | |
 | **workspaceMemberPatchRequest** | [**WorkspaceMemberPatchRequest**](WorkspaceMemberPatchRequest.md)|  | |
 
 ### Return type

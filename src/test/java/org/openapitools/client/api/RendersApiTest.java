@@ -51,7 +51,7 @@ public class RendersApiTest {
     /**
      * Get Render
      *
-     * One render: its status, its totals, and how to download it.  &#x60;download_url&#x60; and &#x60;expires_at&#x60; are &#x60;null&#x60; until the render is &#x60;completed&#x60;, and a &#x60;failed&#x60; render carries a &#x60;failure&#x60; explaining why. Poll this after an asynchronous render.
+     * Fetch one render by its id: its status, totals, and how to download it.  Use it to follow a render that was started asynchronously, or to get a fresh look at one made earlier. The &#x60;id&#x60; is the one returned when the render was requested. Poll every second or two until &#x60;status&#x60; is &#x60;completed&#x60; or &#x60;failed&#x60;.  Returns &#x60;data&#x60;, the render: &#x60;status&#x60;, &#x60;document_type&#x60;, &#x60;template_id&#x60;, &#x60;format&#x60;, the &#x60;calculation&#x60; it printed, and — once &#x60;completed&#x60; — a signed &#x60;download_url&#x60; that needs no API key, valid until &#x60;expires_at&#x60;. Both are &#x60;null&#x60; before then, and a &#x60;failed&#x60; render carries a &#x60;failure&#x60; saying why. An unknown id is a 404.
      *
      * @throws ApiException if the Api call fails
      */

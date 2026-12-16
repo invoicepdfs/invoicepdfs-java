@@ -52,7 +52,7 @@ import com.invoicepdfs.JSON;
 /**
  * DeliverySendRequest
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-16T17:44:47.139324387Z[Etc/UTC]", comments = "Generator version: 7.7.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-16T19:37:35.041114323Z[Etc/UTC]", comments = "Generator version: 7.7.0")
 public class DeliverySendRequest {
   public static final String SERIALIZED_NAME_TO = "to";
   @SerializedName(SERIALIZED_NAME_TO)
@@ -95,7 +95,7 @@ public class DeliverySendRequest {
   }
 
   /**
-   * Get to
+   * Recipient email addresses. Not taken from the customer record, so pass the customer&#39;s email here.
    * @return to
    */
   @javax.annotation.Nonnull
@@ -122,7 +122,7 @@ public class DeliverySendRequest {
   }
 
   /**
-   * Get cc
+   * Addresses to copy.
    * @return cc
    */
   @javax.annotation.Nullable
@@ -149,7 +149,7 @@ public class DeliverySendRequest {
   }
 
   /**
-   * Get bcc
+   * Addresses to copy unseen.
    * @return bcc
    */
   @javax.annotation.Nullable
@@ -206,7 +206,7 @@ public class DeliverySendRequest {
   }
 
   /**
-   * Get attachPdf
+   * Attach the document&#39;s most recent render as a PDF. True needs a render to exist already; false sends the email without one.
    * @return attachPdf
    */
   @javax.annotation.Nullable

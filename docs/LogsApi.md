@@ -35,8 +35,8 @@ public class Example {
     HTTPBearer.setBearerToken("BEARER TOKEN");
 
     LogsApi apiInstance = new LogsApi(defaultClient);
-    String status = ""; // String | 
-    Integer limit = 100; // Integer | 
+    String status = ""; // String | `success` for requests answered below 400, `error` for 400 and above. Omit it for both.
+    Integer limit = 100; // Integer | How many items to return in this page. Fewer come back on the last page.
     try {
       ApiRequestLogsListResponse result = apiInstance.listLogs(status, limit);
       System.out.println(result);
@@ -55,8 +55,8 @@ public class Example {
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **status** | **String**|  | [optional] [default to ] |
-| **limit** | **Integer**|  | [optional] [default to 100] |
+| **status** | **String**| &#x60;success&#x60; for requests answered below 400, &#x60;error&#x60; for 400 and above. Omit it for both. | [optional] [default to ] |
+| **limit** | **Integer**| How many items to return in this page. Fewer come back on the last page. | [optional] [default to 100] |
 
 ### Return type
 

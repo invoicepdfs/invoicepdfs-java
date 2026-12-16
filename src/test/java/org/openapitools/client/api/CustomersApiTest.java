@@ -39,7 +39,7 @@ public class CustomersApiTest {
     /**
      * Create Customer
      *
-     * Store a customer you can bill repeatedly.  &#x60;tax_id&#x60; and &#x60;electronic_address&#x60; are what e-invoicing needs: a buyer VAT number and the Peppol identifier a receiver is addressed by. Neither is required for a plain PDF.
+     * Store a new customer you can bill repeatedly, and return it with its &#x60;id&#x60;.  Use it before creating a stored document or a recurring schedule, which take a &#x60;customer_id&#x60;. Stateless rendering does not need one — it takes the buyer inline. Every call creates a new customer; nothing is matched on name or email, so check &#x60;list_customers&#x60; first, and send an &#x60;Idempotency-Key&#x60; to make a retry safe. To change a customer use &#x60;update_customer&#x60;.  Only &#x60;name&#x60; is required. &#x60;tax_id&#x60; and &#x60;electronic_address&#x60; are what e-invoicing needs — a buyer VAT number and the Peppol identifier a receiver is addressed by — and neither is needed for a plain PDF.  Returns &#x60;data&#x60;, the stored customer, whose &#x60;id&#x60; (starts &#x60;cus_&#x60;) is the &#x60;customer_id&#x60; to pass on.
      *
      * @throws ApiException if the Api call fails
      */
@@ -68,7 +68,7 @@ public class CustomersApiTest {
     /**
      * Get Customer
      *
-     * One stored customer.
+     * Fetch one stored customer by its id.  Use it to read a customer&#39;s current details — for example the email to send a document to. To find an id, use &#x60;list_customers&#x60;; to change a customer, use &#x60;update_customer&#x60;.  Returns &#x60;data&#x60;, the customer as stored: &#x60;name&#x60;, &#x60;contact_name&#x60;, &#x60;email&#x60;, &#x60;phone&#x60;, &#x60;tax_id&#x60;, &#x60;billing_address&#x60;, &#x60;shipping_address&#x60;, &#x60;electronic_address&#x60; and &#x60;metadata&#x60;, with its &#x60;id&#x60;, &#x60;created_at&#x60; and &#x60;updated_at&#x60;. An id that does not exist, or belongs to another account, is a 404 &#x60;not_found&#x60;.
      *
      * @throws ApiException if the Api call fails
      */
@@ -82,7 +82,7 @@ public class CustomersApiTest {
     /**
      * List Customers
      *
-     * The people and companies you bill, newest first.  Cursor-paginated. A customer is optional — the stateless render endpoints take a buyer inline — but storing one lets a document reference it by id.
+     * List the people and companies you bill, newest first.  Use it to find a customer&#39;s &#x60;id&#x60; before creating a document or schedule for them, or to check whether a customer already exists before creating one. For a single customer whose id you know, &#x60;get_customer&#x60; is cheaper.  Returns &#x60;data&#x60;, a page of full customer records — the same shape &#x60;get_customer&#x60; returns — and &#x60;pagination&#x60;; while &#x60;pagination.has_more&#x60; is true, pass &#x60;pagination.next_cursor&#x60; as &#x60;cursor&#x60; for the next page.
      *
      * @throws ApiException if the Api call fails
      */
@@ -97,7 +97,7 @@ public class CustomersApiTest {
     /**
      * Update Customer
      *
-     * Change a stored customer.  Only the fields you send are changed — omit one to leave it alone, send &#x60;null&#x60; to clear it. Documents already issued keep the details they were issued with; this does not rewrite them.
+     * Change the details of a stored customer.  Use it to correct or complete a customer — an address, a VAT number, a Peppol address — rather than creating a second one. Only the fields you send change: omit one to leave it alone, send &#x60;null&#x60; to clear it. An address or other object you send replaces the stored one whole. Documents already created keep the details they were issued with; this does not rewrite them.  Returns &#x60;data&#x60;, the customer as it now stands. An unknown id is a 404 &#x60;not_found&#x60;. Send an &#x60;Idempotency-Key&#x60; to make a retry safe.
      *
      * @throws ApiException if the Api call fails
      */

@@ -79,7 +79,7 @@ public class PaymentsApi {
 
     /**
      * Build call for createDocumentPayment
-     * @param documentId  (required)
+     * @param documentId The document&#39;s &#x60;id&#x60;, as returned when it was created or listed. (required)
      * @param paymentCreateRequest  (required)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
@@ -156,7 +156,7 @@ public class PaymentsApi {
     /**
      * Create Document Payment
      * Record a payment received against an invoice.  The currency is taken from the invoice rather than from the request, so a payment can never disagree with what was billed.  Refused with 409 while the invoice is still a draft. Recording a payment does not move the invoice to &#x60;paid&#x60; — use &#x60;mark_paid&#x60; for that.
-     * @param documentId  (required)
+     * @param documentId The document&#39;s &#x60;id&#x60;, as returned when it was created or listed. (required)
      * @param paymentCreateRequest  (required)
      * @return PaymentResponse
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -175,7 +175,7 @@ public class PaymentsApi {
     /**
      * Create Document Payment
      * Record a payment received against an invoice.  The currency is taken from the invoice rather than from the request, so a payment can never disagree with what was billed.  Refused with 409 while the invoice is still a draft. Recording a payment does not move the invoice to &#x60;paid&#x60; — use &#x60;mark_paid&#x60; for that.
-     * @param documentId  (required)
+     * @param documentId The document&#39;s &#x60;id&#x60;, as returned when it was created or listed. (required)
      * @param paymentCreateRequest  (required)
      * @return ApiResponse&lt;PaymentResponse&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -195,7 +195,7 @@ public class PaymentsApi {
     /**
      * Create Document Payment (asynchronously)
      * Record a payment received against an invoice.  The currency is taken from the invoice rather than from the request, so a payment can never disagree with what was billed.  Refused with 409 while the invoice is still a draft. Recording a payment does not move the invoice to &#x60;paid&#x60; — use &#x60;mark_paid&#x60; for that.
-     * @param documentId  (required)
+     * @param documentId The document&#39;s &#x60;id&#x60;, as returned when it was created or listed. (required)
      * @param paymentCreateRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -216,7 +216,7 @@ public class PaymentsApi {
     }
     /**
      * Build call for deletePayment
-     * @param paymentId  (required)
+     * @param paymentId The payment&#39;s &#x60;id&#x60;, as returned when it was recorded. (required)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -286,7 +286,7 @@ public class PaymentsApi {
     /**
      * Delete Payment
      * Remove a recorded payment.  The payment is deleted outright rather than reversed, and the invoice&#39;s status is left alone. The deletion is kept in the audit log.
-     * @param paymentId  (required)
+     * @param paymentId The payment&#39;s &#x60;id&#x60;, as returned when it was recorded. (required)
      * @return SimpleBoolResponse
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -304,7 +304,7 @@ public class PaymentsApi {
     /**
      * Delete Payment
      * Remove a recorded payment.  The payment is deleted outright rather than reversed, and the invoice&#39;s status is left alone. The deletion is kept in the audit log.
-     * @param paymentId  (required)
+     * @param paymentId The payment&#39;s &#x60;id&#x60;, as returned when it was recorded. (required)
      * @return ApiResponse&lt;SimpleBoolResponse&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -323,7 +323,7 @@ public class PaymentsApi {
     /**
      * Delete Payment (asynchronously)
      * Remove a recorded payment.  The payment is deleted outright rather than reversed, and the invoice&#39;s status is left alone. The deletion is kept in the audit log.
-     * @param paymentId  (required)
+     * @param paymentId The payment&#39;s &#x60;id&#x60;, as returned when it was recorded. (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -343,7 +343,7 @@ public class PaymentsApi {
     }
     /**
      * Build call for getPayment
-     * @param paymentId  (required)
+     * @param paymentId The payment&#39;s &#x60;id&#x60;, as returned when it was recorded. (required)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -413,7 +413,7 @@ public class PaymentsApi {
     /**
      * Get Payment
      * One recorded payment by id.
-     * @param paymentId  (required)
+     * @param paymentId The payment&#39;s &#x60;id&#x60;, as returned when it was recorded. (required)
      * @return PaymentResponse
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -431,7 +431,7 @@ public class PaymentsApi {
     /**
      * Get Payment
      * One recorded payment by id.
-     * @param paymentId  (required)
+     * @param paymentId The payment&#39;s &#x60;id&#x60;, as returned when it was recorded. (required)
      * @return ApiResponse&lt;PaymentResponse&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -450,7 +450,7 @@ public class PaymentsApi {
     /**
      * Get Payment (asynchronously)
      * One recorded payment by id.
-     * @param paymentId  (required)
+     * @param paymentId The payment&#39;s &#x60;id&#x60;, as returned when it was recorded. (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -470,9 +470,9 @@ public class PaymentsApi {
     }
     /**
      * Build call for listDocumentPayments
-     * @param documentId  (required)
-     * @param limit  (optional, default to 50)
-     * @param cursor  (optional)
+     * @param documentId The document&#39;s &#x60;id&#x60;, as returned when it was created or listed. (required)
+     * @param limit How many items to return in this page. Fewer come back on the last page. (optional, default to 50)
+     * @param cursor Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages. (optional)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -550,9 +550,9 @@ public class PaymentsApi {
     /**
      * List Document Payments
      * Payments recorded against one document, newest first.
-     * @param documentId  (required)
-     * @param limit  (optional, default to 50)
-     * @param cursor  (optional)
+     * @param documentId The document&#39;s &#x60;id&#x60;, as returned when it was created or listed. (required)
+     * @param limit How many items to return in this page. Fewer come back on the last page. (optional, default to 50)
+     * @param cursor Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages. (optional)
      * @return PaymentsListResponse
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -570,9 +570,9 @@ public class PaymentsApi {
     /**
      * List Document Payments
      * Payments recorded against one document, newest first.
-     * @param documentId  (required)
-     * @param limit  (optional, default to 50)
-     * @param cursor  (optional)
+     * @param documentId The document&#39;s &#x60;id&#x60;, as returned when it was created or listed. (required)
+     * @param limit How many items to return in this page. Fewer come back on the last page. (optional, default to 50)
+     * @param cursor Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages. (optional)
      * @return ApiResponse&lt;PaymentsListResponse&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -591,9 +591,9 @@ public class PaymentsApi {
     /**
      * List Document Payments (asynchronously)
      * Payments recorded against one document, newest first.
-     * @param documentId  (required)
-     * @param limit  (optional, default to 50)
-     * @param cursor  (optional)
+     * @param documentId The document&#39;s &#x60;id&#x60;, as returned when it was created or listed. (required)
+     * @param limit How many items to return in this page. Fewer come back on the last page. (optional, default to 50)
+     * @param cursor Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages. (optional)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -613,7 +613,7 @@ public class PaymentsApi {
     }
     /**
      * Build call for updatePayment
-     * @param paymentId  (required)
+     * @param paymentId The payment&#39;s &#x60;id&#x60;, as returned when it was recorded. (required)
      * @param paymentPatchRequest  (required)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
@@ -690,7 +690,7 @@ public class PaymentsApi {
     /**
      * Update Payment
      * Correct a payment that was already recorded.  Only the fields you send are changed. The invoice&#39;s status and totals are left alone.
-     * @param paymentId  (required)
+     * @param paymentId The payment&#39;s &#x60;id&#x60;, as returned when it was recorded. (required)
      * @param paymentPatchRequest  (required)
      * @return PaymentResponse
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -709,7 +709,7 @@ public class PaymentsApi {
     /**
      * Update Payment
      * Correct a payment that was already recorded.  Only the fields you send are changed. The invoice&#39;s status and totals are left alone.
-     * @param paymentId  (required)
+     * @param paymentId The payment&#39;s &#x60;id&#x60;, as returned when it was recorded. (required)
      * @param paymentPatchRequest  (required)
      * @return ApiResponse&lt;PaymentResponse&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -729,7 +729,7 @@ public class PaymentsApi {
     /**
      * Update Payment (asynchronously)
      * Correct a payment that was already recorded.  Only the fields you send are changed. The invoice&#39;s status and totals are left alone.
-     * @param paymentId  (required)
+     * @param paymentId The payment&#39;s &#x60;id&#x60;, as returned when it was recorded. (required)
      * @param paymentPatchRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call

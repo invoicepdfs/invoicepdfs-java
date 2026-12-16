@@ -207,7 +207,7 @@ public class BrandingProfilesApi {
     }
     /**
      * Build call for deleteBrandingLogo
-     * @param profileId  (required)
+     * @param profileId The branding profile&#39;s &#x60;id&#x60;, as returned when it was created or listed. (required)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -277,7 +277,7 @@ public class BrandingProfilesApi {
     /**
      * Delete Branding Logo
      * Remove this profile&#39;s logo, leaving its colours and text intact.
-     * @param profileId  (required)
+     * @param profileId The branding profile&#39;s &#x60;id&#x60;, as returned when it was created or listed. (required)
      * @return SimpleBoolResponse
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -295,7 +295,7 @@ public class BrandingProfilesApi {
     /**
      * Delete Branding Logo
      * Remove this profile&#39;s logo, leaving its colours and text intact.
-     * @param profileId  (required)
+     * @param profileId The branding profile&#39;s &#x60;id&#x60;, as returned when it was created or listed. (required)
      * @return ApiResponse&lt;SimpleBoolResponse&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -314,7 +314,7 @@ public class BrandingProfilesApi {
     /**
      * Delete Branding Logo (asynchronously)
      * Remove this profile&#39;s logo, leaving its colours and text intact.
-     * @param profileId  (required)
+     * @param profileId The branding profile&#39;s &#x60;id&#x60;, as returned when it was created or listed. (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -334,7 +334,7 @@ public class BrandingProfilesApi {
     }
     /**
      * Build call for deleteBrandingProfile
-     * @param profileId  (required)
+     * @param profileId The branding profile&#39;s &#x60;id&#x60;, as returned when it was created or listed. (required)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -404,7 +404,7 @@ public class BrandingProfilesApi {
     /**
      * Delete Branding Profile
      * Remove a branding profile.  Deleting the default is allowed: the oldest remaining profile becomes the default in its place, so documents that name no profile keep rendering.
-     * @param profileId  (required)
+     * @param profileId The branding profile&#39;s &#x60;id&#x60;, as returned when it was created or listed. (required)
      * @return SimpleBoolResponse
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -422,7 +422,7 @@ public class BrandingProfilesApi {
     /**
      * Delete Branding Profile
      * Remove a branding profile.  Deleting the default is allowed: the oldest remaining profile becomes the default in its place, so documents that name no profile keep rendering.
-     * @param profileId  (required)
+     * @param profileId The branding profile&#39;s &#x60;id&#x60;, as returned when it was created or listed. (required)
      * @return ApiResponse&lt;SimpleBoolResponse&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -441,7 +441,7 @@ public class BrandingProfilesApi {
     /**
      * Delete Branding Profile (asynchronously)
      * Remove a branding profile.  Deleting the default is allowed: the oldest remaining profile becomes the default in its place, so documents that name no profile keep rendering.
-     * @param profileId  (required)
+     * @param profileId The branding profile&#39;s &#x60;id&#x60;, as returned when it was created or listed. (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -461,7 +461,7 @@ public class BrandingProfilesApi {
     }
     /**
      * Build call for getBrandingProfile
-     * @param profileId  (required)
+     * @param profileId The branding profile&#39;s &#x60;id&#x60;, as returned when it was created or listed. (required)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -531,7 +531,7 @@ public class BrandingProfilesApi {
     /**
      * Get Branding Profile
      * One branding profile.
-     * @param profileId  (required)
+     * @param profileId The branding profile&#39;s &#x60;id&#x60;, as returned when it was created or listed. (required)
      * @return BrandingProfileResponse
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -549,7 +549,7 @@ public class BrandingProfilesApi {
     /**
      * Get Branding Profile
      * One branding profile.
-     * @param profileId  (required)
+     * @param profileId The branding profile&#39;s &#x60;id&#x60;, as returned when it was created or listed. (required)
      * @return ApiResponse&lt;BrandingProfileResponse&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -568,7 +568,7 @@ public class BrandingProfilesApi {
     /**
      * Get Branding Profile (asynchronously)
      * One branding profile.
-     * @param profileId  (required)
+     * @param profileId The branding profile&#39;s &#x60;id&#x60;, as returned when it was created or listed. (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -701,7 +701,7 @@ public class BrandingProfilesApi {
     }
     /**
      * Build call for setDefaultBrandingProfile
-     * @param profileId  (required)
+     * @param profileId The branding profile&#39;s &#x60;id&#x60;, as returned when it was created or listed. (required)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -771,7 +771,7 @@ public class BrandingProfilesApi {
     /**
      * Set Default Branding Profile
      * Make this the profile used when a document names none.  Exactly one profile is the default; setting a new one clears the previous.
-     * @param profileId  (required)
+     * @param profileId The branding profile&#39;s &#x60;id&#x60;, as returned when it was created or listed. (required)
      * @return BrandingProfileResponse
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -789,7 +789,7 @@ public class BrandingProfilesApi {
     /**
      * Set Default Branding Profile
      * Make this the profile used when a document names none.  Exactly one profile is the default; setting a new one clears the previous.
-     * @param profileId  (required)
+     * @param profileId The branding profile&#39;s &#x60;id&#x60;, as returned when it was created or listed. (required)
      * @return ApiResponse&lt;BrandingProfileResponse&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -808,7 +808,7 @@ public class BrandingProfilesApi {
     /**
      * Set Default Branding Profile (asynchronously)
      * Make this the profile used when a document names none.  Exactly one profile is the default; setting a new one clears the previous.
-     * @param profileId  (required)
+     * @param profileId The branding profile&#39;s &#x60;id&#x60;, as returned when it was created or listed. (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -828,7 +828,7 @@ public class BrandingProfilesApi {
     }
     /**
      * Build call for updateBrandingProfile
-     * @param profileId  (required)
+     * @param profileId The branding profile&#39;s &#x60;id&#x60;, as returned when it was created or listed. (required)
      * @param brandingProfilePatchRequest  (required)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
@@ -905,7 +905,7 @@ public class BrandingProfilesApi {
     /**
      * Update Branding Profile
      * Change a branding profile.  Only the fields you send are changed. &#x60;hide_invoicepdfs_branding&#x60; is stored on any plan but only honoured on a plan that includes it — it is applied when a document renders, not validated here, so setting it on a plan without it is accepted and has no effect.
-     * @param profileId  (required)
+     * @param profileId The branding profile&#39;s &#x60;id&#x60;, as returned when it was created or listed. (required)
      * @param brandingProfilePatchRequest  (required)
      * @return BrandingProfileResponse
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -924,7 +924,7 @@ public class BrandingProfilesApi {
     /**
      * Update Branding Profile
      * Change a branding profile.  Only the fields you send are changed. &#x60;hide_invoicepdfs_branding&#x60; is stored on any plan but only honoured on a plan that includes it — it is applied when a document renders, not validated here, so setting it on a plan without it is accepted and has no effect.
-     * @param profileId  (required)
+     * @param profileId The branding profile&#39;s &#x60;id&#x60;, as returned when it was created or listed. (required)
      * @param brandingProfilePatchRequest  (required)
      * @return ApiResponse&lt;BrandingProfileResponse&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -944,7 +944,7 @@ public class BrandingProfilesApi {
     /**
      * Update Branding Profile (asynchronously)
      * Change a branding profile.  Only the fields you send are changed. &#x60;hide_invoicepdfs_branding&#x60; is stored on any plan but only honoured on a plan that includes it — it is applied when a document renders, not validated here, so setting it on a plan without it is accepted and has no effect.
-     * @param profileId  (required)
+     * @param profileId The branding profile&#39;s &#x60;id&#x60;, as returned when it was created or listed. (required)
      * @param brandingProfilePatchRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -965,7 +965,7 @@ public class BrandingProfilesApi {
     }
     /**
      * Build call for uploadBrandingLogo
-     * @param profileId  (required)
+     * @param profileId The branding profile&#39;s &#x60;id&#x60;, as returned when it was created or listed. (required)
      * @param _file  (required)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
@@ -1046,7 +1046,7 @@ public class BrandingProfilesApi {
     /**
      * Upload Branding Logo
      * Attach a logo image to this branding profile.  Replaces whatever logo the profile carried. The image is embedded when a document renders, so a later change applies to future renders and leaves PDFs already produced as they were.
-     * @param profileId  (required)
+     * @param profileId The branding profile&#39;s &#x60;id&#x60;, as returned when it was created or listed. (required)
      * @param _file  (required)
      * @return BrandingProfileResponse
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -1065,7 +1065,7 @@ public class BrandingProfilesApi {
     /**
      * Upload Branding Logo
      * Attach a logo image to this branding profile.  Replaces whatever logo the profile carried. The image is embedded when a document renders, so a later change applies to future renders and leaves PDFs already produced as they were.
-     * @param profileId  (required)
+     * @param profileId The branding profile&#39;s &#x60;id&#x60;, as returned when it was created or listed. (required)
      * @param _file  (required)
      * @return ApiResponse&lt;BrandingProfileResponse&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -1085,7 +1085,7 @@ public class BrandingProfilesApi {
     /**
      * Upload Branding Logo (asynchronously)
      * Attach a logo image to this branding profile.  Replaces whatever logo the profile carried. The image is embedded when a document renders, so a later change applies to future renders and leaves PDFs already produced as they were.
-     * @param profileId  (required)
+     * @param profileId The branding profile&#39;s &#x60;id&#x60;, as returned when it was created or listed. (required)
      * @param _file  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call

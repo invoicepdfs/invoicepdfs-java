@@ -110,7 +110,7 @@ public class Example {
     HTTPBearer.setBearerToken("BEARER TOKEN");
 
     BrandingProfilesApi apiInstance = new BrandingProfilesApi(defaultClient);
-    String profileId = "profileId_example"; // String | 
+    String profileId = "profileId_example"; // String | The branding profile's `id`, as returned when it was created or listed.
     try {
       SimpleBoolResponse result = apiInstance.deleteBrandingLogo(profileId);
       System.out.println(result);
@@ -129,7 +129,7 @@ public class Example {
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **profileId** | **String**|  | |
+| **profileId** | **String**| The branding profile&#39;s &#x60;id&#x60;, as returned when it was created or listed. | |
 
 ### Return type
 
@@ -178,7 +178,7 @@ public class Example {
     HTTPBearer.setBearerToken("BEARER TOKEN");
 
     BrandingProfilesApi apiInstance = new BrandingProfilesApi(defaultClient);
-    String profileId = "profileId_example"; // String | 
+    String profileId = "profileId_example"; // String | The branding profile's `id`, as returned when it was created or listed.
     try {
       SimpleBoolResponse result = apiInstance.deleteBrandingProfile(profileId);
       System.out.println(result);
@@ -197,7 +197,7 @@ public class Example {
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **profileId** | **String**|  | |
+| **profileId** | **String**| The branding profile&#39;s &#x60;id&#x60;, as returned when it was created or listed. | |
 
 ### Return type
 
@@ -246,7 +246,7 @@ public class Example {
     HTTPBearer.setBearerToken("BEARER TOKEN");
 
     BrandingProfilesApi apiInstance = new BrandingProfilesApi(defaultClient);
-    String profileId = "profileId_example"; // String | 
+    String profileId = "profileId_example"; // String | The branding profile's `id`, as returned when it was created or listed.
     try {
       BrandingProfileResponse result = apiInstance.getBrandingProfile(profileId);
       System.out.println(result);
@@ -265,7 +265,7 @@ public class Example {
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **profileId** | **String**|  | |
+| **profileId** | **String**| The branding profile&#39;s &#x60;id&#x60;, as returned when it was created or listed. | |
 
 ### Return type
 
@@ -377,7 +377,7 @@ public class Example {
     HTTPBearer.setBearerToken("BEARER TOKEN");
 
     BrandingProfilesApi apiInstance = new BrandingProfilesApi(defaultClient);
-    String profileId = "profileId_example"; // String | 
+    String profileId = "profileId_example"; // String | The branding profile's `id`, as returned when it was created or listed.
     try {
       BrandingProfileResponse result = apiInstance.setDefaultBrandingProfile(profileId);
       System.out.println(result);
@@ -396,7 +396,7 @@ public class Example {
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **profileId** | **String**|  | |
+| **profileId** | **String**| The branding profile&#39;s &#x60;id&#x60;, as returned when it was created or listed. | |
 
 ### Return type
 
@@ -445,7 +445,7 @@ public class Example {
     HTTPBearer.setBearerToken("BEARER TOKEN");
 
     BrandingProfilesApi apiInstance = new BrandingProfilesApi(defaultClient);
-    String profileId = "profileId_example"; // String | 
+    String profileId = "profileId_example"; // String | The branding profile's `id`, as returned when it was created or listed.
     BrandingProfilePatchRequest brandingProfilePatchRequest = new BrandingProfilePatchRequest(); // BrandingProfilePatchRequest | 
     try {
       BrandingProfileResponse result = apiInstance.updateBrandingProfile(profileId, brandingProfilePatchRequest);
@@ -465,7 +465,7 @@ public class Example {
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **profileId** | **String**|  | |
+| **profileId** | **String**| The branding profile&#39;s &#x60;id&#x60;, as returned when it was created or listed. | |
 | **brandingProfilePatchRequest** | [**BrandingProfilePatchRequest**](BrandingProfilePatchRequest.md)|  | |
 
 ### Return type
@@ -515,7 +515,7 @@ public class Example {
     HTTPBearer.setBearerToken("BEARER TOKEN");
 
     BrandingProfilesApi apiInstance = new BrandingProfilesApi(defaultClient);
-    String profileId = "profileId_example"; // String | 
+    String profileId = "profileId_example"; // String | The branding profile's `id`, as returned when it was created or listed.
     File _file = new File("/path/to/file"); // File | 
     try {
       BrandingProfileResponse result = apiInstance.uploadBrandingLogo(profileId, _file);
@@ -535,7 +535,7 @@ public class Example {
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **profileId** | **String**|  | |
+| **profileId** | **String**| The branding profile&#39;s &#x60;id&#x60;, as returned when it was created or listed. | |
 | **_file** | **File**|  | |
 
 ### Return type

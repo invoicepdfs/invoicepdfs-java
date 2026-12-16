@@ -62,10 +62,10 @@ import com.invoicepdfs.JSON;
 /**
  * DocumentCreateRequest
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-16T17:44:47.139324387Z[Etc/UTC]", comments = "Generator version: 7.7.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-16T19:37:35.041114323Z[Etc/UTC]", comments = "Generator version: 7.7.0")
 public class DocumentCreateRequest {
   /**
-   * Gets or Sets documentType
+   * Which kind of document: &#x60;invoice&#x60;, &#x60;credit_note&#x60;, &#x60;debit_note&#x60;, &#x60;quote&#x60;, &#x60;receipt&#x60;, &#x60;proforma&#x60;, &#x60;purchase_order&#x60; or &#x60;delivery_note&#x60;. Types differ in title, numbering and lifecycle, not in the shape of the data.
    */
   @JsonAdapter(DocumentTypeEnum.Adapter.class)
   public enum DocumentTypeEnum {
@@ -229,7 +229,7 @@ public class DocumentCreateRequest {
   }
 
   /**
-   * Get documentType
+   * Which kind of document: &#x60;invoice&#x60;, &#x60;credit_note&#x60;, &#x60;debit_note&#x60;, &#x60;quote&#x60;, &#x60;receipt&#x60;, &#x60;proforma&#x60;, &#x60;purchase_order&#x60; or &#x60;delivery_note&#x60;. Types differ in title, numbering and lifecycle, not in the shape of the data.
    * @return documentType
    */
   @javax.annotation.Nullable
@@ -248,7 +248,7 @@ public class DocumentCreateRequest {
   }
 
   /**
-   * Get number
+   * The document number as printed, such as &#x60;INV-2026-001&#x60;. Unique within your account: a number another document already holds is refused with 409.
    * @return number
    */
   @javax.annotation.Nonnull
@@ -267,7 +267,7 @@ public class DocumentCreateRequest {
   }
 
   /**
-   * Get issueDate
+   * The date the document is issued, &#x60;YYYY-MM-DD&#x60;.
    * @return issueDate
    */
   @javax.annotation.Nonnull
@@ -305,7 +305,7 @@ public class DocumentCreateRequest {
   }
 
   /**
-   * Get currency
+   * Three-letter ISO 4217 code, such as &#x60;USD&#x60; or &#x60;EUR&#x60;. Every amount on the document is in this currency.
    * @return currency
    */
   @javax.annotation.Nonnull
@@ -343,7 +343,7 @@ public class DocumentCreateRequest {
   }
 
   /**
-   * Get businessProfileId
+   * The &#x60;id&#x60; of the business profile to issue as (starts &#x60;biz_&#x60;): the seller printed on the document. An id not on your account is refused with 404.
    * @return businessProfileId
    */
   @javax.annotation.Nonnull
@@ -362,7 +362,7 @@ public class DocumentCreateRequest {
   }
 
   /**
-   * Get customerId
+   * The &#x60;id&#x60; of the stored customer to bill (starts &#x60;cus_&#x60;): the buyer printed on the document, with their billing address. An id not on your account is refused with 404.
    * @return customerId
    */
   @javax.annotation.Nonnull
@@ -503,7 +503,7 @@ public class DocumentCreateRequest {
   }
 
   /**
-   * Get lineItems
+   * What is being billed, one entry per line: &#x60;name&#x60;, &#x60;quantity&#x60; and &#x60;unit_price&#x60; as decimal strings, with optional per-line taxes and discounts. Send prices only — every total is computed from these.
    * @return lineItems
    */
   @javax.annotation.Nonnull
@@ -530,7 +530,7 @@ public class DocumentCreateRequest {
   }
 
   /**
-   * Get discounts
+   * Discounts on the whole document, each &#x60;percentage&#x60; or a &#x60;fixed&#x60; amount. They reduce the taxable value, spread across the lines in proportion, before tax. A discount on one line goes on that line item instead.
    * @return discounts
    */
   @javax.annotation.Nullable
@@ -576,7 +576,7 @@ public class DocumentCreateRequest {
   }
 
   /**
-   * Get notes
+   * Free-text notes printed on the document, such as a thank-you.
    * @return notes
    */
   @javax.annotation.Nullable
@@ -603,7 +603,7 @@ public class DocumentCreateRequest {
   }
 
   /**
-   * Get terms
+   * Terms printed on the document, such as payment terms.
    * @return terms
    */
   @javax.annotation.Nullable
@@ -630,7 +630,7 @@ public class DocumentCreateRequest {
   }
 
   /**
-   * Get customFields
+   * Extra labelled values printed on the document, such as a PO number.
    * @return customFields
    */
   @javax.annotation.Nullable

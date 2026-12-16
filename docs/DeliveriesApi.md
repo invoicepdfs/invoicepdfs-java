@@ -36,7 +36,7 @@ public class Example {
     HTTPBearer.setBearerToken("BEARER TOKEN");
 
     DeliveriesApi apiInstance = new DeliveriesApi(defaultClient);
-    String deliveryId = "deliveryId_example"; // String | 
+    String deliveryId = "deliveryId_example"; // String | The delivery's `id`, from the list of deliveries.
     try {
       DeliveryResponse result = apiInstance.getDelivery(deliveryId);
       System.out.println(result);
@@ -55,7 +55,7 @@ public class Example {
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **deliveryId** | **String**|  | |
+| **deliveryId** | **String**| The delivery&#39;s &#x60;id&#x60;, from the list of deliveries. | |
 
 ### Return type
 
@@ -104,7 +104,7 @@ public class Example {
     HTTPBearer.setBearerToken("BEARER TOKEN");
 
     DeliveriesApi apiInstance = new DeliveriesApi(defaultClient);
-    String deliveryId = "deliveryId_example"; // String | 
+    String deliveryId = "deliveryId_example"; // String | The delivery's `id`, from the list of deliveries.
     try {
       DeliveryResponse result = apiInstance.retryDelivery(deliveryId);
       System.out.println(result);
@@ -123,7 +123,7 @@ public class Example {
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **deliveryId** | **String**|  | |
+| **deliveryId** | **String**| The delivery&#39;s &#x60;id&#x60;, from the list of deliveries. | |
 
 ### Return type
 

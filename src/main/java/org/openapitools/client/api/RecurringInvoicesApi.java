@@ -79,7 +79,7 @@ public class RecurringInvoicesApi {
 
     /**
      * Build call for cancelRecurringInvoice
-     * @param recurringId  (required)
+     * @param recurringId The recurring schedule&#39;s &#x60;id&#x60; (starts &#x60;rinv_&#x60;), as returned when it was created or listed. (required)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -149,7 +149,7 @@ public class RecurringInvoicesApi {
     /**
      * Cancel Recurring Invoice
      * End a schedule permanently.  Terminal: it cannot be resumed or edited afterwards, and cancelling twice is refused with 409. To stop issuing temporarily, use &#x60;pause_recurring_invoice&#x60; instead.  Invoices already issued are left alone.
-     * @param recurringId  (required)
+     * @param recurringId The recurring schedule&#39;s &#x60;id&#x60; (starts &#x60;rinv_&#x60;), as returned when it was created or listed. (required)
      * @return RecurringInvoiceResponse
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -167,7 +167,7 @@ public class RecurringInvoicesApi {
     /**
      * Cancel Recurring Invoice
      * End a schedule permanently.  Terminal: it cannot be resumed or edited afterwards, and cancelling twice is refused with 409. To stop issuing temporarily, use &#x60;pause_recurring_invoice&#x60; instead.  Invoices already issued are left alone.
-     * @param recurringId  (required)
+     * @param recurringId The recurring schedule&#39;s &#x60;id&#x60; (starts &#x60;rinv_&#x60;), as returned when it was created or listed. (required)
      * @return ApiResponse&lt;RecurringInvoiceResponse&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -186,7 +186,7 @@ public class RecurringInvoicesApi {
     /**
      * Cancel Recurring Invoice (asynchronously)
      * End a schedule permanently.  Terminal: it cannot be resumed or edited afterwards, and cancelling twice is refused with 409. To stop issuing temporarily, use &#x60;pause_recurring_invoice&#x60; instead.  Invoices already issued are left alone.
-     * @param recurringId  (required)
+     * @param recurringId The recurring schedule&#39;s &#x60;id&#x60; (starts &#x60;rinv_&#x60;), as returned when it was created or listed. (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -275,7 +275,7 @@ public class RecurringInvoicesApi {
 
     /**
      * Create Recurring Invoice
-     * Set up a schedule that issues invoices on its own.  Starts &#x60;active&#x60;, so the first invoice is issued when the schedule next falls due. The invoices it produces are ordinary documents — read them with &#x60;list_generated_invoices&#x60;.
+     * Set up a schedule that issues an invoice on its own every period.  Use it for repeat billing — a monthly retainer, a yearly licence. It needs a &#x60;business_profile_id&#x60; and &#x60;customer_id&#x60;, and an &#x60;invoice_template&#x60; that every issued invoice copies. The schedule starts &#x60;active&#x60;: the first invoice is issued on &#x60;start_date&#x60; and then every &#x60;interval&#x60; periods of &#x60;frequency&#x60;, until &#x60;end_date&#x60; or &#x60;max_occurrences&#x60;. With &#x60;auto_finalize&#x60; each one is finalized as it is issued; otherwise it waits as a &#x60;draft&#x60;. Pause, resume or cancel it with &#x60;recurring_transition&#x60;.  Returns &#x60;data&#x60;, the schedule with its &#x60;id&#x60; (starts &#x60;rinv_&#x60;) and &#x60;next_occurrence_date&#x60;. The invoices it issues are ordinary documents; read them with &#x60;list_generated_invoices&#x60;. An unknown profile or customer is a 404.
      * @param recurringInvoiceCreateRequest  (required)
      * @return RecurringInvoiceResponse
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -293,7 +293,7 @@ public class RecurringInvoicesApi {
 
     /**
      * Create Recurring Invoice
-     * Set up a schedule that issues invoices on its own.  Starts &#x60;active&#x60;, so the first invoice is issued when the schedule next falls due. The invoices it produces are ordinary documents — read them with &#x60;list_generated_invoices&#x60;.
+     * Set up a schedule that issues an invoice on its own every period.  Use it for repeat billing — a monthly retainer, a yearly licence. It needs a &#x60;business_profile_id&#x60; and &#x60;customer_id&#x60;, and an &#x60;invoice_template&#x60; that every issued invoice copies. The schedule starts &#x60;active&#x60;: the first invoice is issued on &#x60;start_date&#x60; and then every &#x60;interval&#x60; periods of &#x60;frequency&#x60;, until &#x60;end_date&#x60; or &#x60;max_occurrences&#x60;. With &#x60;auto_finalize&#x60; each one is finalized as it is issued; otherwise it waits as a &#x60;draft&#x60;. Pause, resume or cancel it with &#x60;recurring_transition&#x60;.  Returns &#x60;data&#x60;, the schedule with its &#x60;id&#x60; (starts &#x60;rinv_&#x60;) and &#x60;next_occurrence_date&#x60;. The invoices it issues are ordinary documents; read them with &#x60;list_generated_invoices&#x60;. An unknown profile or customer is a 404.
      * @param recurringInvoiceCreateRequest  (required)
      * @return ApiResponse&lt;RecurringInvoiceResponse&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -312,7 +312,7 @@ public class RecurringInvoicesApi {
 
     /**
      * Create Recurring Invoice (asynchronously)
-     * Set up a schedule that issues invoices on its own.  Starts &#x60;active&#x60;, so the first invoice is issued when the schedule next falls due. The invoices it produces are ordinary documents — read them with &#x60;list_generated_invoices&#x60;.
+     * Set up a schedule that issues an invoice on its own every period.  Use it for repeat billing — a monthly retainer, a yearly licence. It needs a &#x60;business_profile_id&#x60; and &#x60;customer_id&#x60;, and an &#x60;invoice_template&#x60; that every issued invoice copies. The schedule starts &#x60;active&#x60;: the first invoice is issued on &#x60;start_date&#x60; and then every &#x60;interval&#x60; periods of &#x60;frequency&#x60;, until &#x60;end_date&#x60; or &#x60;max_occurrences&#x60;. With &#x60;auto_finalize&#x60; each one is finalized as it is issued; otherwise it waits as a &#x60;draft&#x60;. Pause, resume or cancel it with &#x60;recurring_transition&#x60;.  Returns &#x60;data&#x60;, the schedule with its &#x60;id&#x60; (starts &#x60;rinv_&#x60;) and &#x60;next_occurrence_date&#x60;. The invoices it issues are ordinary documents; read them with &#x60;list_generated_invoices&#x60;. An unknown profile or customer is a 404.
      * @param recurringInvoiceCreateRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -333,7 +333,7 @@ public class RecurringInvoicesApi {
     }
     /**
      * Build call for getRecurringInvoice
-     * @param recurringId  (required)
+     * @param recurringId The recurring schedule&#39;s &#x60;id&#x60; (starts &#x60;rinv_&#x60;), as returned when it was created or listed. (required)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -403,7 +403,7 @@ public class RecurringInvoicesApi {
     /**
      * Get Recurring Invoice
      * One recurring schedule by id.
-     * @param recurringId  (required)
+     * @param recurringId The recurring schedule&#39;s &#x60;id&#x60; (starts &#x60;rinv_&#x60;), as returned when it was created or listed. (required)
      * @return RecurringInvoiceResponse
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -421,7 +421,7 @@ public class RecurringInvoicesApi {
     /**
      * Get Recurring Invoice
      * One recurring schedule by id.
-     * @param recurringId  (required)
+     * @param recurringId The recurring schedule&#39;s &#x60;id&#x60; (starts &#x60;rinv_&#x60;), as returned when it was created or listed. (required)
      * @return ApiResponse&lt;RecurringInvoiceResponse&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -440,7 +440,7 @@ public class RecurringInvoicesApi {
     /**
      * Get Recurring Invoice (asynchronously)
      * One recurring schedule by id.
-     * @param recurringId  (required)
+     * @param recurringId The recurring schedule&#39;s &#x60;id&#x60; (starts &#x60;rinv_&#x60;), as returned when it was created or listed. (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -460,9 +460,9 @@ public class RecurringInvoicesApi {
     }
     /**
      * Build call for listGeneratedInvoices
-     * @param recurringId  (required)
-     * @param limit  (optional, default to 50)
-     * @param cursor  (optional)
+     * @param recurringId The recurring schedule&#39;s &#x60;id&#x60; (starts &#x60;rinv_&#x60;), as returned when it was created or listed. (required)
+     * @param limit How many items to return in this page. Fewer come back on the last page. (optional, default to 50)
+     * @param cursor Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages. (optional)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -539,10 +539,10 @@ public class RecurringInvoicesApi {
 
     /**
      * List Generated Invoices
-     * The invoices one schedule has actually issued, newest first.  The documents produced by this schedule, as opposed to &#x60;list_recurring_invoices&#x60;, which lists the schedules themselves.
-     * @param recurringId  (required)
-     * @param limit  (optional, default to 50)
-     * @param cursor  (optional)
+     * List the invoices one schedule has actually issued, newest first.  Use it to see what a schedule has billed so far. These are the documents it produced; &#x60;list_recurring_invoices&#x60; lists the schedules themselves. Each item is a full document record, the same shape &#x60;get_document&#x60; returns — number, status, dates and totals — so there is no need to fetch them one by one.  Returns &#x60;data&#x60;, a page of documents, and &#x60;pagination&#x60;; while &#x60;pagination.has_more&#x60; is true, pass &#x60;pagination.next_cursor&#x60; as &#x60;cursor&#x60; for the next page. An unknown schedule id is a 404.
+     * @param recurringId The recurring schedule&#39;s &#x60;id&#x60; (starts &#x60;rinv_&#x60;), as returned when it was created or listed. (required)
+     * @param limit How many items to return in this page. Fewer come back on the last page. (optional, default to 50)
+     * @param cursor Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages. (optional)
      * @return InvoicesListResponse
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -559,10 +559,10 @@ public class RecurringInvoicesApi {
 
     /**
      * List Generated Invoices
-     * The invoices one schedule has actually issued, newest first.  The documents produced by this schedule, as opposed to &#x60;list_recurring_invoices&#x60;, which lists the schedules themselves.
-     * @param recurringId  (required)
-     * @param limit  (optional, default to 50)
-     * @param cursor  (optional)
+     * List the invoices one schedule has actually issued, newest first.  Use it to see what a schedule has billed so far. These are the documents it produced; &#x60;list_recurring_invoices&#x60; lists the schedules themselves. Each item is a full document record, the same shape &#x60;get_document&#x60; returns — number, status, dates and totals — so there is no need to fetch them one by one.  Returns &#x60;data&#x60;, a page of documents, and &#x60;pagination&#x60;; while &#x60;pagination.has_more&#x60; is true, pass &#x60;pagination.next_cursor&#x60; as &#x60;cursor&#x60; for the next page. An unknown schedule id is a 404.
+     * @param recurringId The recurring schedule&#39;s &#x60;id&#x60; (starts &#x60;rinv_&#x60;), as returned when it was created or listed. (required)
+     * @param limit How many items to return in this page. Fewer come back on the last page. (optional, default to 50)
+     * @param cursor Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages. (optional)
      * @return ApiResponse&lt;InvoicesListResponse&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -580,10 +580,10 @@ public class RecurringInvoicesApi {
 
     /**
      * List Generated Invoices (asynchronously)
-     * The invoices one schedule has actually issued, newest first.  The documents produced by this schedule, as opposed to &#x60;list_recurring_invoices&#x60;, which lists the schedules themselves.
-     * @param recurringId  (required)
-     * @param limit  (optional, default to 50)
-     * @param cursor  (optional)
+     * List the invoices one schedule has actually issued, newest first.  Use it to see what a schedule has billed so far. These are the documents it produced; &#x60;list_recurring_invoices&#x60; lists the schedules themselves. Each item is a full document record, the same shape &#x60;get_document&#x60; returns — number, status, dates and totals — so there is no need to fetch them one by one.  Returns &#x60;data&#x60;, a page of documents, and &#x60;pagination&#x60;; while &#x60;pagination.has_more&#x60; is true, pass &#x60;pagination.next_cursor&#x60; as &#x60;cursor&#x60; for the next page. An unknown schedule id is a 404.
+     * @param recurringId The recurring schedule&#39;s &#x60;id&#x60; (starts &#x60;rinv_&#x60;), as returned when it was created or listed. (required)
+     * @param limit How many items to return in this page. Fewer come back on the last page. (optional, default to 50)
+     * @param cursor Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages. (optional)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -603,9 +603,9 @@ public class RecurringInvoicesApi {
     }
     /**
      * Build call for listRecurringInvoices
-     * @param limit  (optional, default to 50)
-     * @param cursor  (optional)
-     * @param status  (optional)
+     * @param limit How many items to return in this page. Fewer come back on the last page. (optional, default to 50)
+     * @param cursor Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages. (optional)
+     * @param status Only schedules in this state: &#x60;active&#x60;, &#x60;paused&#x60;, &#x60;cancelled&#x60; or &#x60;completed&#x60;. (optional)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -680,10 +680,10 @@ public class RecurringInvoicesApi {
 
     /**
      * List Recurring Invoices
-     * The schedules on this account, newest first.  These are the recurring definitions, not the invoices they produce; for those, use &#x60;list_generated_invoices&#x60;. Narrow with &#x60;status&#x60;.
-     * @param limit  (optional, default to 50)
-     * @param cursor  (optional)
-     * @param status  (optional)
+     * List the recurring schedules on this account, newest first.  Use it to find a schedule&#39;s &#x60;id&#x60;, or to see which are &#x60;active&#x60;, &#x60;paused&#x60;, &#x60;cancelled&#x60; or &#x60;completed&#x60; (filter with &#x60;status&#x60;). These are the schedules, not the invoices they produce; for those, use &#x60;list_generated_invoices&#x60;.  Returns &#x60;data&#x60;, a page of schedules — each with its &#x60;frequency&#x60;, &#x60;next_occurrence_date&#x60;, &#x60;occurrences_created&#x60; and status — and &#x60;pagination&#x60;; while &#x60;pagination.has_more&#x60; is true, pass &#x60;pagination.next_cursor&#x60; as &#x60;cursor&#x60; for the next page.
+     * @param limit How many items to return in this page. Fewer come back on the last page. (optional, default to 50)
+     * @param cursor Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages. (optional)
+     * @param status Only schedules in this state: &#x60;active&#x60;, &#x60;paused&#x60;, &#x60;cancelled&#x60; or &#x60;completed&#x60;. (optional)
      * @return RecurringInvoicesListResponse
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -700,10 +700,10 @@ public class RecurringInvoicesApi {
 
     /**
      * List Recurring Invoices
-     * The schedules on this account, newest first.  These are the recurring definitions, not the invoices they produce; for those, use &#x60;list_generated_invoices&#x60;. Narrow with &#x60;status&#x60;.
-     * @param limit  (optional, default to 50)
-     * @param cursor  (optional)
-     * @param status  (optional)
+     * List the recurring schedules on this account, newest first.  Use it to find a schedule&#39;s &#x60;id&#x60;, or to see which are &#x60;active&#x60;, &#x60;paused&#x60;, &#x60;cancelled&#x60; or &#x60;completed&#x60; (filter with &#x60;status&#x60;). These are the schedules, not the invoices they produce; for those, use &#x60;list_generated_invoices&#x60;.  Returns &#x60;data&#x60;, a page of schedules — each with its &#x60;frequency&#x60;, &#x60;next_occurrence_date&#x60;, &#x60;occurrences_created&#x60; and status — and &#x60;pagination&#x60;; while &#x60;pagination.has_more&#x60; is true, pass &#x60;pagination.next_cursor&#x60; as &#x60;cursor&#x60; for the next page.
+     * @param limit How many items to return in this page. Fewer come back on the last page. (optional, default to 50)
+     * @param cursor Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages. (optional)
+     * @param status Only schedules in this state: &#x60;active&#x60;, &#x60;paused&#x60;, &#x60;cancelled&#x60; or &#x60;completed&#x60;. (optional)
      * @return ApiResponse&lt;RecurringInvoicesListResponse&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -721,10 +721,10 @@ public class RecurringInvoicesApi {
 
     /**
      * List Recurring Invoices (asynchronously)
-     * The schedules on this account, newest first.  These are the recurring definitions, not the invoices they produce; for those, use &#x60;list_generated_invoices&#x60;. Narrow with &#x60;status&#x60;.
-     * @param limit  (optional, default to 50)
-     * @param cursor  (optional)
-     * @param status  (optional)
+     * List the recurring schedules on this account, newest first.  Use it to find a schedule&#39;s &#x60;id&#x60;, or to see which are &#x60;active&#x60;, &#x60;paused&#x60;, &#x60;cancelled&#x60; or &#x60;completed&#x60; (filter with &#x60;status&#x60;). These are the schedules, not the invoices they produce; for those, use &#x60;list_generated_invoices&#x60;.  Returns &#x60;data&#x60;, a page of schedules — each with its &#x60;frequency&#x60;, &#x60;next_occurrence_date&#x60;, &#x60;occurrences_created&#x60; and status — and &#x60;pagination&#x60;; while &#x60;pagination.has_more&#x60; is true, pass &#x60;pagination.next_cursor&#x60; as &#x60;cursor&#x60; for the next page.
+     * @param limit How many items to return in this page. Fewer come back on the last page. (optional, default to 50)
+     * @param cursor Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages. (optional)
+     * @param status Only schedules in this state: &#x60;active&#x60;, &#x60;paused&#x60;, &#x60;cancelled&#x60; or &#x60;completed&#x60;. (optional)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -744,7 +744,7 @@ public class RecurringInvoicesApi {
     }
     /**
      * Build call for pauseRecurringInvoice
-     * @param recurringId  (required)
+     * @param recurringId The recurring schedule&#39;s &#x60;id&#x60; (starts &#x60;rinv_&#x60;), as returned when it was created or listed. (required)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -814,7 +814,7 @@ public class RecurringInvoicesApi {
     /**
      * Pause Recurring Invoice
      * Stop a schedule issuing invoices, for now.  Only an &#x60;active&#x60; schedule can be paused; anything else is refused with 409. Nothing already issued changes. Restart it with &#x60;resume_recurring_invoice&#x60;.
-     * @param recurringId  (required)
+     * @param recurringId The recurring schedule&#39;s &#x60;id&#x60; (starts &#x60;rinv_&#x60;), as returned when it was created or listed. (required)
      * @return RecurringInvoiceResponse
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -832,7 +832,7 @@ public class RecurringInvoicesApi {
     /**
      * Pause Recurring Invoice
      * Stop a schedule issuing invoices, for now.  Only an &#x60;active&#x60; schedule can be paused; anything else is refused with 409. Nothing already issued changes. Restart it with &#x60;resume_recurring_invoice&#x60;.
-     * @param recurringId  (required)
+     * @param recurringId The recurring schedule&#39;s &#x60;id&#x60; (starts &#x60;rinv_&#x60;), as returned when it was created or listed. (required)
      * @return ApiResponse&lt;RecurringInvoiceResponse&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -851,7 +851,7 @@ public class RecurringInvoicesApi {
     /**
      * Pause Recurring Invoice (asynchronously)
      * Stop a schedule issuing invoices, for now.  Only an &#x60;active&#x60; schedule can be paused; anything else is refused with 409. Nothing already issued changes. Restart it with &#x60;resume_recurring_invoice&#x60;.
-     * @param recurringId  (required)
+     * @param recurringId The recurring schedule&#39;s &#x60;id&#x60; (starts &#x60;rinv_&#x60;), as returned when it was created or listed. (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -871,7 +871,7 @@ public class RecurringInvoicesApi {
     }
     /**
      * Build call for resumeRecurringInvoice
-     * @param recurringId  (required)
+     * @param recurringId The recurring schedule&#39;s &#x60;id&#x60; (starts &#x60;rinv_&#x60;), as returned when it was created or listed. (required)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -941,7 +941,7 @@ public class RecurringInvoicesApi {
     /**
      * Resume Recurring Invoice
      * Start a paused schedule issuing again.  Only a &#x60;paused&#x60; schedule can be resumed; anything else is refused with 409. A cancelled schedule cannot be brought back — create a new one.
-     * @param recurringId  (required)
+     * @param recurringId The recurring schedule&#39;s &#x60;id&#x60; (starts &#x60;rinv_&#x60;), as returned when it was created or listed. (required)
      * @return RecurringInvoiceResponse
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -959,7 +959,7 @@ public class RecurringInvoicesApi {
     /**
      * Resume Recurring Invoice
      * Start a paused schedule issuing again.  Only a &#x60;paused&#x60; schedule can be resumed; anything else is refused with 409. A cancelled schedule cannot be brought back — create a new one.
-     * @param recurringId  (required)
+     * @param recurringId The recurring schedule&#39;s &#x60;id&#x60; (starts &#x60;rinv_&#x60;), as returned when it was created or listed. (required)
      * @return ApiResponse&lt;RecurringInvoiceResponse&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -978,7 +978,7 @@ public class RecurringInvoicesApi {
     /**
      * Resume Recurring Invoice (asynchronously)
      * Start a paused schedule issuing again.  Only a &#x60;paused&#x60; schedule can be resumed; anything else is refused with 409. A cancelled schedule cannot be brought back — create a new one.
-     * @param recurringId  (required)
+     * @param recurringId The recurring schedule&#39;s &#x60;id&#x60; (starts &#x60;rinv_&#x60;), as returned when it was created or listed. (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -998,7 +998,7 @@ public class RecurringInvoicesApi {
     }
     /**
      * Build call for updateRecurringInvoice
-     * @param recurringId  (required)
+     * @param recurringId The recurring schedule&#39;s &#x60;id&#x60; (starts &#x60;rinv_&#x60;), as returned when it was created or listed. (required)
      * @param recurringInvoicePatchRequest  (required)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
@@ -1075,7 +1075,7 @@ public class RecurringInvoicesApi {
     /**
      * Update Recurring Invoice
      * Change a recurring schedule.  Only the fields you send are changed. Refused with 409 once the schedule is cancelled, which is terminal. Invoices already issued are not revisited.
-     * @param recurringId  (required)
+     * @param recurringId The recurring schedule&#39;s &#x60;id&#x60; (starts &#x60;rinv_&#x60;), as returned when it was created or listed. (required)
      * @param recurringInvoicePatchRequest  (required)
      * @return RecurringInvoiceResponse
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -1094,7 +1094,7 @@ public class RecurringInvoicesApi {
     /**
      * Update Recurring Invoice
      * Change a recurring schedule.  Only the fields you send are changed. Refused with 409 once the schedule is cancelled, which is terminal. Invoices already issued are not revisited.
-     * @param recurringId  (required)
+     * @param recurringId The recurring schedule&#39;s &#x60;id&#x60; (starts &#x60;rinv_&#x60;), as returned when it was created or listed. (required)
      * @param recurringInvoicePatchRequest  (required)
      * @return ApiResponse&lt;RecurringInvoiceResponse&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -1114,7 +1114,7 @@ public class RecurringInvoicesApi {
     /**
      * Update Recurring Invoice (asynchronously)
      * Change a recurring schedule.  Only the fields you send are changed. Refused with 409 once the schedule is cancelled, which is terminal. Invoices already issued are not revisited.
-     * @param recurringId  (required)
+     * @param recurringId The recurring schedule&#39;s &#x60;id&#x60; (starts &#x60;rinv_&#x60;), as returned when it was created or listed. (required)
      * @param recurringInvoicePatchRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call

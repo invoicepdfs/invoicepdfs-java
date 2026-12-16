@@ -107,7 +107,7 @@ public class Example {
     HTTPBearer.setBearerToken("BEARER TOKEN");
 
     TaxRatesApi apiInstance = new TaxRatesApi(defaultClient);
-    String taxRateId = "taxRateId_example"; // String | 
+    String taxRateId = "taxRateId_example"; // String | The tax rate's `id`, as returned when it was created or listed.
     try {
       SimpleBoolResponse result = apiInstance.deleteTaxRate(taxRateId);
       System.out.println(result);
@@ -126,7 +126,7 @@ public class Example {
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **taxRateId** | **String**|  | |
+| **taxRateId** | **String**| The tax rate&#39;s &#x60;id&#x60;, as returned when it was created or listed. | |
 
 ### Return type
 
@@ -175,7 +175,7 @@ public class Example {
     HTTPBearer.setBearerToken("BEARER TOKEN");
 
     TaxRatesApi apiInstance = new TaxRatesApi(defaultClient);
-    String taxRateId = "taxRateId_example"; // String | 
+    String taxRateId = "taxRateId_example"; // String | The tax rate's `id`, as returned when it was created or listed.
     try {
       TaxRateResponse result = apiInstance.getTaxRate(taxRateId);
       System.out.println(result);
@@ -194,7 +194,7 @@ public class Example {
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **taxRateId** | **String**|  | |
+| **taxRateId** | **String**| The tax rate&#39;s &#x60;id&#x60;, as returned when it was created or listed. | |
 
 ### Return type
 
@@ -243,8 +243,8 @@ public class Example {
     HTTPBearer.setBearerToken("BEARER TOKEN");
 
     TaxRatesApi apiInstance = new TaxRatesApi(defaultClient);
-    Integer limit = 50; // Integer | 
-    String cursor = "cursor_example"; // String | 
+    Integer limit = 50; // Integer | How many items to return in this page. Fewer come back on the last page.
+    String cursor = "cursor_example"; // String | Where the page starts: the `pagination.next_cursor` from the previous page's response. Omit it for the first page; when `pagination.has_more` is false there are no more pages.
     try {
       TaxRatesListResponse result = apiInstance.listTaxRates(limit, cursor);
       System.out.println(result);
@@ -263,8 +263,8 @@ public class Example {
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **limit** | **Integer**|  | [optional] [default to 50] |
-| **cursor** | **String**|  | [optional] |
+| **limit** | **Integer**| How many items to return in this page. Fewer come back on the last page. | [optional] [default to 50] |
+| **cursor** | **String**| Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages. | [optional] |
 
 ### Return type
 
@@ -313,7 +313,7 @@ public class Example {
     HTTPBearer.setBearerToken("BEARER TOKEN");
 
     TaxRatesApi apiInstance = new TaxRatesApi(defaultClient);
-    String taxRateId = "taxRateId_example"; // String | 
+    String taxRateId = "taxRateId_example"; // String | The tax rate's `id`, as returned when it was created or listed.
     TaxRatePatchRequest taxRatePatchRequest = new TaxRatePatchRequest(); // TaxRatePatchRequest | 
     try {
       TaxRateResponse result = apiInstance.updateTaxRate(taxRateId, taxRatePatchRequest);
@@ -333,7 +333,7 @@ public class Example {
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **taxRateId** | **String**|  | |
+| **taxRateId** | **String**| The tax rate&#39;s &#x60;id&#x60;, as returned when it was created or listed. | |
 | **taxRatePatchRequest** | [**TaxRatePatchRequest**](TaxRatePatchRequest.md)|  | |
 
 ### Return type

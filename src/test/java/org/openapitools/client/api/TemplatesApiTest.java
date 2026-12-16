@@ -142,7 +142,7 @@ public class TemplatesApiTest {
     /**
      * List Templates
      *
-     * The built-in templates every account can render with.  Your own designs are listed separately by &#x60;list_custom_templates&#x60;.
+     * List the built-in designs every account can render with.  Use it to find a valid template id before rendering — the &#x60;template_id&#x60; of &#x60;create_document_render&#x60; or &#x60;template.id&#x60; of &#x60;render_document&#x60;. Your own designs are listed separately by &#x60;list_custom_templates&#x60;.  Returns &#x60;data&#x60;, every built-in template with its &#x60;template_id&#x60; (such as &#x60;tpl_modern&#x60;) and &#x60;name&#x60;. There is no paging; the list is short.
      *
      * @throws ApiException if the Api call fails
      */

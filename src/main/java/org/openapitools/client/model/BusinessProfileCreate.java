@@ -53,7 +53,7 @@ import com.invoicepdfs.JSON;
 /**
  * BusinessProfileCreate
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-16T17:44:47.139324387Z[Etc/UTC]", comments = "Generator version: 7.7.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-16T19:37:35.041114323Z[Etc/UTC]", comments = "Generator version: 7.7.0")
 public class BusinessProfileCreate {
   public static final String SERIALIZED_NAME_LEGAL_NAME = "legal_name";
   @SerializedName(SERIALIZED_NAME_LEGAL_NAME)
@@ -120,7 +120,7 @@ public class BusinessProfileCreate {
   }
 
   /**
-   * Get legalName
+   * Your registered company name. Printed as the seller&#39;s legal name, and as the name too unless &#x60;display_name&#x60; is set.
    * @return legalName
    */
   @javax.annotation.Nonnull

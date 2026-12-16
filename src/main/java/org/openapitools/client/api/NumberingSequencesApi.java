@@ -81,7 +81,7 @@ public class NumberingSequencesApi {
 
     /**
      * Build call for consumeSequenceNumber
-     * @param sequenceId  (required)
+     * @param sequenceId The numbering sequence&#39;s &#x60;id&#x60;, as returned when it was created or listed. (required)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -151,7 +151,7 @@ public class NumberingSequencesApi {
     /**
      * Consume Sequence Number
      * Consume and return the next number, incrementing the counter.
-     * @param sequenceId  (required)
+     * @param sequenceId The numbering sequence&#39;s &#x60;id&#x60;, as returned when it was created or listed. (required)
      * @return NumberingNextResponse
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -169,7 +169,7 @@ public class NumberingSequencesApi {
     /**
      * Consume Sequence Number
      * Consume and return the next number, incrementing the counter.
-     * @param sequenceId  (required)
+     * @param sequenceId The numbering sequence&#39;s &#x60;id&#x60;, as returned when it was created or listed. (required)
      * @return ApiResponse&lt;NumberingNextResponse&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -188,7 +188,7 @@ public class NumberingSequencesApi {
     /**
      * Consume Sequence Number (asynchronously)
      * Consume and return the next number, incrementing the counter.
-     * @param sequenceId  (required)
+     * @param sequenceId The numbering sequence&#39;s &#x60;id&#x60;, as returned when it was created or listed. (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -335,7 +335,7 @@ public class NumberingSequencesApi {
     }
     /**
      * Build call for deleteSequence
-     * @param sequenceId  (required)
+     * @param sequenceId The numbering sequence&#39;s &#x60;id&#x60;, as returned when it was created or listed. (required)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -405,7 +405,7 @@ public class NumberingSequencesApi {
     /**
      * Delete Sequence
      * Remove a numbering scheme.  Documents of that type then need their number supplied explicitly.
-     * @param sequenceId  (required)
+     * @param sequenceId The numbering sequence&#39;s &#x60;id&#x60;, as returned when it was created or listed. (required)
      * @return SimpleBoolResponse
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -423,7 +423,7 @@ public class NumberingSequencesApi {
     /**
      * Delete Sequence
      * Remove a numbering scheme.  Documents of that type then need their number supplied explicitly.
-     * @param sequenceId  (required)
+     * @param sequenceId The numbering sequence&#39;s &#x60;id&#x60;, as returned when it was created or listed. (required)
      * @return ApiResponse&lt;SimpleBoolResponse&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -442,7 +442,7 @@ public class NumberingSequencesApi {
     /**
      * Delete Sequence (asynchronously)
      * Remove a numbering scheme.  Documents of that type then need their number supplied explicitly.
-     * @param sequenceId  (required)
+     * @param sequenceId The numbering sequence&#39;s &#x60;id&#x60;, as returned when it was created or listed. (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -462,7 +462,7 @@ public class NumberingSequencesApi {
     }
     /**
      * Build call for getSequence
-     * @param sequenceId  (required)
+     * @param sequenceId The numbering sequence&#39;s &#x60;id&#x60;, as returned when it was created or listed. (required)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -532,7 +532,7 @@ public class NumberingSequencesApi {
     /**
      * Get Sequence
      * One numbering sequence, including the number it will issue next.
-     * @param sequenceId  (required)
+     * @param sequenceId The numbering sequence&#39;s &#x60;id&#x60;, as returned when it was created or listed. (required)
      * @return NumberingSequenceResponse
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -550,7 +550,7 @@ public class NumberingSequencesApi {
     /**
      * Get Sequence
      * One numbering sequence, including the number it will issue next.
-     * @param sequenceId  (required)
+     * @param sequenceId The numbering sequence&#39;s &#x60;id&#x60;, as returned when it was created or listed. (required)
      * @return ApiResponse&lt;NumberingSequenceResponse&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -569,7 +569,7 @@ public class NumberingSequencesApi {
     /**
      * Get Sequence (asynchronously)
      * One numbering sequence, including the number it will issue next.
-     * @param sequenceId  (required)
+     * @param sequenceId The numbering sequence&#39;s &#x60;id&#x60;, as returned when it was created or listed. (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -589,8 +589,8 @@ public class NumberingSequencesApi {
     }
     /**
      * Build call for listSequences
-     * @param limit  (optional, default to 50)
-     * @param cursor  (optional)
+     * @param limit How many items to return in this page. Fewer come back on the last page. (optional, default to 50)
+     * @param cursor Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages. (optional)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -662,8 +662,8 @@ public class NumberingSequencesApi {
     /**
      * List Sequences
      * The numbering schemes that produce document numbers, newest first.  Each names the document type it numbers, so invoices and credit notes can run on separate counters.
-     * @param limit  (optional, default to 50)
-     * @param cursor  (optional)
+     * @param limit How many items to return in this page. Fewer come back on the last page. (optional, default to 50)
+     * @param cursor Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages. (optional)
      * @return NumberingSequencesListResponse
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -681,8 +681,8 @@ public class NumberingSequencesApi {
     /**
      * List Sequences
      * The numbering schemes that produce document numbers, newest first.  Each names the document type it numbers, so invoices and credit notes can run on separate counters.
-     * @param limit  (optional, default to 50)
-     * @param cursor  (optional)
+     * @param limit How many items to return in this page. Fewer come back on the last page. (optional, default to 50)
+     * @param cursor Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages. (optional)
      * @return ApiResponse&lt;NumberingSequencesListResponse&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -701,8 +701,8 @@ public class NumberingSequencesApi {
     /**
      * List Sequences (asynchronously)
      * The numbering schemes that produce document numbers, newest first.  Each names the document type it numbers, so invoices and credit notes can run on separate counters.
-     * @param limit  (optional, default to 50)
-     * @param cursor  (optional)
+     * @param limit How many items to return in this page. Fewer come back on the last page. (optional, default to 50)
+     * @param cursor Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages. (optional)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -722,7 +722,7 @@ public class NumberingSequencesApi {
     }
     /**
      * Build call for previewSequence
-     * @param sequenceId  (required)
+     * @param sequenceId The numbering sequence&#39;s &#x60;id&#x60;, as returned when it was created or listed. (required)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -792,7 +792,7 @@ public class NumberingSequencesApi {
     /**
      * Preview Sequence
      * Show the next number **without consuming it**.  Nothing is claimed, so calling this twice returns the same number and the number stays available. Use &#x60;consume_sequence_number&#x60; to take it.
-     * @param sequenceId  (required)
+     * @param sequenceId The numbering sequence&#39;s &#x60;id&#x60;, as returned when it was created or listed. (required)
      * @return NumberingSequencePreviewResponse
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -810,7 +810,7 @@ public class NumberingSequencesApi {
     /**
      * Preview Sequence
      * Show the next number **without consuming it**.  Nothing is claimed, so calling this twice returns the same number and the number stays available. Use &#x60;consume_sequence_number&#x60; to take it.
-     * @param sequenceId  (required)
+     * @param sequenceId The numbering sequence&#39;s &#x60;id&#x60;, as returned when it was created or listed. (required)
      * @return ApiResponse&lt;NumberingSequencePreviewResponse&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -829,7 +829,7 @@ public class NumberingSequencesApi {
     /**
      * Preview Sequence (asynchronously)
      * Show the next number **without consuming it**.  Nothing is claimed, so calling this twice returns the same number and the number stays available. Use &#x60;consume_sequence_number&#x60; to take it.
-     * @param sequenceId  (required)
+     * @param sequenceId The numbering sequence&#39;s &#x60;id&#x60;, as returned when it was created or listed. (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -849,7 +849,7 @@ public class NumberingSequencesApi {
     }
     /**
      * Build call for updateSequence
-     * @param sequenceId  (required)
+     * @param sequenceId The numbering sequence&#39;s &#x60;id&#x60;, as returned when it was created or listed. (required)
      * @param numberingSequencePatchRequest  (required)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
@@ -926,7 +926,7 @@ public class NumberingSequencesApi {
     /**
      * Update Sequence
      * Change a numbering scheme.  Numbers already issued are not rewritten, so a change takes effect from the next document. Moving the counter backwards can collide with a number already used.
-     * @param sequenceId  (required)
+     * @param sequenceId The numbering sequence&#39;s &#x60;id&#x60;, as returned when it was created or listed. (required)
      * @param numberingSequencePatchRequest  (required)
      * @return NumberingSequenceResponse
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -945,7 +945,7 @@ public class NumberingSequencesApi {
     /**
      * Update Sequence
      * Change a numbering scheme.  Numbers already issued are not rewritten, so a change takes effect from the next document. Moving the counter backwards can collide with a number already used.
-     * @param sequenceId  (required)
+     * @param sequenceId The numbering sequence&#39;s &#x60;id&#x60;, as returned when it was created or listed. (required)
      * @param numberingSequencePatchRequest  (required)
      * @return ApiResponse&lt;NumberingSequenceResponse&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -965,7 +965,7 @@ public class NumberingSequencesApi {
     /**
      * Update Sequence (asynchronously)
      * Change a numbering scheme.  Numbers already issued are not rewritten, so a change takes effect from the next document. Moving the counter backwards can collide with a number already used.
-     * @param sequenceId  (required)
+     * @param sequenceId The numbering sequence&#39;s &#x60;id&#x60;, as returned when it was created or listed. (required)
      * @param numberingSequencePatchRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call

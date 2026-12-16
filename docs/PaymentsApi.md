@@ -39,7 +39,7 @@ public class Example {
     HTTPBearer.setBearerToken("BEARER TOKEN");
 
     PaymentsApi apiInstance = new PaymentsApi(defaultClient);
-    String documentId = "documentId_example"; // String | 
+    String documentId = "documentId_example"; // String | The document's `id`, as returned when it was created or listed.
     PaymentCreateRequest paymentCreateRequest = new PaymentCreateRequest(); // PaymentCreateRequest | 
     try {
       PaymentResponse result = apiInstance.createDocumentPayment(documentId, paymentCreateRequest);
@@ -59,7 +59,7 @@ public class Example {
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **documentId** | **String**|  | |
+| **documentId** | **String**| The document&#39;s &#x60;id&#x60;, as returned when it was created or listed. | |
 | **paymentCreateRequest** | [**PaymentCreateRequest**](PaymentCreateRequest.md)|  | |
 
 ### Return type
@@ -109,7 +109,7 @@ public class Example {
     HTTPBearer.setBearerToken("BEARER TOKEN");
 
     PaymentsApi apiInstance = new PaymentsApi(defaultClient);
-    String paymentId = "paymentId_example"; // String | 
+    String paymentId = "paymentId_example"; // String | The payment's `id`, as returned when it was recorded.
     try {
       SimpleBoolResponse result = apiInstance.deletePayment(paymentId);
       System.out.println(result);
@@ -128,7 +128,7 @@ public class Example {
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **paymentId** | **String**|  | |
+| **paymentId** | **String**| The payment&#39;s &#x60;id&#x60;, as returned when it was recorded. | |
 
 ### Return type
 
@@ -177,7 +177,7 @@ public class Example {
     HTTPBearer.setBearerToken("BEARER TOKEN");
 
     PaymentsApi apiInstance = new PaymentsApi(defaultClient);
-    String paymentId = "paymentId_example"; // String | 
+    String paymentId = "paymentId_example"; // String | The payment's `id`, as returned when it was recorded.
     try {
       PaymentResponse result = apiInstance.getPayment(paymentId);
       System.out.println(result);
@@ -196,7 +196,7 @@ public class Example {
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **paymentId** | **String**|  | |
+| **paymentId** | **String**| The payment&#39;s &#x60;id&#x60;, as returned when it was recorded. | |
 
 ### Return type
 
@@ -245,9 +245,9 @@ public class Example {
     HTTPBearer.setBearerToken("BEARER TOKEN");
 
     PaymentsApi apiInstance = new PaymentsApi(defaultClient);
-    String documentId = "documentId_example"; // String | 
-    Integer limit = 50; // Integer | 
-    String cursor = "cursor_example"; // String | 
+    String documentId = "documentId_example"; // String | The document's `id`, as returned when it was created or listed.
+    Integer limit = 50; // Integer | How many items to return in this page. Fewer come back on the last page.
+    String cursor = "cursor_example"; // String | Where the page starts: the `pagination.next_cursor` from the previous page's response. Omit it for the first page; when `pagination.has_more` is false there are no more pages.
     try {
       PaymentsListResponse result = apiInstance.listDocumentPayments(documentId, limit, cursor);
       System.out.println(result);
@@ -266,9 +266,9 @@ public class Example {
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **documentId** | **String**|  | |
-| **limit** | **Integer**|  | [optional] [default to 50] |
-| **cursor** | **String**|  | [optional] |
+| **documentId** | **String**| The document&#39;s &#x60;id&#x60;, as returned when it was created or listed. | |
+| **limit** | **Integer**| How many items to return in this page. Fewer come back on the last page. | [optional] [default to 50] |
+| **cursor** | **String**| Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages. | [optional] |
 
 ### Return type
 
@@ -317,7 +317,7 @@ public class Example {
     HTTPBearer.setBearerToken("BEARER TOKEN");
 
     PaymentsApi apiInstance = new PaymentsApi(defaultClient);
-    String paymentId = "paymentId_example"; // String | 
+    String paymentId = "paymentId_example"; // String | The payment's `id`, as returned when it was recorded.
     PaymentPatchRequest paymentPatchRequest = new PaymentPatchRequest(); // PaymentPatchRequest | 
     try {
       PaymentResponse result = apiInstance.updatePayment(paymentId, paymentPatchRequest);
@@ -337,7 +337,7 @@ public class Example {
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **paymentId** | **String**|  | |
+| **paymentId** | **String**| The payment&#39;s &#x60;id&#x60;, as returned when it was recorded. | |
 | **paymentPatchRequest** | [**PaymentPatchRequest**](PaymentPatchRequest.md)|  | |
 
 ### Return type

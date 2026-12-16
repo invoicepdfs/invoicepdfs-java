@@ -75,7 +75,7 @@ public class DeliveriesApi {
 
     /**
      * Build call for getDelivery
-     * @param deliveryId  (required)
+     * @param deliveryId The delivery&#39;s &#x60;id&#x60;, from the list of deliveries. (required)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -145,7 +145,7 @@ public class DeliveriesApi {
     /**
      * Get Delivery
      * One email delivery by id — an email sent to a customer.  Not to be confused with &#x60;get_webhook_delivery&#x60;, which is an HTTP POST to one of your webhook endpoints.
-     * @param deliveryId  (required)
+     * @param deliveryId The delivery&#39;s &#x60;id&#x60;, from the list of deliveries. (required)
      * @return DeliveryResponse
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -163,7 +163,7 @@ public class DeliveriesApi {
     /**
      * Get Delivery
      * One email delivery by id — an email sent to a customer.  Not to be confused with &#x60;get_webhook_delivery&#x60;, which is an HTTP POST to one of your webhook endpoints.
-     * @param deliveryId  (required)
+     * @param deliveryId The delivery&#39;s &#x60;id&#x60;, from the list of deliveries. (required)
      * @return ApiResponse&lt;DeliveryResponse&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -182,7 +182,7 @@ public class DeliveriesApi {
     /**
      * Get Delivery (asynchronously)
      * One email delivery by id — an email sent to a customer.  Not to be confused with &#x60;get_webhook_delivery&#x60;, which is an HTTP POST to one of your webhook endpoints.
-     * @param deliveryId  (required)
+     * @param deliveryId The delivery&#39;s &#x60;id&#x60;, from the list of deliveries. (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -202,7 +202,7 @@ public class DeliveriesApi {
     }
     /**
      * Build call for retryDelivery
-     * @param deliveryId  (required)
+     * @param deliveryId The delivery&#39;s &#x60;id&#x60;, from the list of deliveries. (required)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -272,7 +272,7 @@ public class DeliveriesApi {
     /**
      * Retry Delivery
      * Queue a fresh delivery copying a failed one.  Returns 202 with the new delivery in &#x60;queued&#x60;. Transient failures are already retried automatically; this is for after those are exhausted.
-     * @param deliveryId  (required)
+     * @param deliveryId The delivery&#39;s &#x60;id&#x60;, from the list of deliveries. (required)
      * @return DeliveryResponse
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -290,7 +290,7 @@ public class DeliveriesApi {
     /**
      * Retry Delivery
      * Queue a fresh delivery copying a failed one.  Returns 202 with the new delivery in &#x60;queued&#x60;. Transient failures are already retried automatically; this is for after those are exhausted.
-     * @param deliveryId  (required)
+     * @param deliveryId The delivery&#39;s &#x60;id&#x60;, from the list of deliveries. (required)
      * @return ApiResponse&lt;DeliveryResponse&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -309,7 +309,7 @@ public class DeliveriesApi {
     /**
      * Retry Delivery (asynchronously)
      * Queue a fresh delivery copying a failed one.  Returns 202 with the new delivery in &#x60;queued&#x60;. Transient failures are already retried automatically; this is for after those are exhausted.
-     * @param deliveryId  (required)
+     * @param deliveryId The delivery&#39;s &#x60;id&#x60;, from the list of deliveries. (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object

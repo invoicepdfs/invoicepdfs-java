@@ -38,7 +38,7 @@ public class Example {
     HTTPBearer.setBearerToken("BEARER TOKEN");
 
     ImportsApi apiInstance = new ImportsApi(defaultClient);
-    String importId = "importId_example"; // String | 
+    String importId = "importId_example"; // String | The import's `id`, as returned when the file was uploaded.
     try {
       ImportResponse result = apiInstance.cancelImport(importId);
       System.out.println(result);
@@ -57,7 +57,7 @@ public class Example {
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **importId** | **String**|  | |
+| **importId** | **String**| The import&#39;s &#x60;id&#x60;, as returned when the file was uploaded. | |
 
 ### Return type
 
@@ -106,7 +106,7 @@ public class Example {
     HTTPBearer.setBearerToken("BEARER TOKEN");
 
     ImportsApi apiInstance = new ImportsApi(defaultClient);
-    String importId = "importId_example"; // String | 
+    String importId = "importId_example"; // String | The import's `id`, as returned when the file was uploaded.
     try {
       ImportResponse result = apiInstance.confirmImport(importId);
       System.out.println(result);
@@ -125,7 +125,7 @@ public class Example {
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **importId** | **String**|  | |
+| **importId** | **String**| The import&#39;s &#x60;id&#x60;, as returned when the file was uploaded. | |
 
 ### Return type
 
@@ -242,7 +242,7 @@ public class Example {
     HTTPBearer.setBearerToken("BEARER TOKEN");
 
     ImportsApi apiInstance = new ImportsApi(defaultClient);
-    String importId = "importId_example"; // String | 
+    String importId = "importId_example"; // String | The import's `id`, as returned when the file was uploaded.
     try {
       ImportResponse result = apiInstance.getImport(importId);
       System.out.println(result);
@@ -261,7 +261,7 @@ public class Example {
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **importId** | **String**|  | |
+| **importId** | **String**| The import&#39;s &#x60;id&#x60;, as returned when the file was uploaded. | |
 
 ### Return type
 

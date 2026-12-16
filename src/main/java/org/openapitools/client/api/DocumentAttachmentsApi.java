@@ -78,7 +78,7 @@ public class DocumentAttachmentsApi {
 
     /**
      * Build call for createDocumentAttachment
-     * @param documentId  (required)
+     * @param documentId The document&#39;s &#x60;id&#x60;, as returned when it was created or listed. (required)
      * @param invoiceAttachmentCreateRequest  (required)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
@@ -155,7 +155,7 @@ public class DocumentAttachmentsApi {
     /**
      * Create Document Attachment
      * Attach an already-uploaded file to a document.  Takes the &#x60;file_id&#x60; from &#x60;upload_file&#x60; rather than the bytes, so one upload can be attached to several documents.
-     * @param documentId  (required)
+     * @param documentId The document&#39;s &#x60;id&#x60;, as returned when it was created or listed. (required)
      * @param invoiceAttachmentCreateRequest  (required)
      * @return InvoiceAttachmentResponse
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -174,7 +174,7 @@ public class DocumentAttachmentsApi {
     /**
      * Create Document Attachment
      * Attach an already-uploaded file to a document.  Takes the &#x60;file_id&#x60; from &#x60;upload_file&#x60; rather than the bytes, so one upload can be attached to several documents.
-     * @param documentId  (required)
+     * @param documentId The document&#39;s &#x60;id&#x60;, as returned when it was created or listed. (required)
      * @param invoiceAttachmentCreateRequest  (required)
      * @return ApiResponse&lt;InvoiceAttachmentResponse&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -194,7 +194,7 @@ public class DocumentAttachmentsApi {
     /**
      * Create Document Attachment (asynchronously)
      * Attach an already-uploaded file to a document.  Takes the &#x60;file_id&#x60; from &#x60;upload_file&#x60; rather than the bytes, so one upload can be attached to several documents.
-     * @param documentId  (required)
+     * @param documentId The document&#39;s &#x60;id&#x60;, as returned when it was created or listed. (required)
      * @param invoiceAttachmentCreateRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -215,8 +215,8 @@ public class DocumentAttachmentsApi {
     }
     /**
      * Build call for deleteDocumentAttachment
-     * @param documentId  (required)
-     * @param attachmentId  (required)
+     * @param documentId The document&#39;s &#x60;id&#x60;, as returned when it was created or listed. (required)
+     * @param attachmentId The attachment&#39;s &#x60;id&#x60;, from the document&#39;s attachment list. (required)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -292,8 +292,8 @@ public class DocumentAttachmentsApi {
     /**
      * Delete Document Attachment
      * Detach a file from this document. The file itself is kept.
-     * @param documentId  (required)
-     * @param attachmentId  (required)
+     * @param documentId The document&#39;s &#x60;id&#x60;, as returned when it was created or listed. (required)
+     * @param attachmentId The attachment&#39;s &#x60;id&#x60;, from the document&#39;s attachment list. (required)
      * @return SimpleBoolResponse
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -311,8 +311,8 @@ public class DocumentAttachmentsApi {
     /**
      * Delete Document Attachment
      * Detach a file from this document. The file itself is kept.
-     * @param documentId  (required)
-     * @param attachmentId  (required)
+     * @param documentId The document&#39;s &#x60;id&#x60;, as returned when it was created or listed. (required)
+     * @param attachmentId The attachment&#39;s &#x60;id&#x60;, from the document&#39;s attachment list. (required)
      * @return ApiResponse&lt;SimpleBoolResponse&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -331,8 +331,8 @@ public class DocumentAttachmentsApi {
     /**
      * Delete Document Attachment (asynchronously)
      * Detach a file from this document. The file itself is kept.
-     * @param documentId  (required)
-     * @param attachmentId  (required)
+     * @param documentId The document&#39;s &#x60;id&#x60;, as returned when it was created or listed. (required)
+     * @param attachmentId The attachment&#39;s &#x60;id&#x60;, from the document&#39;s attachment list. (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -352,7 +352,7 @@ public class DocumentAttachmentsApi {
     }
     /**
      * Build call for listDocumentAttachments
-     * @param documentId  (required)
+     * @param documentId The document&#39;s &#x60;id&#x60;, as returned when it was created or listed. (required)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -422,7 +422,7 @@ public class DocumentAttachmentsApi {
     /**
      * List Document Attachments
      * Files attached to this document.
-     * @param documentId  (required)
+     * @param documentId The document&#39;s &#x60;id&#x60;, as returned when it was created or listed. (required)
      * @return InvoiceAttachmentsListResponse
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -440,7 +440,7 @@ public class DocumentAttachmentsApi {
     /**
      * List Document Attachments
      * Files attached to this document.
-     * @param documentId  (required)
+     * @param documentId The document&#39;s &#x60;id&#x60;, as returned when it was created or listed. (required)
      * @return ApiResponse&lt;InvoiceAttachmentsListResponse&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -459,7 +459,7 @@ public class DocumentAttachmentsApi {
     /**
      * List Document Attachments (asynchronously)
      * Files attached to this document.
-     * @param documentId  (required)
+     * @param documentId The document&#39;s &#x60;id&#x60;, as returned when it was created or listed. (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object

@@ -76,7 +76,7 @@ public class AuditLogApi {
 
     /**
      * Build call for getAuditEvent
-     * @param auditEventId  (required)
+     * @param auditEventId The audit event&#39;s &#x60;id&#x60;, from the audit event list. (required)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -146,7 +146,7 @@ public class AuditLogApi {
     /**
      * Get Audit Event
      * One audit event by id.
-     * @param auditEventId  (required)
+     * @param auditEventId The audit event&#39;s &#x60;id&#x60;, from the audit event list. (required)
      * @return AuditEventResponse
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -164,7 +164,7 @@ public class AuditLogApi {
     /**
      * Get Audit Event
      * One audit event by id.
-     * @param auditEventId  (required)
+     * @param auditEventId The audit event&#39;s &#x60;id&#x60;, from the audit event list. (required)
      * @return ApiResponse&lt;AuditEventResponse&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -183,7 +183,7 @@ public class AuditLogApi {
     /**
      * Get Audit Event (asynchronously)
      * One audit event by id.
-     * @param auditEventId  (required)
+     * @param auditEventId The audit event&#39;s &#x60;id&#x60;, from the audit event list. (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -203,11 +203,11 @@ public class AuditLogApi {
     }
     /**
      * Build call for listAuditEvents
-     * @param limit  (optional, default to 50)
-     * @param cursor  (optional)
-     * @param action  (optional)
-     * @param resourceType  (optional)
-     * @param resourceId  (optional)
+     * @param limit How many items to return in this page. Fewer come back on the last page. (optional, default to 50)
+     * @param cursor Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages. (optional)
+     * @param action Only events with this action, such as &#x60;customer.created&#x60; or &#x60;api_key.revoked&#x60;. (optional)
+     * @param resourceType Only events about this kind of object, such as &#x60;customer&#x60;. (optional)
+     * @param resourceId Only events about the object with this &#x60;id&#x60;. (optional)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -291,11 +291,11 @@ public class AuditLogApi {
     /**
      * List Audit Events
      * Who changed what on this account, newest first.  Filter by &#x60;action&#x60;, &#x60;resource_type&#x60; and &#x60;resource_id&#x60; to follow a single object&#39;s history.
-     * @param limit  (optional, default to 50)
-     * @param cursor  (optional)
-     * @param action  (optional)
-     * @param resourceType  (optional)
-     * @param resourceId  (optional)
+     * @param limit How many items to return in this page. Fewer come back on the last page. (optional, default to 50)
+     * @param cursor Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages. (optional)
+     * @param action Only events with this action, such as &#x60;customer.created&#x60; or &#x60;api_key.revoked&#x60;. (optional)
+     * @param resourceType Only events about this kind of object, such as &#x60;customer&#x60;. (optional)
+     * @param resourceId Only events about the object with this &#x60;id&#x60;. (optional)
      * @return AuditEventsListResponse
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -313,11 +313,11 @@ public class AuditLogApi {
     /**
      * List Audit Events
      * Who changed what on this account, newest first.  Filter by &#x60;action&#x60;, &#x60;resource_type&#x60; and &#x60;resource_id&#x60; to follow a single object&#39;s history.
-     * @param limit  (optional, default to 50)
-     * @param cursor  (optional)
-     * @param action  (optional)
-     * @param resourceType  (optional)
-     * @param resourceId  (optional)
+     * @param limit How many items to return in this page. Fewer come back on the last page. (optional, default to 50)
+     * @param cursor Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages. (optional)
+     * @param action Only events with this action, such as &#x60;customer.created&#x60; or &#x60;api_key.revoked&#x60;. (optional)
+     * @param resourceType Only events about this kind of object, such as &#x60;customer&#x60;. (optional)
+     * @param resourceId Only events about the object with this &#x60;id&#x60;. (optional)
      * @return ApiResponse&lt;AuditEventsListResponse&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -336,11 +336,11 @@ public class AuditLogApi {
     /**
      * List Audit Events (asynchronously)
      * Who changed what on this account, newest first.  Filter by &#x60;action&#x60;, &#x60;resource_type&#x60; and &#x60;resource_id&#x60; to follow a single object&#39;s history.
-     * @param limit  (optional, default to 50)
-     * @param cursor  (optional)
-     * @param action  (optional)
-     * @param resourceType  (optional)
-     * @param resourceId  (optional)
+     * @param limit How many items to return in this page. Fewer come back on the last page. (optional, default to 50)
+     * @param cursor Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages. (optional)
+     * @param action Only events with this action, such as &#x60;customer.created&#x60; or &#x60;api_key.revoked&#x60;. (optional)
+     * @param resourceType Only events about this kind of object, such as &#x60;customer&#x60;. (optional)
+     * @param resourceId Only events about the object with this &#x60;id&#x60;. (optional)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
