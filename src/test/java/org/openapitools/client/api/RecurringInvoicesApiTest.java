@@ -15,7 +15,7 @@ package org.openapitools.client.api;
 
 import com.invoicepdfs.ApiException;
 import org.openapitools.client.model.ApiErrorResponse;
-import org.openapitools.client.model.InvoicesListResponse;
+import org.openapitools.client.model.DocumentsListResponse;
 import org.openapitools.client.model.RecurringInvoiceCreateRequest;
 import org.openapitools.client.model.RecurringInvoicePatchRequest;
 import org.openapitools.client.model.RecurringInvoiceResponse;
@@ -90,7 +90,7 @@ public class RecurringInvoicesApiTest {
         String recurringId = null;
         Integer limit = null;
         String cursor = null;
-        InvoicesListResponse response = api.listGeneratedInvoices(recurringId, limit, cursor);
+        DocumentsListResponse response = api.listGeneratedInvoices(recurringId, limit, cursor);
         // TODO: test validations
     }
 

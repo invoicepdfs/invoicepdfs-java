@@ -220,7 +220,7 @@ public class Example {
 
 <a id="listGeneratedInvoices"></a>
 # **listGeneratedInvoices**
-> InvoicesListResponse listGeneratedInvoices(recurringId, limit, cursor)
+> DocumentsListResponse listGeneratedInvoices(recurringId, limit, cursor)
 
 List Generated Invoices
 
@@ -250,7 +250,7 @@ public class Example {
     Integer limit = 50; // Integer | How many items to return in this page. Fewer come back on the last page.
     String cursor = "cursor_example"; // String | Where the page starts: the `pagination.next_cursor` from the previous page's response. Omit it for the first page; when `pagination.has_more` is false there are no more pages.
     try {
-      InvoicesListResponse result = apiInstance.listGeneratedInvoices(recurringId, limit, cursor);
+      DocumentsListResponse result = apiInstance.listGeneratedInvoices(recurringId, limit, cursor);
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling RecurringInvoicesApi#listGeneratedInvoices");
@@ -273,7 +273,7 @@ public class Example {
 
 ### Return type
 
-[**InvoicesListResponse**](InvoicesListResponse.md)
+[**DocumentsListResponse**](DocumentsListResponse.md)
 
 ### Authorization
 

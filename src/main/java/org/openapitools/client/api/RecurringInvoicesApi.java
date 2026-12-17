@@ -28,7 +28,7 @@ import java.io.IOException;
 
 
 import org.openapitools.client.model.ApiErrorResponse;
-import org.openapitools.client.model.InvoicesListResponse;
+import org.openapitools.client.model.DocumentsListResponse;
 import org.openapitools.client.model.RecurringInvoiceCreateRequest;
 import org.openapitools.client.model.RecurringInvoicePatchRequest;
 import org.openapitools.client.model.RecurringInvoiceResponse;
@@ -543,7 +543,7 @@ public class RecurringInvoicesApi {
      * @param recurringId The recurring schedule&#39;s &#x60;id&#x60; (starts &#x60;rinv_&#x60;), as returned when it was created or listed. (required)
      * @param limit How many items to return in this page. Fewer come back on the last page. (optional, default to 50)
      * @param cursor Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages. (optional)
-     * @return InvoicesListResponse
+     * @return DocumentsListResponse
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table summary="Response Details" border="1">
@@ -552,8 +552,8 @@ public class RecurringInvoicesApi {
         <tr><td> 422 </td><td> Validation Error </td><td>  -  </td></tr>
      </table>
      */
-    public InvoicesListResponse listGeneratedInvoices(String recurringId, Integer limit, String cursor) throws ApiException {
-        ApiResponse<InvoicesListResponse> localVarResp = listGeneratedInvoicesWithHttpInfo(recurringId, limit, cursor);
+    public DocumentsListResponse listGeneratedInvoices(String recurringId, Integer limit, String cursor) throws ApiException {
+        ApiResponse<DocumentsListResponse> localVarResp = listGeneratedInvoicesWithHttpInfo(recurringId, limit, cursor);
         return localVarResp.getData();
     }
 
@@ -563,7 +563,7 @@ public class RecurringInvoicesApi {
      * @param recurringId The recurring schedule&#39;s &#x60;id&#x60; (starts &#x60;rinv_&#x60;), as returned when it was created or listed. (required)
      * @param limit How many items to return in this page. Fewer come back on the last page. (optional, default to 50)
      * @param cursor Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages. (optional)
-     * @return ApiResponse&lt;InvoicesListResponse&gt;
+     * @return ApiResponse&lt;DocumentsListResponse&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table summary="Response Details" border="1">
@@ -572,9 +572,9 @@ public class RecurringInvoicesApi {
         <tr><td> 422 </td><td> Validation Error </td><td>  -  </td></tr>
      </table>
      */
-    public ApiResponse<InvoicesListResponse> listGeneratedInvoicesWithHttpInfo(String recurringId, Integer limit, String cursor) throws ApiException {
+    public ApiResponse<DocumentsListResponse> listGeneratedInvoicesWithHttpInfo(String recurringId, Integer limit, String cursor) throws ApiException {
         okhttp3.Call localVarCall = listGeneratedInvoicesValidateBeforeCall(recurringId, limit, cursor, null);
-        Type localVarReturnType = new TypeToken<InvoicesListResponse>(){}.getType();
+        Type localVarReturnType = new TypeToken<DocumentsListResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
@@ -594,10 +594,10 @@ public class RecurringInvoicesApi {
         <tr><td> 422 </td><td> Validation Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call listGeneratedInvoicesAsync(String recurringId, Integer limit, String cursor, final ApiCallback<InvoicesListResponse> _callback) throws ApiException {
+    public okhttp3.Call listGeneratedInvoicesAsync(String recurringId, Integer limit, String cursor, final ApiCallback<DocumentsListResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = listGeneratedInvoicesValidateBeforeCall(recurringId, limit, cursor, _callback);
-        Type localVarReturnType = new TypeToken<InvoicesListResponse>(){}.getType();
+        Type localVarReturnType = new TypeToken<DocumentsListResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
