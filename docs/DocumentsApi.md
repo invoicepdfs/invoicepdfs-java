@@ -99,7 +99,7 @@ public class Example {
 
 Calculate Document
 
-Compute a document&#39;s totals without storing or rendering it.  Use it to show or check a figure before committing to a document — a checkout total, or a sanity check of tax and discounts. It costs no render and stores nothing. Takes the same body as &#x60;render_document&#x60;, minus the template and output options.  Returns &#x60;data.calculation&#x60;: &#x60;subtotal&#x60;, &#x60;discount_total&#x60;, &#x60;document_discount_total&#x60;, &#x60;tax_total&#x60;, &#x60;shipping_total&#x60; and &#x60;total&#x60;, each with its currency — the same figures a render prints. Invalid input is a 422 naming the field.
+Compute a document&#39;s totals without saving or rendering it.  Use it to show or check a figure before committing to a document — a checkout total, or a sanity check of tax and discounts. It costs no render and creates no document. Like every API call, the request and response are kept in your account&#39;s API log. Takes the same body as &#x60;render_document&#x60;, minus the template and output options.  Returns &#x60;data.calculation&#x60;: &#x60;subtotal&#x60;, &#x60;discount_total&#x60;, &#x60;document_discount_total&#x60;, &#x60;tax_total&#x60;, &#x60;shipping_total&#x60; and &#x60;total&#x60;, each with its currency — the same figures a render prints. Invalid input is a 422 naming the field.
 
 ### Example
 ```java
@@ -237,7 +237,7 @@ public class Example {
 
 Create Document Render
 
-Render a stored document to a PDF, and return a link to download it.  Use it for a document that lives here (created with &#x60;create_document&#x60;); to render one you hold yourself, without storing it, use &#x60;render_document&#x60;. A render is also what &#x60;send_document&#x60; attaches. Each call produces a new PDF and counts one render against the monthly quota; at the limit it is refused with 429 &#x60;quota_exceeded&#x60;. &#x60;format: facturx_pdf&#x60; makes a Factur-X / ZUGFeRD invoice, which must pass the e-invoicing rules first.  Returns &#x60;data&#x60;, the render: its &#x60;id&#x60;, &#x60;status&#x60;, &#x60;download_url&#x60; — signed, so it needs no API key — and &#x60;expires_at&#x60;, after which the link stops working (&#x60;expires_in&#x60;, default one hour). An unknown document id is a 404.
+Render a stored document to a PDF, and return a link to download it.  Use it for a document that lives here (created with &#x60;create_document&#x60;); to render one you hold yourself, without saving it here, use &#x60;render_document&#x60;. A render is also what &#x60;send_document&#x60; attaches. Each call produces a new PDF and counts one render against the monthly quota; at the limit it is refused with 429 &#x60;quota_exceeded&#x60;. &#x60;format: facturx_pdf&#x60; makes a Factur-X / ZUGFeRD invoice, which must pass the e-invoicing rules first.  Returns &#x60;data&#x60;, the render: its &#x60;id&#x60;, &#x60;status&#x60;, &#x60;download_url&#x60; — signed, so it needs no API key — and &#x60;expires_at&#x60;, after which the link stops working (&#x60;expires_in&#x60;, default one hour). An unknown document id is a 404.
 
 ### Example
 ```java
@@ -932,7 +932,7 @@ public class Example {
 
 Render Document
 
-Render a document supplied inline to a PDF, storing nothing but the PDF.  Use it when you hold the document yourself: pass the whole document — seller, buyer, line items — in &#x60;data&#x60; and the design in &#x60;template&#x60;, with no customer, business profile or stored document needed. To render a document stored here, use &#x60;create_document_render&#x60;. Each call counts one render against the monthly quota; at the limit it is refused with 429 &#x60;quota_exceeded&#x60;. Check a body first with &#x60;validate_document&#x60; or &#x60;calculate_document&#x60;, which cost nothing.  Returns JSON with the render&#39;s &#x60;id&#x60;, &#x60;status&#x60;, &#x60;download_url&#x60; — signed, so it needs no API key — and &#x60;expires_at&#x60;. Ask for the PDF bytes instead with &#x60;output.delivery: \&quot;binary\&quot;&#x60; or &#x60;Accept: application/pdf&#x60;. Invalid input is a 422 naming the field.
+Render a document supplied inline to a PDF, without saving the document.  Use it when you hold the document yourself: pass the whole document — seller, buyer, line items — in &#x60;data&#x60; and the design in &#x60;template&#x60;, with no customer, business profile or stored document needed. To render a document stored here, use &#x60;create_document_render&#x60;. Each call counts one render against the monthly quota; at the limit it is refused with 429 &#x60;quota_exceeded&#x60;. Check a body first with &#x60;validate_document&#x60; or &#x60;calculate_document&#x60;, which cost nothing.  Returns JSON with the render&#39;s &#x60;id&#x60;, &#x60;status&#x60;, &#x60;download_url&#x60; — signed, so it needs no API key — and &#x60;expires_at&#x60;. Ask for the PDF bytes instead with &#x60;output.delivery: \&quot;binary\&quot;&#x60; or &#x60;Accept: application/pdf&#x60;. Invalid input is a 422 naming the field.
 
 ### Example
 ```java
@@ -1211,7 +1211,7 @@ public class Example {
 
 Validate Document
 
-Check that a document body is well-formed, without pricing, storing or rendering it.  Use it to test a payload before &#x60;render_document&#x60; — it is the cheapest of the three stateless operations and costs no render. It checks structure and arithmetic inputs: required fields, decimal strings, non-negative quantities. It does not check e-invoicing rules; use &#x60;validate_compliance&#x60; for those. For the totals, use &#x60;calculate_document&#x60;.  Returns &#x60;data: {\&quot;valid\&quot;: true}&#x60; when the body is well-formed. When it is not, the answer is a 422 error naming the field and what is wrong with it.
+Check that a document body is well-formed, without pricing, saving or rendering it.  Use it to test a payload before &#x60;render_document&#x60; — it is the cheapest of the three stateless operations and costs no render. It checks structure and arithmetic inputs: required fields, decimal strings, non-negative quantities. It does not check e-invoicing rules; use &#x60;validate_compliance&#x60; for those. For the totals, use &#x60;calculate_document&#x60;.  Returns &#x60;data: {\&quot;valid\&quot;: true}&#x60; when the body is well-formed. When it is not, the answer is a 422 error naming the field and what is wrong with it.
 
 ### Example
 ```java
