@@ -13,7 +13,7 @@
 
 package com.invoicepdfs;
 
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-17T07:59:03.980614677Z[Etc/UTC]", comments = "Generator version: 7.7.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-17T18:29:56.056961765Z[Etc/UTC]", comments = "Generator version: 7.7.0")
 public class Configuration {
     public static final String VERSION = "0.3.0";
 

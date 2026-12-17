@@ -51,7 +51,7 @@ import com.invoicepdfs.JSON;
 /**
  * RecurringInvoiceOut
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-17T07:59:03.980614677Z[Etc/UTC]", comments = "Generator version: 7.7.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-17T18:29:56.056961765Z[Etc/UTC]", comments = "Generator version: 7.7.0")
 public class RecurringInvoiceOut {
   public static final String SERIALIZED_NAME_ID = "id";
   @SerializedName(SERIALIZED_NAME_ID)
