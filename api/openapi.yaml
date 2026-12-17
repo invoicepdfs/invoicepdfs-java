@@ -5628,7 +5628,7 @@ paths:
       summary: List Workspaces
       tags:
       - workspaces
-      x-visibility: public
+      x-visibility: internal
       x-accepts:
       - application/json
     post:
@@ -5677,7 +5677,7 @@ paths:
       summary: Create Workspace
       tags:
       - workspaces
-      x-visibility: public
+      x-visibility: internal
       x-content-type: application/json
       x-accepts:
       - application/json
@@ -5717,7 +5717,7 @@ paths:
       summary: Delete Workspace
       tags:
       - workspaces
-      x-visibility: public
+      x-visibility: internal
       x-accepts:
       - application/json
     get:
@@ -5751,7 +5751,7 @@ paths:
       summary: Get Workspace
       tags:
       - workspaces
-      x-visibility: public
+      x-visibility: internal
       x-accepts:
       - application/json
     patch:
@@ -5806,7 +5806,7 @@ paths:
       summary: Update Workspace
       tags:
       - workspaces
-      x-visibility: public
+      x-visibility: internal
       x-content-type: application/json
       x-accepts:
       - application/json
@@ -5842,7 +5842,7 @@ paths:
       summary: List Workspace Members
       tags:
       - workspaces
-      x-visibility: public
+      x-visibility: internal
       x-accepts:
       - application/json
     post:
@@ -5898,7 +5898,7 @@ paths:
       summary: Add Workspace Member
       tags:
       - workspaces
-      x-visibility: public
+      x-visibility: internal
       x-content-type: application/json
       x-accepts:
       - application/json
@@ -5946,7 +5946,7 @@ paths:
       summary: Remove Workspace Member
       tags:
       - workspaces
-      x-visibility: public
+      x-visibility: internal
       x-accepts:
       - application/json
     patch:
@@ -5995,7 +5995,7 @@ paths:
       summary: Update Workspace Member
       tags:
       - workspaces
-      x-visibility: public
+      x-visibility: internal
       x-content-type: application/json
       x-accepts:
       - application/json
@@ -6449,7 +6449,7 @@ paths:
       summary: Get Subscription
       tags:
       - billing
-      x-visibility: public
+      x-visibility: internal
       x-accepts:
       - application/json
   /api/v1/billing/plans:
@@ -6468,7 +6468,7 @@ paths:
       summary: List Plans
       tags:
       - billing
-      x-visibility: public
+      x-visibility: internal
       x-accepts:
       - application/json
   /api/v1/billing/overage:
@@ -6504,7 +6504,7 @@ paths:
       summary: Update Overage Settings
       tags:
       - billing
-      x-visibility: public
+      x-visibility: internal
       x-content-type: application/json
       x-accepts:
       - application/json
@@ -6536,7 +6536,7 @@ paths:
       summary: Create Checkout Session
       tags:
       - billing
-      x-visibility: public
+      x-visibility: internal
       x-content-type: application/json
       x-accepts:
       - application/json
@@ -6556,7 +6556,7 @@ paths:
       summary: Create Portal Session
       tags:
       - billing
-      x-visibility: public
+      x-visibility: internal
       x-accepts:
       - application/json
   /api/v1/audit-events:
@@ -16142,6 +16142,8 @@ components:
       type: http
 x-internal-tags:
 - auth
+- billing
 - jobs
 - logs
+- workspaces
 
