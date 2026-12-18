@@ -50,7 +50,7 @@ import com.invoicepdfs.JSON;
 /**
  * AuditEventOut
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-18T17:36:21.960883236Z[Etc/UTC]", comments = "Generator version: 7.7.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-18T17:47:06.104282446Z[Etc/UTC]", comments = "Generator version: 7.7.0")
 public class AuditEventOut {
   public static final String SERIALIZED_NAME_ID = "id";
   @SerializedName(SERIALIZED_NAME_ID)

@@ -255,7 +255,7 @@ public class DocumentsApiTest {
     /**
      * Restore Document
      *
-     * Bring an archived document back to &#x60;finalized&#x60;.
+     * Bring an archived document back to the status it was archived from.  A voided document comes back &#x60;void&#x60; and a paid one &#x60;paid&#x60;: archiving files a document away, it does not change what happened to it.
      *
      * @throws ApiException if the Api call fails
      */

@@ -2018,7 +2018,7 @@ public class DocumentsApi {
 
     /**
      * Restore Document
-     * Bring an archived document back to &#x60;finalized&#x60;.
+     * Bring an archived document back to the status it was archived from.  A voided document comes back &#x60;void&#x60; and a paid one &#x60;paid&#x60;: archiving files a document away, it does not change what happened to it.
      * @param documentId The document&#39;s &#x60;id&#x60;, as returned when it was created or listed. (required)
      * @return DocumentResponse
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -2036,7 +2036,7 @@ public class DocumentsApi {
 
     /**
      * Restore Document
-     * Bring an archived document back to &#x60;finalized&#x60;.
+     * Bring an archived document back to the status it was archived from.  A voided document comes back &#x60;void&#x60; and a paid one &#x60;paid&#x60;: archiving files a document away, it does not change what happened to it.
      * @param documentId The document&#39;s &#x60;id&#x60;, as returned when it was created or listed. (required)
      * @return ApiResponse&lt;DocumentResponse&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -2055,7 +2055,7 @@ public class DocumentsApi {
 
     /**
      * Restore Document (asynchronously)
-     * Bring an archived document back to &#x60;finalized&#x60;.
+     * Bring an archived document back to the status it was archived from.  A voided document comes back &#x60;void&#x60; and a paid one &#x60;paid&#x60;: archiving files a document away, it does not change what happened to it.
      * @param documentId The document&#39;s &#x60;id&#x60;, as returned when it was created or listed. (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
