@@ -49,20 +49,32 @@ import com.invoicepdfs.JSON;
 /**
  * NumberingSequenceCreateRequest
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-19T17:50:11.101168337Z[Etc/UTC]", comments = "Generator version: 7.7.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-19T18:03:07.114878167Z[Etc/UTC]", comments = "Generator version: 7.7.0")
 public class NumberingSequenceCreateRequest {
   public static final String SERIALIZED_NAME_NAME = "name";
   @SerializedName(SERIALIZED_NAME_NAME)
   private String name;
 
   /**
-   * Gets or Sets documentType
+   * The document type this sequence numbers. A document created without a &#x60;number&#x60; takes its number from the oldest sequence of its type.
    */
   @JsonAdapter(DocumentTypeEnum.Adapter.class)
   public enum DocumentTypeEnum {
     INVOICE("invoice"),
     
-    CREDIT_NOTE("credit_note");
+    CREDIT_NOTE("credit_note"),
+    
+    DEBIT_NOTE("debit_note"),
+    
+    QUOTE("quote"),
+    
+    RECEIPT("receipt"),
+    
+    PROFORMA("proforma"),
+    
+    PURCHASE_ORDER("purchase_order"),
+    
+    DELIVERY_NOTE("delivery_note");
 
     private String value;
 
@@ -213,7 +225,7 @@ public class NumberingSequenceCreateRequest {
   }
 
   /**
-   * Get documentType
+   * The document type this sequence numbers. A document created without a &#x60;number&#x60; takes its number from the oldest sequence of its type.
    * @return documentType
    */
   @javax.annotation.Nullable

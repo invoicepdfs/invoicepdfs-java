@@ -462,6 +462,7 @@ public class TaxRatesApi {
      * Build call for listTaxRates
      * @param limit How many items to return in this page. Fewer come back on the last page. (optional, default to 50)
      * @param cursor Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages. (optional)
+     * @param search Only tax rates whose name or jurisdiction contains this text, ignoring case — &#x60;vat&#x60; finds &#x60;UK VAT 20%&#x60;. Omit it to list every rate. (optional)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -472,7 +473,7 @@ public class TaxRatesApi {
         <tr><td> 422 </td><td> Validation Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call listTaxRatesCall(Integer limit, String cursor, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call listTaxRatesCall(Integer limit, String cursor, String search, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -505,6 +506,10 @@ public class TaxRatesApi {
             localVarQueryParams.addAll(localVarApiClient.parameterToPair("cursor", cursor));
         }
 
+        if (search != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("search", search));
+        }
+
         final String[] localVarAccepts = {
             "application/json"
         };
@@ -525,8 +530,8 @@ public class TaxRatesApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call listTaxRatesValidateBeforeCall(Integer limit, String cursor, final ApiCallback _callback) throws ApiException {
-        return listTaxRatesCall(limit, cursor, _callback);
+    private okhttp3.Call listTaxRatesValidateBeforeCall(Integer limit, String cursor, String search, final ApiCallback _callback) throws ApiException {
+        return listTaxRatesCall(limit, cursor, search, _callback);
 
     }
 
@@ -535,6 +540,7 @@ public class TaxRatesApi {
      * Named tax rates you can apply by reference, newest first.  A convenience, not a requirement: a line item can state its rate inline instead. Storing one means a rate change is made in a single place.
      * @param limit How many items to return in this page. Fewer come back on the last page. (optional, default to 50)
      * @param cursor Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages. (optional)
+     * @param search Only tax rates whose name or jurisdiction contains this text, ignoring case — &#x60;vat&#x60; finds &#x60;UK VAT 20%&#x60;. Omit it to list every rate. (optional)
      * @return TaxRatesListResponse
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -544,8 +550,8 @@ public class TaxRatesApi {
         <tr><td> 422 </td><td> Validation Error </td><td>  -  </td></tr>
      </table>
      */
-    public TaxRatesListResponse listTaxRates(Integer limit, String cursor) throws ApiException {
-        ApiResponse<TaxRatesListResponse> localVarResp = listTaxRatesWithHttpInfo(limit, cursor);
+    public TaxRatesListResponse listTaxRates(Integer limit, String cursor, String search) throws ApiException {
+        ApiResponse<TaxRatesListResponse> localVarResp = listTaxRatesWithHttpInfo(limit, cursor, search);
         return localVarResp.getData();
     }
 
@@ -554,6 +560,7 @@ public class TaxRatesApi {
      * Named tax rates you can apply by reference, newest first.  A convenience, not a requirement: a line item can state its rate inline instead. Storing one means a rate change is made in a single place.
      * @param limit How many items to return in this page. Fewer come back on the last page. (optional, default to 50)
      * @param cursor Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages. (optional)
+     * @param search Only tax rates whose name or jurisdiction contains this text, ignoring case — &#x60;vat&#x60; finds &#x60;UK VAT 20%&#x60;. Omit it to list every rate. (optional)
      * @return ApiResponse&lt;TaxRatesListResponse&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -563,8 +570,8 @@ public class TaxRatesApi {
         <tr><td> 422 </td><td> Validation Error </td><td>  -  </td></tr>
      </table>
      */
-    public ApiResponse<TaxRatesListResponse> listTaxRatesWithHttpInfo(Integer limit, String cursor) throws ApiException {
-        okhttp3.Call localVarCall = listTaxRatesValidateBeforeCall(limit, cursor, null);
+    public ApiResponse<TaxRatesListResponse> listTaxRatesWithHttpInfo(Integer limit, String cursor, String search) throws ApiException {
+        okhttp3.Call localVarCall = listTaxRatesValidateBeforeCall(limit, cursor, search, null);
         Type localVarReturnType = new TypeToken<TaxRatesListResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
@@ -574,6 +581,7 @@ public class TaxRatesApi {
      * Named tax rates you can apply by reference, newest first.  A convenience, not a requirement: a line item can state its rate inline instead. Storing one means a rate change is made in a single place.
      * @param limit How many items to return in this page. Fewer come back on the last page. (optional, default to 50)
      * @param cursor Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages. (optional)
+     * @param search Only tax rates whose name or jurisdiction contains this text, ignoring case — &#x60;vat&#x60; finds &#x60;UK VAT 20%&#x60;. Omit it to list every rate. (optional)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -584,9 +592,9 @@ public class TaxRatesApi {
         <tr><td> 422 </td><td> Validation Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call listTaxRatesAsync(Integer limit, String cursor, final ApiCallback<TaxRatesListResponse> _callback) throws ApiException {
+    public okhttp3.Call listTaxRatesAsync(Integer limit, String cursor, String search, final ApiCallback<TaxRatesListResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = listTaxRatesValidateBeforeCall(limit, cursor, _callback);
+        okhttp3.Call localVarCall = listTaxRatesValidateBeforeCall(limit, cursor, search, _callback);
         Type localVarReturnType = new TypeToken<TaxRatesListResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;

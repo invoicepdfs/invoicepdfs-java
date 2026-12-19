@@ -474,6 +474,7 @@ public class BusinessProfilesApi {
      * Build call for listBusinessProfiles
      * @param limit How many items to return in this page. Fewer come back on the last page. (optional, default to 50)
      * @param cursor Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages. (optional)
+     * @param search Only profiles whose name, legal name, email or tax id contains this text, ignoring case. Use it to check whether a profile exists before creating one. Omit it to list every profile. (optional)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -484,7 +485,7 @@ public class BusinessProfilesApi {
         <tr><td> 422 </td><td> Validation Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call listBusinessProfilesCall(Integer limit, String cursor, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call listBusinessProfilesCall(Integer limit, String cursor, String search, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -517,6 +518,10 @@ public class BusinessProfilesApi {
             localVarQueryParams.addAll(localVarApiClient.parameterToPair("cursor", cursor));
         }
 
+        if (search != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("search", search));
+        }
+
         final String[] localVarAccepts = {
             "application/json"
         };
@@ -537,16 +542,17 @@ public class BusinessProfilesApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call listBusinessProfilesValidateBeforeCall(Integer limit, String cursor, final ApiCallback _callback) throws ApiException {
-        return listBusinessProfilesCall(limit, cursor, _callback);
+    private okhttp3.Call listBusinessProfilesValidateBeforeCall(Integer limit, String cursor, String search, final ApiCallback _callback) throws ApiException {
+        return listBusinessProfilesCall(limit, cursor, search, _callback);
 
     }
 
     /**
      * List Business Profiles
-     * List the identities you issue documents as — the seller side — newest first.  Use it to find the &#x60;business_profile_id&#x60; that creating a document or a recurring schedule needs; create one with &#x60;create_business_profile&#x60; if the list is empty. One profile per entity you bill from: two trading names or two tax registrations need two. How documents look is a branding profile, not this.  Returns &#x60;data&#x60;, a page of full profiles (legal name, tax id, address, bank account, electronic address), and &#x60;pagination&#x60;; while &#x60;pagination.has_more&#x60; is true, pass &#x60;pagination.next_cursor&#x60; as &#x60;cursor&#x60; for the next page.
+     * List the identities you issue documents as — the seller side — newest first.  Use it to find the &#x60;business_profile_id&#x60; that creating a document or a recurring schedule needs; create one with &#x60;create_business_profile&#x60; if the list is empty, and &#x60;search&#x60; by name to find a particular one. One profile per entity you bill from: two trading names or two tax registrations need two. How documents look is a branding profile, not this.  Returns &#x60;data&#x60;, a page of full profiles (legal name, tax id, address, bank account, electronic address), and &#x60;pagination&#x60;; while &#x60;pagination.has_more&#x60; is true, pass &#x60;pagination.next_cursor&#x60; as &#x60;cursor&#x60; for the next page.
      * @param limit How many items to return in this page. Fewer come back on the last page. (optional, default to 50)
      * @param cursor Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages. (optional)
+     * @param search Only profiles whose name, legal name, email or tax id contains this text, ignoring case. Use it to check whether a profile exists before creating one. Omit it to list every profile. (optional)
      * @return BusinessProfilesListResponse
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -556,16 +562,17 @@ public class BusinessProfilesApi {
         <tr><td> 422 </td><td> Validation Error </td><td>  -  </td></tr>
      </table>
      */
-    public BusinessProfilesListResponse listBusinessProfiles(Integer limit, String cursor) throws ApiException {
-        ApiResponse<BusinessProfilesListResponse> localVarResp = listBusinessProfilesWithHttpInfo(limit, cursor);
+    public BusinessProfilesListResponse listBusinessProfiles(Integer limit, String cursor, String search) throws ApiException {
+        ApiResponse<BusinessProfilesListResponse> localVarResp = listBusinessProfilesWithHttpInfo(limit, cursor, search);
         return localVarResp.getData();
     }
 
     /**
      * List Business Profiles
-     * List the identities you issue documents as — the seller side — newest first.  Use it to find the &#x60;business_profile_id&#x60; that creating a document or a recurring schedule needs; create one with &#x60;create_business_profile&#x60; if the list is empty. One profile per entity you bill from: two trading names or two tax registrations need two. How documents look is a branding profile, not this.  Returns &#x60;data&#x60;, a page of full profiles (legal name, tax id, address, bank account, electronic address), and &#x60;pagination&#x60;; while &#x60;pagination.has_more&#x60; is true, pass &#x60;pagination.next_cursor&#x60; as &#x60;cursor&#x60; for the next page.
+     * List the identities you issue documents as — the seller side — newest first.  Use it to find the &#x60;business_profile_id&#x60; that creating a document or a recurring schedule needs; create one with &#x60;create_business_profile&#x60; if the list is empty, and &#x60;search&#x60; by name to find a particular one. One profile per entity you bill from: two trading names or two tax registrations need two. How documents look is a branding profile, not this.  Returns &#x60;data&#x60;, a page of full profiles (legal name, tax id, address, bank account, electronic address), and &#x60;pagination&#x60;; while &#x60;pagination.has_more&#x60; is true, pass &#x60;pagination.next_cursor&#x60; as &#x60;cursor&#x60; for the next page.
      * @param limit How many items to return in this page. Fewer come back on the last page. (optional, default to 50)
      * @param cursor Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages. (optional)
+     * @param search Only profiles whose name, legal name, email or tax id contains this text, ignoring case. Use it to check whether a profile exists before creating one. Omit it to list every profile. (optional)
      * @return ApiResponse&lt;BusinessProfilesListResponse&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -575,17 +582,18 @@ public class BusinessProfilesApi {
         <tr><td> 422 </td><td> Validation Error </td><td>  -  </td></tr>
      </table>
      */
-    public ApiResponse<BusinessProfilesListResponse> listBusinessProfilesWithHttpInfo(Integer limit, String cursor) throws ApiException {
-        okhttp3.Call localVarCall = listBusinessProfilesValidateBeforeCall(limit, cursor, null);
+    public ApiResponse<BusinessProfilesListResponse> listBusinessProfilesWithHttpInfo(Integer limit, String cursor, String search) throws ApiException {
+        okhttp3.Call localVarCall = listBusinessProfilesValidateBeforeCall(limit, cursor, search, null);
         Type localVarReturnType = new TypeToken<BusinessProfilesListResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
     /**
      * List Business Profiles (asynchronously)
-     * List the identities you issue documents as — the seller side — newest first.  Use it to find the &#x60;business_profile_id&#x60; that creating a document or a recurring schedule needs; create one with &#x60;create_business_profile&#x60; if the list is empty. One profile per entity you bill from: two trading names or two tax registrations need two. How documents look is a branding profile, not this.  Returns &#x60;data&#x60;, a page of full profiles (legal name, tax id, address, bank account, electronic address), and &#x60;pagination&#x60;; while &#x60;pagination.has_more&#x60; is true, pass &#x60;pagination.next_cursor&#x60; as &#x60;cursor&#x60; for the next page.
+     * List the identities you issue documents as — the seller side — newest first.  Use it to find the &#x60;business_profile_id&#x60; that creating a document or a recurring schedule needs; create one with &#x60;create_business_profile&#x60; if the list is empty, and &#x60;search&#x60; by name to find a particular one. One profile per entity you bill from: two trading names or two tax registrations need two. How documents look is a branding profile, not this.  Returns &#x60;data&#x60;, a page of full profiles (legal name, tax id, address, bank account, electronic address), and &#x60;pagination&#x60;; while &#x60;pagination.has_more&#x60; is true, pass &#x60;pagination.next_cursor&#x60; as &#x60;cursor&#x60; for the next page.
      * @param limit How many items to return in this page. Fewer come back on the last page. (optional, default to 50)
      * @param cursor Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages. (optional)
+     * @param search Only profiles whose name, legal name, email or tax id contains this text, ignoring case. Use it to check whether a profile exists before creating one. Omit it to list every profile. (optional)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -596,9 +604,9 @@ public class BusinessProfilesApi {
         <tr><td> 422 </td><td> Validation Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call listBusinessProfilesAsync(Integer limit, String cursor, final ApiCallback<BusinessProfilesListResponse> _callback) throws ApiException {
+    public okhttp3.Call listBusinessProfilesAsync(Integer limit, String cursor, String search, final ApiCallback<BusinessProfilesListResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = listBusinessProfilesValidateBeforeCall(limit, cursor, _callback);
+        okhttp3.Call localVarCall = listBusinessProfilesValidateBeforeCall(limit, cursor, search, _callback);
         Type localVarReturnType = new TypeToken<BusinessProfilesListResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;

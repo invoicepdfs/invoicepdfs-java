@@ -104,4 +104,20 @@ public class WebhookEndpointCreatedOutTest {
         // TODO: test secret
     }
 
+    /**
+     * Test the property 'secretDelivery'
+     */
+    @Test
+    public void secretDeliveryTest() {
+        // TODO: test secretDelivery
+    }
+
+    /**
+     * Test the property 'secretNote'
+     */
+    @Test
+    public void secretNoteTest() {
+        // TODO: test secretNote
+    }
+
 }

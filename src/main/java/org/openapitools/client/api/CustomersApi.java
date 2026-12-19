@@ -474,6 +474,7 @@ public class CustomersApi {
      * Build call for listCustomers
      * @param limit How many items to return in this page. Fewer come back on the last page. (optional, default to 50)
      * @param cursor Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages. (optional)
+     * @param search Only customers whose name, contact name, email or tax id contains this text, ignoring case — &#x60;acme&#x60; finds &#x60;Acme Corp&#x60; and &#x60;billing@acme.com&#x60;. Use it to check whether a customer exists before creating one. Omit it to list every customer. (optional)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -484,7 +485,7 @@ public class CustomersApi {
         <tr><td> 422 </td><td> Validation Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call listCustomersCall(Integer limit, String cursor, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call listCustomersCall(Integer limit, String cursor, String search, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -517,6 +518,10 @@ public class CustomersApi {
             localVarQueryParams.addAll(localVarApiClient.parameterToPair("cursor", cursor));
         }
 
+        if (search != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("search", search));
+        }
+
         final String[] localVarAccepts = {
             "application/json"
         };
@@ -537,16 +542,17 @@ public class CustomersApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call listCustomersValidateBeforeCall(Integer limit, String cursor, final ApiCallback _callback) throws ApiException {
-        return listCustomersCall(limit, cursor, _callback);
+    private okhttp3.Call listCustomersValidateBeforeCall(Integer limit, String cursor, String search, final ApiCallback _callback) throws ApiException {
+        return listCustomersCall(limit, cursor, search, _callback);
 
     }
 
     /**
      * List Customers
-     * List the people and companies you bill, newest first.  Use it to find a customer&#39;s &#x60;id&#x60; before creating a document or schedule for them, or to check whether a customer already exists before creating one. For a single customer whose id you know, &#x60;get_customer&#x60; is cheaper.  Returns &#x60;data&#x60;, a page of full customer records — the same shape &#x60;get_customer&#x60; returns — and &#x60;pagination&#x60;; while &#x60;pagination.has_more&#x60; is true, pass &#x60;pagination.next_cursor&#x60; as &#x60;cursor&#x60; for the next page.
+     * List the people and companies you bill, newest first.  Use it to find a customer&#39;s &#x60;id&#x60; before creating a document or schedule for them, or to check whether a customer already exists before creating one — pass &#x60;search&#x60; with their name or email rather than paging through them all. For a single customer whose id you know, &#x60;get_customer&#x60; is cheaper.  Returns &#x60;data&#x60;, a page of full customer records — the same shape &#x60;get_customer&#x60; returns — and &#x60;pagination&#x60;; while &#x60;pagination.has_more&#x60; is true, pass &#x60;pagination.next_cursor&#x60; as &#x60;cursor&#x60; for the next page.
      * @param limit How many items to return in this page. Fewer come back on the last page. (optional, default to 50)
      * @param cursor Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages. (optional)
+     * @param search Only customers whose name, contact name, email or tax id contains this text, ignoring case — &#x60;acme&#x60; finds &#x60;Acme Corp&#x60; and &#x60;billing@acme.com&#x60;. Use it to check whether a customer exists before creating one. Omit it to list every customer. (optional)
      * @return CustomersListResponse
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -556,16 +562,17 @@ public class CustomersApi {
         <tr><td> 422 </td><td> Validation Error </td><td>  -  </td></tr>
      </table>
      */
-    public CustomersListResponse listCustomers(Integer limit, String cursor) throws ApiException {
-        ApiResponse<CustomersListResponse> localVarResp = listCustomersWithHttpInfo(limit, cursor);
+    public CustomersListResponse listCustomers(Integer limit, String cursor, String search) throws ApiException {
+        ApiResponse<CustomersListResponse> localVarResp = listCustomersWithHttpInfo(limit, cursor, search);
         return localVarResp.getData();
     }
 
     /**
      * List Customers
-     * List the people and companies you bill, newest first.  Use it to find a customer&#39;s &#x60;id&#x60; before creating a document or schedule for them, or to check whether a customer already exists before creating one. For a single customer whose id you know, &#x60;get_customer&#x60; is cheaper.  Returns &#x60;data&#x60;, a page of full customer records — the same shape &#x60;get_customer&#x60; returns — and &#x60;pagination&#x60;; while &#x60;pagination.has_more&#x60; is true, pass &#x60;pagination.next_cursor&#x60; as &#x60;cursor&#x60; for the next page.
+     * List the people and companies you bill, newest first.  Use it to find a customer&#39;s &#x60;id&#x60; before creating a document or schedule for them, or to check whether a customer already exists before creating one — pass &#x60;search&#x60; with their name or email rather than paging through them all. For a single customer whose id you know, &#x60;get_customer&#x60; is cheaper.  Returns &#x60;data&#x60;, a page of full customer records — the same shape &#x60;get_customer&#x60; returns — and &#x60;pagination&#x60;; while &#x60;pagination.has_more&#x60; is true, pass &#x60;pagination.next_cursor&#x60; as &#x60;cursor&#x60; for the next page.
      * @param limit How many items to return in this page. Fewer come back on the last page. (optional, default to 50)
      * @param cursor Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages. (optional)
+     * @param search Only customers whose name, contact name, email or tax id contains this text, ignoring case — &#x60;acme&#x60; finds &#x60;Acme Corp&#x60; and &#x60;billing@acme.com&#x60;. Use it to check whether a customer exists before creating one. Omit it to list every customer. (optional)
      * @return ApiResponse&lt;CustomersListResponse&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -575,17 +582,18 @@ public class CustomersApi {
         <tr><td> 422 </td><td> Validation Error </td><td>  -  </td></tr>
      </table>
      */
-    public ApiResponse<CustomersListResponse> listCustomersWithHttpInfo(Integer limit, String cursor) throws ApiException {
-        okhttp3.Call localVarCall = listCustomersValidateBeforeCall(limit, cursor, null);
+    public ApiResponse<CustomersListResponse> listCustomersWithHttpInfo(Integer limit, String cursor, String search) throws ApiException {
+        okhttp3.Call localVarCall = listCustomersValidateBeforeCall(limit, cursor, search, null);
         Type localVarReturnType = new TypeToken<CustomersListResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
     /**
      * List Customers (asynchronously)
-     * List the people and companies you bill, newest first.  Use it to find a customer&#39;s &#x60;id&#x60; before creating a document or schedule for them, or to check whether a customer already exists before creating one. For a single customer whose id you know, &#x60;get_customer&#x60; is cheaper.  Returns &#x60;data&#x60;, a page of full customer records — the same shape &#x60;get_customer&#x60; returns — and &#x60;pagination&#x60;; while &#x60;pagination.has_more&#x60; is true, pass &#x60;pagination.next_cursor&#x60; as &#x60;cursor&#x60; for the next page.
+     * List the people and companies you bill, newest first.  Use it to find a customer&#39;s &#x60;id&#x60; before creating a document or schedule for them, or to check whether a customer already exists before creating one — pass &#x60;search&#x60; with their name or email rather than paging through them all. For a single customer whose id you know, &#x60;get_customer&#x60; is cheaper.  Returns &#x60;data&#x60;, a page of full customer records — the same shape &#x60;get_customer&#x60; returns — and &#x60;pagination&#x60;; while &#x60;pagination.has_more&#x60; is true, pass &#x60;pagination.next_cursor&#x60; as &#x60;cursor&#x60; for the next page.
      * @param limit How many items to return in this page. Fewer come back on the last page. (optional, default to 50)
      * @param cursor Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages. (optional)
+     * @param search Only customers whose name, contact name, email or tax id contains this text, ignoring case — &#x60;acme&#x60; finds &#x60;Acme Corp&#x60; and &#x60;billing@acme.com&#x60;. Use it to check whether a customer exists before creating one. Omit it to list every customer. (optional)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -596,9 +604,9 @@ public class CustomersApi {
         <tr><td> 422 </td><td> Validation Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call listCustomersAsync(Integer limit, String cursor, final ApiCallback<CustomersListResponse> _callback) throws ApiException {
+    public okhttp3.Call listCustomersAsync(Integer limit, String cursor, String search, final ApiCallback<CustomersListResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = listCustomersValidateBeforeCall(limit, cursor, _callback);
+        okhttp3.Call localVarCall = listCustomersValidateBeforeCall(limit, cursor, search, _callback);
         Type localVarReturnType = new TypeToken<CustomersListResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;

@@ -152,7 +152,7 @@ public class WebhooksApi {
 
     /**
      * Create Webhook Endpoint
-     * Register a URL to receive events.  The endpoint starts active and begins receiving the events you list.  The response carries the signing secret, and is the only one that ever will — store it now. Reading or listing endpoints never returns it, and the only way to get another is &#x60;rotate_webhook_secret&#x60;, which stops this one working.
+     * Register a URL to receive events.  The endpoint starts active and begins receiving the events you list.  The response carries the signing secret, and is the only one that ever will — store it now. Reading or listing endpoints never returns it, and the only way to get another is &#x60;rotate_webhook_secret&#x60;, which stops this one working. Through a connector sign-in the endpoint is created but the secret is withheld: &#x60;secret&#x60; is null and &#x60;secret_note&#x60; says where to get it.
      * @param webhookEndpointCreateRequest  (required)
      * @return WebhookEndpointCreatedResponse
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -170,7 +170,7 @@ public class WebhooksApi {
 
     /**
      * Create Webhook Endpoint
-     * Register a URL to receive events.  The endpoint starts active and begins receiving the events you list.  The response carries the signing secret, and is the only one that ever will — store it now. Reading or listing endpoints never returns it, and the only way to get another is &#x60;rotate_webhook_secret&#x60;, which stops this one working.
+     * Register a URL to receive events.  The endpoint starts active and begins receiving the events you list.  The response carries the signing secret, and is the only one that ever will — store it now. Reading or listing endpoints never returns it, and the only way to get another is &#x60;rotate_webhook_secret&#x60;, which stops this one working. Through a connector sign-in the endpoint is created but the secret is withheld: &#x60;secret&#x60; is null and &#x60;secret_note&#x60; says where to get it.
      * @param webhookEndpointCreateRequest  (required)
      * @return ApiResponse&lt;WebhookEndpointCreatedResponse&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -189,7 +189,7 @@ public class WebhooksApi {
 
     /**
      * Create Webhook Endpoint (asynchronously)
-     * Register a URL to receive events.  The endpoint starts active and begins receiving the events you list.  The response carries the signing secret, and is the only one that ever will — store it now. Reading or listing endpoints never returns it, and the only way to get another is &#x60;rotate_webhook_secret&#x60;, which stops this one working.
+     * Register a URL to receive events.  The endpoint starts active and begins receiving the events you list.  The response carries the signing secret, and is the only one that ever will — store it now. Reading or listing endpoints never returns it, and the only way to get another is &#x60;rotate_webhook_secret&#x60;, which stops this one working. Through a connector sign-in the endpoint is created but the secret is withheld: &#x60;secret&#x60; is null and &#x60;secret_note&#x60; says where to get it.
      * @param webhookEndpointCreateRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -1053,7 +1053,7 @@ public class WebhooksApi {
 
     /**
      * Rotate Webhook Secret
-     * Issue a new signing secret and return it.  This is the only response that contains the secret, so it is also how you obtain the first one after creating an endpoint. The previous secret stops being accepted immediately: signatures computed with it will not verify.
+     * Issue a new signing secret and return it.  This is the only response that contains the secret, so it is also how you obtain the first one after creating an endpoint. The previous secret stops being accepted immediately: signatures computed with it will not verify.  Refused with 403 for a connector sign-in: it would never be shown the new secret, and the old one stops working at once.
      * @param endpointId The webhook endpoint&#39;s &#x60;id&#x60;, as returned when it was created or listed. (required)
      * @return WebhookSecretResponse
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -1071,7 +1071,7 @@ public class WebhooksApi {
 
     /**
      * Rotate Webhook Secret
-     * Issue a new signing secret and return it.  This is the only response that contains the secret, so it is also how you obtain the first one after creating an endpoint. The previous secret stops being accepted immediately: signatures computed with it will not verify.
+     * Issue a new signing secret and return it.  This is the only response that contains the secret, so it is also how you obtain the first one after creating an endpoint. The previous secret stops being accepted immediately: signatures computed with it will not verify.  Refused with 403 for a connector sign-in: it would never be shown the new secret, and the old one stops working at once.
      * @param endpointId The webhook endpoint&#39;s &#x60;id&#x60;, as returned when it was created or listed. (required)
      * @return ApiResponse&lt;WebhookSecretResponse&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -1090,7 +1090,7 @@ public class WebhooksApi {
 
     /**
      * Rotate Webhook Secret (asynchronously)
-     * Issue a new signing secret and return it.  This is the only response that contains the secret, so it is also how you obtain the first one after creating an endpoint. The previous secret stops being accepted immediately: signatures computed with it will not verify.
+     * Issue a new signing secret and return it.  This is the only response that contains the secret, so it is also how you obtain the first one after creating an endpoint. The previous secret stops being accepted immediately: signatures computed with it will not verify.  Refused with 403 for a connector sign-in: it would never be shown the new secret, and the old one stops working at once.
      * @param endpointId The webhook endpoint&#39;s &#x60;id&#x60;, as returned when it was created or listed. (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call

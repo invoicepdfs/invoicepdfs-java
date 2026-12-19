@@ -52,7 +52,7 @@ import com.invoicepdfs.JSON;
 /**
  * A newly created endpoint, including its signing secret.  The only time the secret is returned. Store it now: reading or listing endpoints never includes it, and the only way to obtain another is to rotate, which invalidates this one.
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-19T17:50:11.101168337Z[Etc/UTC]", comments = "Generator version: 7.7.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-19T18:03:07.114878167Z[Etc/UTC]", comments = "Generator version: 7.7.0")
 public class WebhookEndpointCreatedOut {
   public static final String SERIALIZED_NAME_ID = "id";
   @SerializedName(SERIALIZED_NAME_ID)
@@ -85,6 +85,68 @@ public class WebhookEndpointCreatedOut {
   public static final String SERIALIZED_NAME_SECRET = "secret";
   @SerializedName(SERIALIZED_NAME_SECRET)
   private String secret;
+
+  /**
+   * Where the signing secret is: &#x60;response&#x60; — in &#x60;secret&#x60;, above; &#x60;dashboard&#x60; — withheld from a connector sign-in, and shown by rotating the secret on the dashboard&#39;s Webhooks page; &#x60;api_key&#x60; — withheld, and obtained by rotating it with an API key.
+   */
+  @JsonAdapter(SecretDeliveryEnum.Adapter.class)
+  public enum SecretDeliveryEnum {
+    RESPONSE("response"),
+    
+    DASHBOARD("dashboard"),
+    
+    API_KEY("api_key");
+
+    private String value;
+
+    SecretDeliveryEnum(String value) {
+      this.value = value;
+    }
+
+    public String getValue() {
+      return value;
+    }
+
+    @Override
+    public String toString() {
+      return String.valueOf(value);
+    }
+
+    public static SecretDeliveryEnum fromValue(String value) {
+      for (SecretDeliveryEnum b : SecretDeliveryEnum.values()) {
+        if (b.value.equals(value)) {
+          return b;
+        }
+      }
+      throw new IllegalArgumentException("Unexpected value '" + value + "'");
+    }
+
+    public static class Adapter extends TypeAdapter<SecretDeliveryEnum> {
+      @Override
+      public void write(final JsonWriter jsonWriter, final SecretDeliveryEnum enumeration) throws IOException {
+        jsonWriter.value(enumeration.getValue());
+      }
+
+      @Override
+      public SecretDeliveryEnum read(final JsonReader jsonReader) throws IOException {
+        String value =  jsonReader.nextString();
+        return SecretDeliveryEnum.fromValue(value);
+      }
+    }
+
+    public static void validateJsonElement(JsonElement jsonElement) throws IOException {
+      String value = jsonElement.getAsString();
+      SecretDeliveryEnum.fromValue(value);
+    }
+  }
+
+  public static final String SERIALIZED_NAME_SECRET_DELIVERY = "secret_delivery";
+  @SerializedName(SERIALIZED_NAME_SECRET_DELIVERY)
+  private SecretDeliveryEnum secretDelivery = SecretDeliveryEnum.RESPONSE;
+
+  public static final String SERIALIZED_NAME_SECRET_NOTE = "secret_note";
+  @SerializedName(SERIALIZED_NAME_SECRET_NOTE)
+  private String secretNote;
 
   public WebhookEndpointCreatedOut() {
   }
@@ -239,13 +301,51 @@ public class WebhookEndpointCreatedOut {
    * Get secret
    * @return secret
    */
-  @javax.annotation.Nonnull
+  @javax.annotation.Nullable
   public String getSecret() {
     return secret;
   }
 
   public void setSecret(String secret) {
     this.secret = secret;
+  }
+
+
+  public WebhookEndpointCreatedOut secretDelivery(SecretDeliveryEnum secretDelivery) {
+    this.secretDelivery = secretDelivery;
+    return this;
+  }
+
+  /**
+   * Where the signing secret is: &#x60;response&#x60; — in &#x60;secret&#x60;, above; &#x60;dashboard&#x60; — withheld from a connector sign-in, and shown by rotating the secret on the dashboard&#39;s Webhooks page; &#x60;api_key&#x60; — withheld, and obtained by rotating it with an API key.
+   * @return secretDelivery
+   */
+  @javax.annotation.Nullable
+  public SecretDeliveryEnum getSecretDelivery() {
+    return secretDelivery;
+  }
+
+  public void setSecretDelivery(SecretDeliveryEnum secretDelivery) {
+    this.secretDelivery = secretDelivery;
+  }
+
+
+  public WebhookEndpointCreatedOut secretNote(String secretNote) {
+    this.secretNote = secretNote;
+    return this;
+  }
+
+  /**
+   * Get secretNote
+   * @return secretNote
+   */
+  @javax.annotation.Nullable
+  public String getSecretNote() {
+    return secretNote;
+  }
+
+  public void setSecretNote(String secretNote) {
+    this.secretNote = secretNote;
   }
 
 
@@ -266,7 +366,9 @@ public class WebhookEndpointCreatedOut {
         Objects.equals(this.isActive, webhookEndpointCreatedOut.isActive) &&
         Objects.equals(this.createdAt, webhookEndpointCreatedOut.createdAt) &&
         Objects.equals(this.updatedAt, webhookEndpointCreatedOut.updatedAt) &&
-        Objects.equals(this.secret, webhookEndpointCreatedOut.secret);
+        Objects.equals(this.secret, webhookEndpointCreatedOut.secret) &&
+        Objects.equals(this.secretDelivery, webhookEndpointCreatedOut.secretDelivery) &&
+        Objects.equals(this.secretNote, webhookEndpointCreatedOut.secretNote);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -275,7 +377,7 @@ public class WebhookEndpointCreatedOut {
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, url, description, events, isActive, createdAt, updatedAt, secret);
+    return Objects.hash(id, url, description, events, isActive, createdAt, updatedAt, secret, secretDelivery, secretNote);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -297,6 +399,8 @@ public class WebhookEndpointCreatedOut {
     sb.append("    createdAt: ").append(toIndentedString(createdAt)).append("\n");
     sb.append("    updatedAt: ").append(toIndentedString(updatedAt)).append("\n");
     sb.append("    secret: ").append(toIndentedString(secret)).append("\n");
+    sb.append("    secretDelivery: ").append(toIndentedString(secretDelivery)).append("\n");
+    sb.append("    secretNote: ").append(toIndentedString(secretNote)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -327,6 +431,8 @@ public class WebhookEndpointCreatedOut {
     openapiFields.add("created_at");
     openapiFields.add("updated_at");
     openapiFields.add("secret");
+    openapiFields.add("secret_delivery");
+    openapiFields.add("secret_note");
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>();
@@ -388,8 +494,18 @@ public class WebhookEndpointCreatedOut {
       if (!jsonObj.get("updated_at").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format("Expected the field `updated_at` to be a primitive type in the JSON string but got `%s`", jsonObj.get("updated_at").toString()));
       }
-      if (!jsonObj.get("secret").isJsonPrimitive()) {
+      if ((jsonObj.get("secret") != null && !jsonObj.get("secret").isJsonNull()) && !jsonObj.get("secret").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format("Expected the field `secret` to be a primitive type in the JSON string but got `%s`", jsonObj.get("secret").toString()));
+      }
+      if ((jsonObj.get("secret_delivery") != null && !jsonObj.get("secret_delivery").isJsonNull()) && !jsonObj.get("secret_delivery").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format("Expected the field `secret_delivery` to be a primitive type in the JSON string but got `%s`", jsonObj.get("secret_delivery").toString()));
+      }
+      // validate the optional field `secret_delivery`
+      if (jsonObj.get("secret_delivery") != null && !jsonObj.get("secret_delivery").isJsonNull()) {
+        SecretDeliveryEnum.validateJsonElement(jsonObj.get("secret_delivery"));
+      }
+      if ((jsonObj.get("secret_note") != null && !jsonObj.get("secret_note").isJsonNull()) && !jsonObj.get("secret_note").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format("Expected the field `secret_note` to be a primitive type in the JSON string but got `%s`", jsonObj.get("secret_note").toString()));
       }
   }
 

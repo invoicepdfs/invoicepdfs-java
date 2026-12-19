@@ -51,7 +51,7 @@ import com.invoicepdfs.JSON;
 /**
  * BatchOut
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-19T17:50:11.101168337Z[Etc/UTC]", comments = "Generator version: 7.7.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-19T18:03:07.114878167Z[Etc/UTC]", comments = "Generator version: 7.7.0")
 public class BatchOut {
   public static final String SERIALIZED_NAME_ID = "id";
   @SerializedName(SERIALIZED_NAME_ID)
@@ -96,6 +96,14 @@ public class BatchOut {
   public static final String SERIALIZED_NAME_COMPLETED_AT = "completed_at";
   @SerializedName(SERIALIZED_NAME_COMPLETED_AT)
   private String completedAt;
+
+  public static final String SERIALIZED_NAME_DOWNLOAD_URL = "download_url";
+  @SerializedName(SERIALIZED_NAME_DOWNLOAD_URL)
+  private String downloadUrl;
+
+  public static final String SERIALIZED_NAME_EXPIRES_AT = "expires_at";
+  @SerializedName(SERIALIZED_NAME_EXPIRES_AT)
+  private String expiresAt;
 
   public BatchOut() {
   }
@@ -309,6 +317,44 @@ public class BatchOut {
   }
 
 
+  public BatchOut downloadUrl(String downloadUrl) {
+    this.downloadUrl = downloadUrl;
+    return this;
+  }
+
+  /**
+   * Get downloadUrl
+   * @return downloadUrl
+   */
+  @javax.annotation.Nullable
+  public String getDownloadUrl() {
+    return downloadUrl;
+  }
+
+  public void setDownloadUrl(String downloadUrl) {
+    this.downloadUrl = downloadUrl;
+  }
+
+
+  public BatchOut expiresAt(String expiresAt) {
+    this.expiresAt = expiresAt;
+    return this;
+  }
+
+  /**
+   * Get expiresAt
+   * @return expiresAt
+   */
+  @javax.annotation.Nullable
+  public String getExpiresAt() {
+    return expiresAt;
+  }
+
+  public void setExpiresAt(String expiresAt) {
+    this.expiresAt = expiresAt;
+  }
+
+
 
   @Override
   public boolean equals(Object o) {
@@ -329,7 +375,9 @@ public class BatchOut {
         Objects.equals(this.failedItems, batchOut.failedItems) &&
         Objects.equals(this.createdAt, batchOut.createdAt) &&
         Objects.equals(this.updatedAt, batchOut.updatedAt) &&
-        Objects.equals(this.completedAt, batchOut.completedAt);
+        Objects.equals(this.completedAt, batchOut.completedAt) &&
+        Objects.equals(this.downloadUrl, batchOut.downloadUrl) &&
+        Objects.equals(this.expiresAt, batchOut.expiresAt);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -338,7 +386,7 @@ public class BatchOut {
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, status, operation, templateId, templateVersion, totalItems, completedItems, failedItems, createdAt, updatedAt, completedAt);
+    return Objects.hash(id, status, operation, templateId, templateVersion, totalItems, completedItems, failedItems, createdAt, updatedAt, completedAt, downloadUrl, expiresAt);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -363,6 +411,8 @@ public class BatchOut {
     sb.append("    createdAt: ").append(toIndentedString(createdAt)).append("\n");
     sb.append("    updatedAt: ").append(toIndentedString(updatedAt)).append("\n");
     sb.append("    completedAt: ").append(toIndentedString(completedAt)).append("\n");
+    sb.append("    downloadUrl: ").append(toIndentedString(downloadUrl)).append("\n");
+    sb.append("    expiresAt: ").append(toIndentedString(expiresAt)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -396,6 +446,8 @@ public class BatchOut {
     openapiFields.add("created_at");
     openapiFields.add("updated_at");
     openapiFields.add("completed_at");
+    openapiFields.add("download_url");
+    openapiFields.add("expires_at");
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>();
@@ -457,6 +509,12 @@ public class BatchOut {
       }
       if ((jsonObj.get("completed_at") != null && !jsonObj.get("completed_at").isJsonNull()) && !jsonObj.get("completed_at").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format("Expected the field `completed_at` to be a primitive type in the JSON string but got `%s`", jsonObj.get("completed_at").toString()));
+      }
+      if ((jsonObj.get("download_url") != null && !jsonObj.get("download_url").isJsonNull()) && !jsonObj.get("download_url").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format("Expected the field `download_url` to be a primitive type in the JSON string but got `%s`", jsonObj.get("download_url").toString()));
+      }
+      if ((jsonObj.get("expires_at") != null && !jsonObj.get("expires_at").isJsonNull()) && !jsonObj.get("expires_at").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format("Expected the field `expires_at` to be a primitive type in the JSON string but got `%s`", jsonObj.get("expires_at").toString()));
       }
   }
 

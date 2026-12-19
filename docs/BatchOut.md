@@ -18,6 +18,8 @@
 |**createdAt** | **String** |  |  |
 |**updatedAt** | **String** |  |  |
 |**completedAt** | **String** |  |  [optional] |
+|**downloadUrl** | **String** |  |  [optional] |
+|**expiresAt** | **String** |  |  [optional] |
 
 
 

@@ -217,7 +217,7 @@ public class Example {
 
 <a id="listTaxRates"></a>
 # **listTaxRates**
-> TaxRatesListResponse listTaxRates(limit, cursor)
+> TaxRatesListResponse listTaxRates(limit, cursor, search)
 
 List Tax Rates
 
@@ -245,8 +245,9 @@ public class Example {
     TaxRatesApi apiInstance = new TaxRatesApi(defaultClient);
     Integer limit = 50; // Integer | How many items to return in this page. Fewer come back on the last page.
     String cursor = "cursor_example"; // String | Where the page starts: the `pagination.next_cursor` from the previous page's response. Omit it for the first page; when `pagination.has_more` is false there are no more pages.
+    String search = "search_example"; // String | Only tax rates whose name or jurisdiction contains this text, ignoring case — `vat` finds `UK VAT 20%`. Omit it to list every rate.
     try {
-      TaxRatesListResponse result = apiInstance.listTaxRates(limit, cursor);
+      TaxRatesListResponse result = apiInstance.listTaxRates(limit, cursor, search);
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling TaxRatesApi#listTaxRates");
@@ -265,6 +266,7 @@ public class Example {
 |------------- | ------------- | ------------- | -------------|
 | **limit** | **Integer**| How many items to return in this page. Fewer come back on the last page. | [optional] [default to 50] |
 | **cursor** | **String**| Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages. | [optional] |
+| **search** | **String**| Only tax rates whose name or jurisdiction contains this text, ignoring case — &#x60;vat&#x60; finds &#x60;UK VAT 20%&#x60;. Omit it to list every rate. | [optional] |
 
 ### Return type
 

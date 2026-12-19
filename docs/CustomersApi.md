@@ -220,11 +220,11 @@ public class Example {
 
 <a id="listCustomers"></a>
 # **listCustomers**
-> CustomersListResponse listCustomers(limit, cursor)
+> CustomersListResponse listCustomers(limit, cursor, search)
 
 List Customers
 
-List the people and companies you bill, newest first.  Use it to find a customer&#39;s &#x60;id&#x60; before creating a document or schedule for them, or to check whether a customer already exists before creating one. For a single customer whose id you know, &#x60;get_customer&#x60; is cheaper.  Returns &#x60;data&#x60;, a page of full customer records — the same shape &#x60;get_customer&#x60; returns — and &#x60;pagination&#x60;; while &#x60;pagination.has_more&#x60; is true, pass &#x60;pagination.next_cursor&#x60; as &#x60;cursor&#x60; for the next page.
+List the people and companies you bill, newest first.  Use it to find a customer&#39;s &#x60;id&#x60; before creating a document or schedule for them, or to check whether a customer already exists before creating one — pass &#x60;search&#x60; with their name or email rather than paging through them all. For a single customer whose id you know, &#x60;get_customer&#x60; is cheaper.  Returns &#x60;data&#x60;, a page of full customer records — the same shape &#x60;get_customer&#x60; returns — and &#x60;pagination&#x60;; while &#x60;pagination.has_more&#x60; is true, pass &#x60;pagination.next_cursor&#x60; as &#x60;cursor&#x60; for the next page.
 
 ### Example
 ```java
@@ -248,8 +248,9 @@ public class Example {
     CustomersApi apiInstance = new CustomersApi(defaultClient);
     Integer limit = 50; // Integer | How many items to return in this page. Fewer come back on the last page.
     String cursor = "cursor_example"; // String | Where the page starts: the `pagination.next_cursor` from the previous page's response. Omit it for the first page; when `pagination.has_more` is false there are no more pages.
+    String search = "search_example"; // String | Only customers whose name, contact name, email or tax id contains this text, ignoring case — `acme` finds `Acme Corp` and `billing@acme.com`. Use it to check whether a customer exists before creating one. Omit it to list every customer.
     try {
-      CustomersListResponse result = apiInstance.listCustomers(limit, cursor);
+      CustomersListResponse result = apiInstance.listCustomers(limit, cursor, search);
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling CustomersApi#listCustomers");
@@ -268,6 +269,7 @@ public class Example {
 |------------- | ------------- | ------------- | -------------|
 | **limit** | **Integer**| How many items to return in this page. Fewer come back on the last page. | [optional] [default to 50] |
 | **cursor** | **String**| Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages. | [optional] |
+| **search** | **String**| Only customers whose name, contact name, email or tax id contains this text, ignoring case — &#x60;acme&#x60; finds &#x60;Acme Corp&#x60; and &#x60;billing@acme.com&#x60;. Use it to check whether a customer exists before creating one. Omit it to list every customer. | [optional] |
 
 ### Return type
 

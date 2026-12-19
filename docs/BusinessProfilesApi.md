@@ -220,11 +220,11 @@ public class Example {
 
 <a id="listBusinessProfiles"></a>
 # **listBusinessProfiles**
-> BusinessProfilesListResponse listBusinessProfiles(limit, cursor)
+> BusinessProfilesListResponse listBusinessProfiles(limit, cursor, search)
 
 List Business Profiles
 
-List the identities you issue documents as — the seller side — newest first.  Use it to find the &#x60;business_profile_id&#x60; that creating a document or a recurring schedule needs; create one with &#x60;create_business_profile&#x60; if the list is empty. One profile per entity you bill from: two trading names or two tax registrations need two. How documents look is a branding profile, not this.  Returns &#x60;data&#x60;, a page of full profiles (legal name, tax id, address, bank account, electronic address), and &#x60;pagination&#x60;; while &#x60;pagination.has_more&#x60; is true, pass &#x60;pagination.next_cursor&#x60; as &#x60;cursor&#x60; for the next page.
+List the identities you issue documents as — the seller side — newest first.  Use it to find the &#x60;business_profile_id&#x60; that creating a document or a recurring schedule needs; create one with &#x60;create_business_profile&#x60; if the list is empty, and &#x60;search&#x60; by name to find a particular one. One profile per entity you bill from: two trading names or two tax registrations need two. How documents look is a branding profile, not this.  Returns &#x60;data&#x60;, a page of full profiles (legal name, tax id, address, bank account, electronic address), and &#x60;pagination&#x60;; while &#x60;pagination.has_more&#x60; is true, pass &#x60;pagination.next_cursor&#x60; as &#x60;cursor&#x60; for the next page.
 
 ### Example
 ```java
@@ -248,8 +248,9 @@ public class Example {
     BusinessProfilesApi apiInstance = new BusinessProfilesApi(defaultClient);
     Integer limit = 50; // Integer | How many items to return in this page. Fewer come back on the last page.
     String cursor = "cursor_example"; // String | Where the page starts: the `pagination.next_cursor` from the previous page's response. Omit it for the first page; when `pagination.has_more` is false there are no more pages.
+    String search = "search_example"; // String | Only profiles whose name, legal name, email or tax id contains this text, ignoring case. Use it to check whether a profile exists before creating one. Omit it to list every profile.
     try {
-      BusinessProfilesListResponse result = apiInstance.listBusinessProfiles(limit, cursor);
+      BusinessProfilesListResponse result = apiInstance.listBusinessProfiles(limit, cursor, search);
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling BusinessProfilesApi#listBusinessProfiles");
@@ -268,6 +269,7 @@ public class Example {
 |------------- | ------------- | ------------- | -------------|
 | **limit** | **Integer**| How many items to return in this page. Fewer come back on the last page. | [optional] [default to 50] |
 | **cursor** | **String**| Where the page starts: the &#x60;pagination.next_cursor&#x60; from the previous page&#39;s response. Omit it for the first page; when &#x60;pagination.has_more&#x60; is false there are no more pages. | [optional] |
+| **search** | **String**| Only profiles whose name, legal name, email or tax id contains this text, ignoring case. Use it to check whether a profile exists before creating one. Omit it to list every profile. | [optional] |
 
 ### Return type
 

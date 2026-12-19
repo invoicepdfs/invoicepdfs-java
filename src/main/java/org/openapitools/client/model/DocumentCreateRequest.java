@@ -62,7 +62,7 @@ import com.invoicepdfs.JSON;
 /**
  * DocumentCreateRequest
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-19T17:50:11.101168337Z[Etc/UTC]", comments = "Generator version: 7.7.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-19T18:03:07.114878167Z[Etc/UTC]", comments = "Generator version: 7.7.0")
 public class DocumentCreateRequest {
   /**
    * Which kind of document: &#x60;invoice&#x60;, &#x60;credit_note&#x60;, &#x60;debit_note&#x60;, &#x60;quote&#x60;, &#x60;receipt&#x60;, &#x60;proforma&#x60;, &#x60;purchase_order&#x60; or &#x60;delivery_note&#x60;. Types differ in title, numbering and lifecycle, not in the shape of the data.
@@ -248,10 +248,10 @@ public class DocumentCreateRequest {
   }
 
   /**
-   * The document number as printed, such as &#x60;INV-2026-001&#x60;. Unique within your account: a number another document already holds is refused with 409.
+   * Get number
    * @return number
    */
-  @javax.annotation.Nonnull
+  @javax.annotation.Nullable
   public String getNumber() {
     return number;
   }
@@ -826,7 +826,6 @@ public class DocumentCreateRequest {
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>();
-    openapiRequiredFields.add("number");
     openapiRequiredFields.add("issue_date");
     openapiRequiredFields.add("currency");
     openapiRequiredFields.add("business_profile_id");
@@ -869,7 +868,7 @@ public class DocumentCreateRequest {
       if (jsonObj.get("document_type") != null && !jsonObj.get("document_type").isJsonNull()) {
         DocumentTypeEnum.validateJsonElement(jsonObj.get("document_type"));
       }
-      if (!jsonObj.get("number").isJsonPrimitive()) {
+      if ((jsonObj.get("number") != null && !jsonObj.get("number").isJsonNull()) && !jsonObj.get("number").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format("Expected the field `number` to be a primitive type in the JSON string but got `%s`", jsonObj.get("number").toString()));
       }
       if (!jsonObj.get("currency").isJsonPrimitive()) {

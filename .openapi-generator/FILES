@@ -261,6 +261,7 @@ docs/WebhookEndpointOut.md
 docs/WebhookEndpointPatchRequest.md
 docs/WebhookEndpointResponse.md
 docs/WebhookEndpointsListResponse.md
+docs/WebhookSecretOut.md
 docs/WebhookSecretResponse.md
 docs/WebhooksApi.md
 docs/WorkspaceCreateRequest.md
@@ -560,6 +561,7 @@ src/main/java/org/openapitools/client/model/WebhookEndpointOut.java
 src/main/java/org/openapitools/client/model/WebhookEndpointPatchRequest.java
 src/main/java/org/openapitools/client/model/WebhookEndpointResponse.java
 src/main/java/org/openapitools/client/model/WebhookEndpointsListResponse.java
+src/main/java/org/openapitools/client/model/WebhookSecretOut.java
 src/main/java/org/openapitools/client/model/WebhookSecretResponse.java
 src/main/java/org/openapitools/client/model/WorkspaceCreateRequest.java
 src/main/java/org/openapitools/client/model/WorkspaceMemberCreateRequest.java
@@ -830,6 +832,7 @@ src/test/java/org/openapitools/client/model/WebhookEndpointOutTest.java
 src/test/java/org/openapitools/client/model/WebhookEndpointPatchRequestTest.java
 src/test/java/org/openapitools/client/model/WebhookEndpointResponseTest.java
 src/test/java/org/openapitools/client/model/WebhookEndpointsListResponseTest.java
+src/test/java/org/openapitools/client/model/WebhookSecretOutTest.java
 src/test/java/org/openapitools/client/model/WebhookSecretResponseTest.java
 src/test/java/org/openapitools/client/model/WorkspaceCreateRequestTest.java
 src/test/java/org/openapitools/client/model/WorkspaceMemberCreateRequestTest.java

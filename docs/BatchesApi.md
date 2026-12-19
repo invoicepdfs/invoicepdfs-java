@@ -150,11 +150,11 @@ public class Example {
 
 <a id="downloadBatch"></a>
 # **downloadBatch**
-> File downloadBatch(batchId)
+> File downloadBatch(batchId, token)
 
 Download Batch
 
-Every completed render in the batch, as a ZIP.  &#x60;409&#x60; until the batch is &#x60;completed&#x60;. Items that failed are simply absent, so check &#x60;failed_items&#x60; rather than counting files.
+Every completed render in the batch, as a ZIP, by signature or by API key.  &#x60;409&#x60; until the batch is &#x60;completed&#x60;. Items that failed are simply absent, so check &#x60;failed_items&#x60; rather than counting files. The signed &#x60;download_url&#x60; on a completed batch reaches this without an API key; as with a render, the signature is checked before the batch is looked up, so a forged link cannot tell a real batch id from an invented one.
 
 ### Example
 ```java
@@ -177,8 +177,9 @@ public class Example {
 
     BatchesApi apiInstance = new BatchesApi(defaultClient);
     String batchId = "batchId_example"; // String | The batch's `id`, as returned when the batch was submitted.
+    String token = "token_example"; // String | The signature from this batch's `download_url`. Present it and no API key is needed — that is what makes the URL a link. Omit it and the request authenticates normally.
     try {
-      File result = apiInstance.downloadBatch(batchId);
+      File result = apiInstance.downloadBatch(batchId, token);
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling BatchesApi#downloadBatch");
@@ -196,6 +197,7 @@ public class Example {
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
 | **batchId** | **String**| The batch&#39;s &#x60;id&#x60;, as returned when the batch was submitted. | |
+| **token** | **String**| The signature from this batch&#39;s &#x60;download_url&#x60;. Present it and no API key is needed — that is what makes the URL a link. Omit it and the request authenticates normally. | [optional] |
 
 ### Return type
 
@@ -222,7 +224,7 @@ public class Example {
 
 Get Batch
 
-A batch&#39;s status and its per-item counts.  The poll surface: &#x60;total_items&#x60;, &#x60;completed_items&#x60; and &#x60;failed_items&#x60; say how far it has got without listing every item.
+A batch&#39;s status and its per-item counts.  The poll surface: &#x60;total_items&#x60;, &#x60;completed_items&#x60; and &#x60;failed_items&#x60; say how far it has got without listing every item. Once &#x60;completed&#x60;, &#x60;download_url&#x60; is a signed link to the ZIP of its PDFs that needs no API key — something to hand to a person — valid until &#x60;expires_at&#x60;.
 
 ### Example
 ```java

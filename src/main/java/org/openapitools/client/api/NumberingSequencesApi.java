@@ -150,7 +150,7 @@ public class NumberingSequencesApi {
 
     /**
      * Consume Sequence Number
-     * Consume and return the next number, incrementing the counter.
+     * Consume and return the next number, incrementing the counter.  The sequence row is locked while the number is taken, so concurrent calls each get a different number.
      * @param sequenceId The numbering sequence&#39;s &#x60;id&#x60;, as returned when it was created or listed. (required)
      * @return NumberingNextResponse
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -168,7 +168,7 @@ public class NumberingSequencesApi {
 
     /**
      * Consume Sequence Number
-     * Consume and return the next number, incrementing the counter.
+     * Consume and return the next number, incrementing the counter.  The sequence row is locked while the number is taken, so concurrent calls each get a different number.
      * @param sequenceId The numbering sequence&#39;s &#x60;id&#x60;, as returned when it was created or listed. (required)
      * @return ApiResponse&lt;NumberingNextResponse&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -187,7 +187,7 @@ public class NumberingSequencesApi {
 
     /**
      * Consume Sequence Number (asynchronously)
-     * Consume and return the next number, incrementing the counter.
+     * Consume and return the next number, incrementing the counter.  The sequence row is locked while the number is taken, so concurrent calls each get a different number.
      * @param sequenceId The numbering sequence&#39;s &#x60;id&#x60;, as returned when it was created or listed. (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call

@@ -82,7 +82,7 @@ public class BusinessProfilesApiTest {
     /**
      * List Business Profiles
      *
-     * List the identities you issue documents as — the seller side — newest first.  Use it to find the &#x60;business_profile_id&#x60; that creating a document or a recurring schedule needs; create one with &#x60;create_business_profile&#x60; if the list is empty. One profile per entity you bill from: two trading names or two tax registrations need two. How documents look is a branding profile, not this.  Returns &#x60;data&#x60;, a page of full profiles (legal name, tax id, address, bank account, electronic address), and &#x60;pagination&#x60;; while &#x60;pagination.has_more&#x60; is true, pass &#x60;pagination.next_cursor&#x60; as &#x60;cursor&#x60; for the next page.
+     * List the identities you issue documents as — the seller side — newest first.  Use it to find the &#x60;business_profile_id&#x60; that creating a document or a recurring schedule needs; create one with &#x60;create_business_profile&#x60; if the list is empty, and &#x60;search&#x60; by name to find a particular one. One profile per entity you bill from: two trading names or two tax registrations need two. How documents look is a branding profile, not this.  Returns &#x60;data&#x60;, a page of full profiles (legal name, tax id, address, bank account, electronic address), and &#x60;pagination&#x60;; while &#x60;pagination.has_more&#x60; is true, pass &#x60;pagination.next_cursor&#x60; as &#x60;cursor&#x60; for the next page.
      *
      * @throws ApiException if the Api call fails
      */
@@ -90,7 +90,8 @@ public class BusinessProfilesApiTest {
     public void listBusinessProfilesTest() throws ApiException {
         Integer limit = null;
         String cursor = null;
-        BusinessProfilesListResponse response = api.listBusinessProfiles(limit, cursor);
+        String search = null;
+        BusinessProfilesListResponse response = api.listBusinessProfiles(limit, cursor, search);
         // TODO: test validations
     }
 

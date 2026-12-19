@@ -82,7 +82,7 @@ public class CustomersApiTest {
     /**
      * List Customers
      *
-     * List the people and companies you bill, newest first.  Use it to find a customer&#39;s &#x60;id&#x60; before creating a document or schedule for them, or to check whether a customer already exists before creating one. For a single customer whose id you know, &#x60;get_customer&#x60; is cheaper.  Returns &#x60;data&#x60;, a page of full customer records — the same shape &#x60;get_customer&#x60; returns — and &#x60;pagination&#x60;; while &#x60;pagination.has_more&#x60; is true, pass &#x60;pagination.next_cursor&#x60; as &#x60;cursor&#x60; for the next page.
+     * List the people and companies you bill, newest first.  Use it to find a customer&#39;s &#x60;id&#x60; before creating a document or schedule for them, or to check whether a customer already exists before creating one — pass &#x60;search&#x60; with their name or email rather than paging through them all. For a single customer whose id you know, &#x60;get_customer&#x60; is cheaper.  Returns &#x60;data&#x60;, a page of full customer records — the same shape &#x60;get_customer&#x60; returns — and &#x60;pagination&#x60;; while &#x60;pagination.has_more&#x60; is true, pass &#x60;pagination.next_cursor&#x60; as &#x60;cursor&#x60; for the next page.
      *
      * @throws ApiException if the Api call fails
      */
@@ -90,7 +90,8 @@ public class CustomersApiTest {
     public void listCustomersTest() throws ApiException {
         Integer limit = null;
         String cursor = null;
-        CustomersListResponse response = api.listCustomers(limit, cursor);
+        String search = null;
+        CustomersListResponse response = api.listCustomers(limit, cursor, search);
         // TODO: test validations
     }
 

@@ -89,7 +89,8 @@ public class TaxRatesApiTest {
     public void listTaxRatesTest() throws ApiException {
         Integer limit = null;
         String cursor = null;
-        TaxRatesListResponse response = api.listTaxRates(limit, cursor);
+        String search = null;
+        TaxRatesListResponse response = api.listTaxRates(limit, cursor, search);
         // TODO: test validations
     }
 

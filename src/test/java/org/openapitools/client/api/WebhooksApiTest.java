@@ -43,7 +43,7 @@ public class WebhooksApiTest {
     /**
      * Create Webhook Endpoint
      *
-     * Register a URL to receive events.  The endpoint starts active and begins receiving the events you list.  The response carries the signing secret, and is the only one that ever will — store it now. Reading or listing endpoints never returns it, and the only way to get another is &#x60;rotate_webhook_secret&#x60;, which stops this one working.
+     * Register a URL to receive events.  The endpoint starts active and begins receiving the events you list.  The response carries the signing secret, and is the only one that ever will — store it now. Reading or listing endpoints never returns it, and the only way to get another is &#x60;rotate_webhook_secret&#x60;, which stops this one working. Through a connector sign-in the endpoint is created but the secret is withheld: &#x60;secret&#x60; is null and &#x60;secret_note&#x60; says where to get it.
      *
      * @throws ApiException if the Api call fails
      */
@@ -143,7 +143,7 @@ public class WebhooksApiTest {
     /**
      * Rotate Webhook Secret
      *
-     * Issue a new signing secret and return it.  This is the only response that contains the secret, so it is also how you obtain the first one after creating an endpoint. The previous secret stops being accepted immediately: signatures computed with it will not verify.
+     * Issue a new signing secret and return it.  This is the only response that contains the secret, so it is also how you obtain the first one after creating an endpoint. The previous secret stops being accepted immediately: signatures computed with it will not verify.  Refused with 403 for a connector sign-in: it would never be shown the new secret, and the old one stops working at once.
      *
      * @throws ApiException if the Api call fails
      */

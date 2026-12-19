@@ -21,8 +21,7 @@ import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
 import java.util.Arrays;
-import java.util.HashMap;
-import java.util.Map;
+import org.openapitools.client.model.WebhookSecretOut;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
@@ -51,25 +50,17 @@ import com.invoicepdfs.JSON;
 /**
  * WebhookSecretResponse
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-19T17:50:11.101168337Z[Etc/UTC]", comments = "Generator version: 7.7.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-19T18:03:07.114878167Z[Etc/UTC]", comments = "Generator version: 7.7.0")
 public class WebhookSecretResponse {
   public static final String SERIALIZED_NAME_DATA = "data";
   @SerializedName(SERIALIZED_NAME_DATA)
-  private Map<String, Object> data = new HashMap<>();
+  private WebhookSecretOut data;
 
   public WebhookSecretResponse() {
   }
 
-  public WebhookSecretResponse data(Map<String, Object> data) {
+  public WebhookSecretResponse data(WebhookSecretOut data) {
     this.data = data;
-    return this;
-  }
-
-  public WebhookSecretResponse putDataItem(String key, Object dataItem) {
-    if (this.data == null) {
-      this.data = new HashMap<>();
-    }
-    this.data.put(key, dataItem);
     return this;
   }
 
@@ -78,11 +69,11 @@ public class WebhookSecretResponse {
    * @return data
    */
   @javax.annotation.Nonnull
-  public Map<String, Object> getData() {
+  public WebhookSecretOut getData() {
     return data;
   }
 
-  public void setData(Map<String, Object> data) {
+  public void setData(WebhookSecretOut data) {
     this.data = data;
   }
 
@@ -167,6 +158,8 @@ public class WebhookSecretResponse {
         }
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
+      // validate the required field `data`
+      WebhookSecretOut.validateJsonElement(jsonObj.get("data"));
   }
 
   public static class CustomTypeAdapterFactory implements TypeAdapterFactory {

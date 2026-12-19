@@ -334,6 +334,7 @@ public class BatchesApi {
     /**
      * Build call for downloadBatch
      * @param batchId The batch&#39;s &#x60;id&#x60;, as returned when the batch was submitted. (required)
+     * @param token The signature from this batch&#39;s &#x60;download_url&#x60;. Present it and no API key is needed — that is what makes the URL a link. Omit it and the request authenticates normally. (optional)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -344,7 +345,7 @@ public class BatchesApi {
         <tr><td> 422 </td><td> Validation Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call downloadBatchCall(String batchId, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call downloadBatchCall(String batchId, String token, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -370,6 +371,10 @@ public class BatchesApi {
         Map<String, String> localVarCookieParams = new HashMap<String, String>();
         Map<String, Object> localVarFormParams = new HashMap<String, Object>();
 
+        if (token != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("token", token));
+        }
+
         final String[] localVarAccepts = {
             "application/zip",
             "application/json"
@@ -391,20 +396,21 @@ public class BatchesApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call downloadBatchValidateBeforeCall(String batchId, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call downloadBatchValidateBeforeCall(String batchId, String token, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'batchId' is set
         if (batchId == null) {
             throw new ApiException("Missing the required parameter 'batchId' when calling downloadBatch(Async)");
         }
 
-        return downloadBatchCall(batchId, _callback);
+        return downloadBatchCall(batchId, token, _callback);
 
     }
 
     /**
      * Download Batch
-     * Every completed render in the batch, as a ZIP.  &#x60;409&#x60; until the batch is &#x60;completed&#x60;. Items that failed are simply absent, so check &#x60;failed_items&#x60; rather than counting files.
+     * Every completed render in the batch, as a ZIP, by signature or by API key.  &#x60;409&#x60; until the batch is &#x60;completed&#x60;. Items that failed are simply absent, so check &#x60;failed_items&#x60; rather than counting files. The signed &#x60;download_url&#x60; on a completed batch reaches this without an API key; as with a render, the signature is checked before the batch is looked up, so a forged link cannot tell a real batch id from an invented one.
      * @param batchId The batch&#39;s &#x60;id&#x60;, as returned when the batch was submitted. (required)
+     * @param token The signature from this batch&#39;s &#x60;download_url&#x60;. Present it and no API key is needed — that is what makes the URL a link. Omit it and the request authenticates normally. (optional)
      * @return File
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -414,15 +420,16 @@ public class BatchesApi {
         <tr><td> 422 </td><td> Validation Error </td><td>  -  </td></tr>
      </table>
      */
-    public File downloadBatch(String batchId) throws ApiException {
-        ApiResponse<File> localVarResp = downloadBatchWithHttpInfo(batchId);
+    public File downloadBatch(String batchId, String token) throws ApiException {
+        ApiResponse<File> localVarResp = downloadBatchWithHttpInfo(batchId, token);
         return localVarResp.getData();
     }
 
     /**
      * Download Batch
-     * Every completed render in the batch, as a ZIP.  &#x60;409&#x60; until the batch is &#x60;completed&#x60;. Items that failed are simply absent, so check &#x60;failed_items&#x60; rather than counting files.
+     * Every completed render in the batch, as a ZIP, by signature or by API key.  &#x60;409&#x60; until the batch is &#x60;completed&#x60;. Items that failed are simply absent, so check &#x60;failed_items&#x60; rather than counting files. The signed &#x60;download_url&#x60; on a completed batch reaches this without an API key; as with a render, the signature is checked before the batch is looked up, so a forged link cannot tell a real batch id from an invented one.
      * @param batchId The batch&#39;s &#x60;id&#x60;, as returned when the batch was submitted. (required)
+     * @param token The signature from this batch&#39;s &#x60;download_url&#x60;. Present it and no API key is needed — that is what makes the URL a link. Omit it and the request authenticates normally. (optional)
      * @return ApiResponse&lt;File&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -432,16 +439,17 @@ public class BatchesApi {
         <tr><td> 422 </td><td> Validation Error </td><td>  -  </td></tr>
      </table>
      */
-    public ApiResponse<File> downloadBatchWithHttpInfo(String batchId) throws ApiException {
-        okhttp3.Call localVarCall = downloadBatchValidateBeforeCall(batchId, null);
+    public ApiResponse<File> downloadBatchWithHttpInfo(String batchId, String token) throws ApiException {
+        okhttp3.Call localVarCall = downloadBatchValidateBeforeCall(batchId, token, null);
         Type localVarReturnType = new TypeToken<File>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
     /**
      * Download Batch (asynchronously)
-     * Every completed render in the batch, as a ZIP.  &#x60;409&#x60; until the batch is &#x60;completed&#x60;. Items that failed are simply absent, so check &#x60;failed_items&#x60; rather than counting files.
+     * Every completed render in the batch, as a ZIP, by signature or by API key.  &#x60;409&#x60; until the batch is &#x60;completed&#x60;. Items that failed are simply absent, so check &#x60;failed_items&#x60; rather than counting files. The signed &#x60;download_url&#x60; on a completed batch reaches this without an API key; as with a render, the signature is checked before the batch is looked up, so a forged link cannot tell a real batch id from an invented one.
      * @param batchId The batch&#39;s &#x60;id&#x60;, as returned when the batch was submitted. (required)
+     * @param token The signature from this batch&#39;s &#x60;download_url&#x60;. Present it and no API key is needed — that is what makes the URL a link. Omit it and the request authenticates normally. (optional)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -452,9 +460,9 @@ public class BatchesApi {
         <tr><td> 422 </td><td> Validation Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call downloadBatchAsync(String batchId, final ApiCallback<File> _callback) throws ApiException {
+    public okhttp3.Call downloadBatchAsync(String batchId, String token, final ApiCallback<File> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = downloadBatchValidateBeforeCall(batchId, _callback);
+        okhttp3.Call localVarCall = downloadBatchValidateBeforeCall(batchId, token, _callback);
         Type localVarReturnType = new TypeToken<File>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
@@ -530,7 +538,7 @@ public class BatchesApi {
 
     /**
      * Get Batch
-     * A batch&#39;s status and its per-item counts.  The poll surface: &#x60;total_items&#x60;, &#x60;completed_items&#x60; and &#x60;failed_items&#x60; say how far it has got without listing every item.
+     * A batch&#39;s status and its per-item counts.  The poll surface: &#x60;total_items&#x60;, &#x60;completed_items&#x60; and &#x60;failed_items&#x60; say how far it has got without listing every item. Once &#x60;completed&#x60;, &#x60;download_url&#x60; is a signed link to the ZIP of its PDFs that needs no API key — something to hand to a person — valid until &#x60;expires_at&#x60;.
      * @param batchId The batch&#39;s &#x60;id&#x60;, as returned when the batch was submitted. (required)
      * @return BatchResponse
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -548,7 +556,7 @@ public class BatchesApi {
 
     /**
      * Get Batch
-     * A batch&#39;s status and its per-item counts.  The poll surface: &#x60;total_items&#x60;, &#x60;completed_items&#x60; and &#x60;failed_items&#x60; say how far it has got without listing every item.
+     * A batch&#39;s status and its per-item counts.  The poll surface: &#x60;total_items&#x60;, &#x60;completed_items&#x60; and &#x60;failed_items&#x60; say how far it has got without listing every item. Once &#x60;completed&#x60;, &#x60;download_url&#x60; is a signed link to the ZIP of its PDFs that needs no API key — something to hand to a person — valid until &#x60;expires_at&#x60;.
      * @param batchId The batch&#39;s &#x60;id&#x60;, as returned when the batch was submitted. (required)
      * @return ApiResponse&lt;BatchResponse&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -567,7 +575,7 @@ public class BatchesApi {
 
     /**
      * Get Batch (asynchronously)
-     * A batch&#39;s status and its per-item counts.  The poll surface: &#x60;total_items&#x60;, &#x60;completed_items&#x60; and &#x60;failed_items&#x60; say how far it has got without listing every item.
+     * A batch&#39;s status and its per-item counts.  The poll surface: &#x60;total_items&#x60;, &#x60;completed_items&#x60; and &#x60;failed_items&#x60; say how far it has got without listing every item. Once &#x60;completed&#x60;, &#x60;download_url&#x60; is a signed link to the ZIP of its PDFs that needs no API key — something to hand to a person — valid until &#x60;expires_at&#x60;.
      * @param batchId The batch&#39;s &#x60;id&#x60;, as returned when the batch was submitted. (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
