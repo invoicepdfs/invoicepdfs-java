@@ -141,11 +141,6 @@ docs/FileResponse.md
 docs/FilesApi.md
 docs/HealthApi.md
 docs/HealthResponse.md
-docs/ImportCreateRequest.md
-docs/ImportOut.md
-docs/ImportResponse.md
-docs/ImportStatus.md
-docs/ImportsApi.md
 docs/InvoiceAttachmentCreateRequest.md
 docs/InvoiceAttachmentOut.md
 docs/InvoiceAttachmentResponse.md
@@ -304,7 +299,6 @@ src/main/java/org/openapitools/client/api/DocumentAttachmentsApi.java
 src/main/java/org/openapitools/client/api/DocumentsApi.java
 src/main/java/org/openapitools/client/api/FilesApi.java
 src/main/java/org/openapitools/client/api/HealthApi.java
-src/main/java/org/openapitools/client/api/ImportsApi.java
 src/main/java/org/openapitools/client/api/JobsApi.java
 src/main/java/org/openapitools/client/api/LogsApi.java
 src/main/java/org/openapitools/client/api/NumberingSequencesApi.java
@@ -443,10 +437,6 @@ src/main/java/org/openapitools/client/model/ElectronicAddress.java
 src/main/java/org/openapitools/client/model/FileOut.java
 src/main/java/org/openapitools/client/model/FileResponse.java
 src/main/java/org/openapitools/client/model/HealthResponse.java
-src/main/java/org/openapitools/client/model/ImportCreateRequest.java
-src/main/java/org/openapitools/client/model/ImportOut.java
-src/main/java/org/openapitools/client/model/ImportResponse.java
-src/main/java/org/openapitools/client/model/ImportStatus.java
 src/main/java/org/openapitools/client/model/InvoiceAttachmentCreateRequest.java
 src/main/java/org/openapitools/client/model/InvoiceAttachmentOut.java
 src/main/java/org/openapitools/client/model/InvoiceAttachmentResponse.java
@@ -566,7 +556,6 @@ src/test/java/org/openapitools/client/api/DocumentAttachmentsApiTest.java
 src/test/java/org/openapitools/client/api/DocumentsApiTest.java
 src/test/java/org/openapitools/client/api/FilesApiTest.java
 src/test/java/org/openapitools/client/api/HealthApiTest.java
-src/test/java/org/openapitools/client/api/ImportsApiTest.java
 src/test/java/org/openapitools/client/api/JobsApiTest.java
 src/test/java/org/openapitools/client/api/LogsApiTest.java
 src/test/java/org/openapitools/client/api/NumberingSequencesApiTest.java
@@ -704,10 +693,6 @@ src/test/java/org/openapitools/client/model/ElectronicAddressTest.java
 src/test/java/org/openapitools/client/model/FileOutTest.java
 src/test/java/org/openapitools/client/model/FileResponseTest.java
 src/test/java/org/openapitools/client/model/HealthResponseTest.java
-src/test/java/org/openapitools/client/model/ImportCreateRequestTest.java
-src/test/java/org/openapitools/client/model/ImportOutTest.java
-src/test/java/org/openapitools/client/model/ImportResponseTest.java
-src/test/java/org/openapitools/client/model/ImportStatusTest.java
 src/test/java/org/openapitools/client/model/InvoiceAttachmentCreateRequestTest.java
 src/test/java/org/openapitools/client/model/InvoiceAttachmentOutTest.java
 src/test/java/org/openapitools/client/model/InvoiceAttachmentResponseTest.java
