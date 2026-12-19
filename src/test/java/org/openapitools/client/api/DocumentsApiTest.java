@@ -21,6 +21,8 @@ import org.openapitools.client.model.DeliverySendRequest;
 import org.openapitools.client.model.DocumentCalculateRequest;
 import org.openapitools.client.model.DocumentCalculateResponse;
 import org.openapitools.client.model.DocumentCreateRequest;
+import org.openapitools.client.model.DocumentIssueRequest;
+import org.openapitools.client.model.DocumentIssueResponse;
 import org.openapitools.client.model.DocumentPatchRequest;
 import org.openapitools.client.model.DocumentRenderOptions;
 import org.openapitools.client.model.DocumentRenderRequest;
@@ -163,6 +165,22 @@ public class DocumentsApiTest {
     }
 
     /**
+     * Issue Document
+     *
+     * Finalize, render and email a document in one call, and mark it sent.  The one-step way to issue an invoice; the separate steps are &#x60;finalize_document&#x60;, &#x60;create_document_render&#x60;, &#x60;send_document&#x60; and &#x60;mark_sent&#x60;. Takes a &#x60;draft&#x60; or &#x60;finalized&#x60; document. &#x60;email&#x60; is required: pass the recipients (&#x60;to&#x60;, optional &#x60;cc&#x60;, &#x60;bcc&#x60;, &#x60;subject&#x60;, &#x60;message&#x60;) to email it, or &#x60;null&#x60; to finalize and render only. Recipients are not looked up from the customer. Emailing reaches a real person and cannot be recalled.  All of it happens or none of it does: if the render fails (a Factur-X that breaks the e-invoicing rules, say) the document stays as it was. A fresh PDF is rendered every time and counts one render against the monthly quota, and the email attaches exactly that PDF. Document types with no sent state (credit note, quote, receipt, purchase order, delivery note) are emailed but not marked sent; &#x60;steps&#x60; says what was done and what was skipped.  Refused with 409 for a document already sent (use &#x60;send_document&#x60; to email it again), already emailed, paid, void or archived, one whose number is a copy&#39;s placeholder (&#x60;-COPY&#x60;), or one another request is issuing right now. Send an &#x60;Idempotency-Key&#x60; to retry safely: the same key replays the first answer rather than emailing twice.  Returns &#x60;data&#x60;: the &#x60;document&#x60; as it now stands, the &#x60;render&#x60; with its signed &#x60;download_url&#x60;, the queued &#x60;delivery&#x60; (or null), &#x60;emailed&#x60;, the &#x60;payee&#x60; the PDF tells the customer to pay, and &#x60;steps&#x60;. Read &#x60;payee&#x60; and the recipients back to whoever asked for this before relying on it.
+     *
+     * @throws ApiException if the Api call fails
+     */
+    @Test
+    public void issueDocumentTest() throws ApiException {
+        String documentId = null;
+        DocumentIssueRequest documentIssueRequest = null;
+        String idempotencyKey = null;
+        DocumentIssueResponse response = api.issueDocument(documentId, documentIssueRequest, idempotencyKey);
+        // TODO: test validations
+    }
+
+    /**
      * List Document Deliveries
      *
      * Every email delivery attempted for this document.  One row per attempt, newest first, including the ones that failed — which is where to look when a customer says the invoice never arrived.
@@ -269,7 +287,7 @@ public class DocumentsApiTest {
     /**
      * Send Document
      *
-     * Email a finalized document to its recipients, with its PDF attached.  Use it once a document is finalized and rendered: the sequence is create, finalize (&#x60;finalize_document&#x60;), render (&#x60;create_document_render&#x60;), send. A &#x60;draft&#x60; is refused with 409. With &#x60;attach_pdf&#x60; true (the default) the most recent render is attached, and with no render yet the call is refused with 409 &#x60;No render exists for this document&#x60;; send &#x60;attach_pdf: false&#x60; to email without one. Recipients are the &#x60;to&#x60; addresses you pass, not looked up from the customer. This emails a real person and cannot be recalled.  Returns 202 with &#x60;data&#x60;, the delivery in &#x60;queued&#x60;: the mail goes out in the background and is retried on a transient failure. Check the outcome later with &#x60;get_delivery&#x60;.
+     * Email a finalized document to its recipients, with its PDF attached.  Use it once a document is finalized and rendered: the sequence is create, finalize (&#x60;finalize_document&#x60;), render (&#x60;create_document_render&#x60;), send. To do all of that in one call, use &#x60;issue_document&#x60;. A &#x60;draft&#x60;, &#x60;void&#x60; or &#x60;archived&#x60; document is refused with 409. With &#x60;attach_pdf&#x60; true (the default) the most recent render at the time of this call is attached, and with no render yet the call is refused with 409 &#x60;No render exists for this document&#x60;; send &#x60;attach_pdf: false&#x60; to email without one. Recipients are the &#x60;to&#x60; addresses you pass, not looked up from the customer. This emails a real person and cannot be recalled.  Returns 202 with &#x60;data&#x60;, the delivery in &#x60;queued&#x60;: the mail goes out in the background and is retried on a transient failure. Check the outcome later with &#x60;get_delivery&#x60;.
      *
      * @throws ApiException if the Api call fails
      */

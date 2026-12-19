@@ -34,6 +34,8 @@ import org.openapitools.client.model.DeliverySendRequest;
 import org.openapitools.client.model.DocumentCalculateRequest;
 import org.openapitools.client.model.DocumentCalculateResponse;
 import org.openapitools.client.model.DocumentCreateRequest;
+import org.openapitools.client.model.DocumentIssueRequest;
+import org.openapitools.client.model.DocumentIssueResponse;
 import org.openapitools.client.model.DocumentPatchRequest;
 import org.openapitools.client.model.DocumentRenderOptions;
 import org.openapitools.client.model.DocumentRenderRequest;
@@ -1135,6 +1137,151 @@ public class DocumentsApi {
         return localVarCall;
     }
     /**
+     * Build call for issueDocument
+     * @param documentId The document&#39;s &#x60;id&#x60;, as returned when it was created or listed. (required)
+     * @param documentIssueRequest  (required)
+     * @param idempotencyKey Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection. (optional)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Successful Response </td><td>  -  </td></tr>
+        <tr><td> 422 </td><td> Validation Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call issueDocumentCall(String documentId, DocumentIssueRequest documentIssueRequest, String idempotencyKey, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = documentIssueRequest;
+
+        // create path and map variables
+        String localVarPath = "/api/v1/documents/{document_id}/issue"
+            .replace("{" + "document_id" + "}", localVarApiClient.escapeString(documentId.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        if (idempotencyKey != null) {
+            localVarHeaderParams.put("Idempotency-Key", localVarApiClient.parameterToString(idempotencyKey));
+        }
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "HTTPBearer" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call issueDocumentValidateBeforeCall(String documentId, DocumentIssueRequest documentIssueRequest, String idempotencyKey, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'documentId' is set
+        if (documentId == null) {
+            throw new ApiException("Missing the required parameter 'documentId' when calling issueDocument(Async)");
+        }
+
+        // verify the required parameter 'documentIssueRequest' is set
+        if (documentIssueRequest == null) {
+            throw new ApiException("Missing the required parameter 'documentIssueRequest' when calling issueDocument(Async)");
+        }
+
+        return issueDocumentCall(documentId, documentIssueRequest, idempotencyKey, _callback);
+
+    }
+
+    /**
+     * Issue Document
+     * Finalize, render and email a document in one call, and mark it sent.  The one-step way to issue an invoice; the separate steps are &#x60;finalize_document&#x60;, &#x60;create_document_render&#x60;, &#x60;send_document&#x60; and &#x60;mark_sent&#x60;. Takes a &#x60;draft&#x60; or &#x60;finalized&#x60; document. &#x60;email&#x60; is required: pass the recipients (&#x60;to&#x60;, optional &#x60;cc&#x60;, &#x60;bcc&#x60;, &#x60;subject&#x60;, &#x60;message&#x60;) to email it, or &#x60;null&#x60; to finalize and render only. Recipients are not looked up from the customer. Emailing reaches a real person and cannot be recalled.  All of it happens or none of it does: if the render fails (a Factur-X that breaks the e-invoicing rules, say) the document stays as it was. A fresh PDF is rendered every time and counts one render against the monthly quota, and the email attaches exactly that PDF. Document types with no sent state (credit note, quote, receipt, purchase order, delivery note) are emailed but not marked sent; &#x60;steps&#x60; says what was done and what was skipped.  Refused with 409 for a document already sent (use &#x60;send_document&#x60; to email it again), already emailed, paid, void or archived, one whose number is a copy&#39;s placeholder (&#x60;-COPY&#x60;), or one another request is issuing right now. Send an &#x60;Idempotency-Key&#x60; to retry safely: the same key replays the first answer rather than emailing twice.  Returns &#x60;data&#x60;: the &#x60;document&#x60; as it now stands, the &#x60;render&#x60; with its signed &#x60;download_url&#x60;, the queued &#x60;delivery&#x60; (or null), &#x60;emailed&#x60;, the &#x60;payee&#x60; the PDF tells the customer to pay, and &#x60;steps&#x60;. Read &#x60;payee&#x60; and the recipients back to whoever asked for this before relying on it.
+     * @param documentId The document&#39;s &#x60;id&#x60;, as returned when it was created or listed. (required)
+     * @param documentIssueRequest  (required)
+     * @param idempotencyKey Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection. (optional)
+     * @return DocumentIssueResponse
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Successful Response </td><td>  -  </td></tr>
+        <tr><td> 422 </td><td> Validation Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public DocumentIssueResponse issueDocument(String documentId, DocumentIssueRequest documentIssueRequest, String idempotencyKey) throws ApiException {
+        ApiResponse<DocumentIssueResponse> localVarResp = issueDocumentWithHttpInfo(documentId, documentIssueRequest, idempotencyKey);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Issue Document
+     * Finalize, render and email a document in one call, and mark it sent.  The one-step way to issue an invoice; the separate steps are &#x60;finalize_document&#x60;, &#x60;create_document_render&#x60;, &#x60;send_document&#x60; and &#x60;mark_sent&#x60;. Takes a &#x60;draft&#x60; or &#x60;finalized&#x60; document. &#x60;email&#x60; is required: pass the recipients (&#x60;to&#x60;, optional &#x60;cc&#x60;, &#x60;bcc&#x60;, &#x60;subject&#x60;, &#x60;message&#x60;) to email it, or &#x60;null&#x60; to finalize and render only. Recipients are not looked up from the customer. Emailing reaches a real person and cannot be recalled.  All of it happens or none of it does: if the render fails (a Factur-X that breaks the e-invoicing rules, say) the document stays as it was. A fresh PDF is rendered every time and counts one render against the monthly quota, and the email attaches exactly that PDF. Document types with no sent state (credit note, quote, receipt, purchase order, delivery note) are emailed but not marked sent; &#x60;steps&#x60; says what was done and what was skipped.  Refused with 409 for a document already sent (use &#x60;send_document&#x60; to email it again), already emailed, paid, void or archived, one whose number is a copy&#39;s placeholder (&#x60;-COPY&#x60;), or one another request is issuing right now. Send an &#x60;Idempotency-Key&#x60; to retry safely: the same key replays the first answer rather than emailing twice.  Returns &#x60;data&#x60;: the &#x60;document&#x60; as it now stands, the &#x60;render&#x60; with its signed &#x60;download_url&#x60;, the queued &#x60;delivery&#x60; (or null), &#x60;emailed&#x60;, the &#x60;payee&#x60; the PDF tells the customer to pay, and &#x60;steps&#x60;. Read &#x60;payee&#x60; and the recipients back to whoever asked for this before relying on it.
+     * @param documentId The document&#39;s &#x60;id&#x60;, as returned when it was created or listed. (required)
+     * @param documentIssueRequest  (required)
+     * @param idempotencyKey Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection. (optional)
+     * @return ApiResponse&lt;DocumentIssueResponse&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Successful Response </td><td>  -  </td></tr>
+        <tr><td> 422 </td><td> Validation Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public ApiResponse<DocumentIssueResponse> issueDocumentWithHttpInfo(String documentId, DocumentIssueRequest documentIssueRequest, String idempotencyKey) throws ApiException {
+        okhttp3.Call localVarCall = issueDocumentValidateBeforeCall(documentId, documentIssueRequest, idempotencyKey, null);
+        Type localVarReturnType = new TypeToken<DocumentIssueResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Issue Document (asynchronously)
+     * Finalize, render and email a document in one call, and mark it sent.  The one-step way to issue an invoice; the separate steps are &#x60;finalize_document&#x60;, &#x60;create_document_render&#x60;, &#x60;send_document&#x60; and &#x60;mark_sent&#x60;. Takes a &#x60;draft&#x60; or &#x60;finalized&#x60; document. &#x60;email&#x60; is required: pass the recipients (&#x60;to&#x60;, optional &#x60;cc&#x60;, &#x60;bcc&#x60;, &#x60;subject&#x60;, &#x60;message&#x60;) to email it, or &#x60;null&#x60; to finalize and render only. Recipients are not looked up from the customer. Emailing reaches a real person and cannot be recalled.  All of it happens or none of it does: if the render fails (a Factur-X that breaks the e-invoicing rules, say) the document stays as it was. A fresh PDF is rendered every time and counts one render against the monthly quota, and the email attaches exactly that PDF. Document types with no sent state (credit note, quote, receipt, purchase order, delivery note) are emailed but not marked sent; &#x60;steps&#x60; says what was done and what was skipped.  Refused with 409 for a document already sent (use &#x60;send_document&#x60; to email it again), already emailed, paid, void or archived, one whose number is a copy&#39;s placeholder (&#x60;-COPY&#x60;), or one another request is issuing right now. Send an &#x60;Idempotency-Key&#x60; to retry safely: the same key replays the first answer rather than emailing twice.  Returns &#x60;data&#x60;: the &#x60;document&#x60; as it now stands, the &#x60;render&#x60; with its signed &#x60;download_url&#x60;, the queued &#x60;delivery&#x60; (or null), &#x60;emailed&#x60;, the &#x60;payee&#x60; the PDF tells the customer to pay, and &#x60;steps&#x60;. Read &#x60;payee&#x60; and the recipients back to whoever asked for this before relying on it.
+     * @param documentId The document&#39;s &#x60;id&#x60;, as returned when it was created or listed. (required)
+     * @param documentIssueRequest  (required)
+     * @param idempotencyKey Any unique string you choose, such as a UUID. Retrying with the same key and the same body within 24 hours returns the first response instead of doing the work again; the same key with a different body is refused with 409. Omit it to send without that protection. (optional)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Successful Response </td><td>  -  </td></tr>
+        <tr><td> 422 </td><td> Validation Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call issueDocumentAsync(String documentId, DocumentIssueRequest documentIssueRequest, String idempotencyKey, final ApiCallback<DocumentIssueResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = issueDocumentValidateBeforeCall(documentId, documentIssueRequest, idempotencyKey, _callback);
+        Type localVarReturnType = new TypeToken<DocumentIssueResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
      * Build call for listDocumentDeliveries
      * @param documentId The document&#39;s &#x60;id&#x60;, as returned when it was created or listed. (required)
      * @param limit How many items to return in this page. Fewer come back on the last page. (optional, default to 50)
@@ -2152,7 +2299,7 @@ public class DocumentsApi {
 
     /**
      * Send Document
-     * Email a finalized document to its recipients, with its PDF attached.  Use it once a document is finalized and rendered: the sequence is create, finalize (&#x60;finalize_document&#x60;), render (&#x60;create_document_render&#x60;), send. A &#x60;draft&#x60; is refused with 409. With &#x60;attach_pdf&#x60; true (the default) the most recent render is attached, and with no render yet the call is refused with 409 &#x60;No render exists for this document&#x60;; send &#x60;attach_pdf: false&#x60; to email without one. Recipients are the &#x60;to&#x60; addresses you pass, not looked up from the customer. This emails a real person and cannot be recalled.  Returns 202 with &#x60;data&#x60;, the delivery in &#x60;queued&#x60;: the mail goes out in the background and is retried on a transient failure. Check the outcome later with &#x60;get_delivery&#x60;.
+     * Email a finalized document to its recipients, with its PDF attached.  Use it once a document is finalized and rendered: the sequence is create, finalize (&#x60;finalize_document&#x60;), render (&#x60;create_document_render&#x60;), send. To do all of that in one call, use &#x60;issue_document&#x60;. A &#x60;draft&#x60;, &#x60;void&#x60; or &#x60;archived&#x60; document is refused with 409. With &#x60;attach_pdf&#x60; true (the default) the most recent render at the time of this call is attached, and with no render yet the call is refused with 409 &#x60;No render exists for this document&#x60;; send &#x60;attach_pdf: false&#x60; to email without one. Recipients are the &#x60;to&#x60; addresses you pass, not looked up from the customer. This emails a real person and cannot be recalled.  Returns 202 with &#x60;data&#x60;, the delivery in &#x60;queued&#x60;: the mail goes out in the background and is retried on a transient failure. Check the outcome later with &#x60;get_delivery&#x60;.
      * @param documentId The document&#39;s &#x60;id&#x60;, as returned when it was created or listed. (required)
      * @param deliverySendRequest  (required)
      * @return DeliveryResponse
@@ -2171,7 +2318,7 @@ public class DocumentsApi {
 
     /**
      * Send Document
-     * Email a finalized document to its recipients, with its PDF attached.  Use it once a document is finalized and rendered: the sequence is create, finalize (&#x60;finalize_document&#x60;), render (&#x60;create_document_render&#x60;), send. A &#x60;draft&#x60; is refused with 409. With &#x60;attach_pdf&#x60; true (the default) the most recent render is attached, and with no render yet the call is refused with 409 &#x60;No render exists for this document&#x60;; send &#x60;attach_pdf: false&#x60; to email without one. Recipients are the &#x60;to&#x60; addresses you pass, not looked up from the customer. This emails a real person and cannot be recalled.  Returns 202 with &#x60;data&#x60;, the delivery in &#x60;queued&#x60;: the mail goes out in the background and is retried on a transient failure. Check the outcome later with &#x60;get_delivery&#x60;.
+     * Email a finalized document to its recipients, with its PDF attached.  Use it once a document is finalized and rendered: the sequence is create, finalize (&#x60;finalize_document&#x60;), render (&#x60;create_document_render&#x60;), send. To do all of that in one call, use &#x60;issue_document&#x60;. A &#x60;draft&#x60;, &#x60;void&#x60; or &#x60;archived&#x60; document is refused with 409. With &#x60;attach_pdf&#x60; true (the default) the most recent render at the time of this call is attached, and with no render yet the call is refused with 409 &#x60;No render exists for this document&#x60;; send &#x60;attach_pdf: false&#x60; to email without one. Recipients are the &#x60;to&#x60; addresses you pass, not looked up from the customer. This emails a real person and cannot be recalled.  Returns 202 with &#x60;data&#x60;, the delivery in &#x60;queued&#x60;: the mail goes out in the background and is retried on a transient failure. Check the outcome later with &#x60;get_delivery&#x60;.
      * @param documentId The document&#39;s &#x60;id&#x60;, as returned when it was created or listed. (required)
      * @param deliverySendRequest  (required)
      * @return ApiResponse&lt;DeliveryResponse&gt;
@@ -2191,7 +2338,7 @@ public class DocumentsApi {
 
     /**
      * Send Document (asynchronously)
-     * Email a finalized document to its recipients, with its PDF attached.  Use it once a document is finalized and rendered: the sequence is create, finalize (&#x60;finalize_document&#x60;), render (&#x60;create_document_render&#x60;), send. A &#x60;draft&#x60; is refused with 409. With &#x60;attach_pdf&#x60; true (the default) the most recent render is attached, and with no render yet the call is refused with 409 &#x60;No render exists for this document&#x60;; send &#x60;attach_pdf: false&#x60; to email without one. Recipients are the &#x60;to&#x60; addresses you pass, not looked up from the customer. This emails a real person and cannot be recalled.  Returns 202 with &#x60;data&#x60;, the delivery in &#x60;queued&#x60;: the mail goes out in the background and is retried on a transient failure. Check the outcome later with &#x60;get_delivery&#x60;.
+     * Email a finalized document to its recipients, with its PDF attached.  Use it once a document is finalized and rendered: the sequence is create, finalize (&#x60;finalize_document&#x60;), render (&#x60;create_document_render&#x60;), send. To do all of that in one call, use &#x60;issue_document&#x60;. A &#x60;draft&#x60;, &#x60;void&#x60; or &#x60;archived&#x60; document is refused with 409. With &#x60;attach_pdf&#x60; true (the default) the most recent render at the time of this call is attached, and with no render yet the call is refused with 409 &#x60;No render exists for this document&#x60;; send &#x60;attach_pdf: false&#x60; to email without one. Recipients are the &#x60;to&#x60; addresses you pass, not looked up from the customer. This emails a real person and cannot be recalled.  Returns 202 with &#x60;data&#x60;, the delivery in &#x60;queued&#x60;: the mail goes out in the background and is retried on a transient failure. Check the outcome later with &#x60;get_delivery&#x60;.
      * @param documentId The document&#39;s &#x60;id&#x60;, as returned when it was created or listed. (required)
      * @param deliverySendRequest  (required)
      * @param _callback The callback to be executed when the API call finishes

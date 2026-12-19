@@ -96,6 +96,7 @@ docs/CustomersApi.md
 docs/CustomersListResponse.md
 docs/DeliveriesApi.md
 docs/DeliveriesListResponse.md
+docs/DeliveryEmail.md
 docs/DeliveryOut.md
 docs/DeliveryResponse.md
 docs/DeliverySendRequest.md
@@ -110,6 +111,11 @@ docs/DocumentCreateRequest.md
 docs/DocumentCustomFieldInput.md
 docs/DocumentDiscountInput.md
 docs/DocumentInvoiceDataInput.md
+docs/DocumentIssueOut.md
+docs/DocumentIssuePayee.md
+docs/DocumentIssueRequest.md
+docs/DocumentIssueResponse.md
+docs/DocumentIssueStep.md
 docs/DocumentLineItemInput.md
 docs/DocumentLineItemTaxInput.md
 docs/DocumentOut.md
@@ -406,6 +412,7 @@ src/main/java/org/openapitools/client/model/CustomerPatch.java
 src/main/java/org/openapitools/client/model/CustomerResponse.java
 src/main/java/org/openapitools/client/model/CustomersListResponse.java
 src/main/java/org/openapitools/client/model/DeliveriesListResponse.java
+src/main/java/org/openapitools/client/model/DeliveryEmail.java
 src/main/java/org/openapitools/client/model/DeliveryOut.java
 src/main/java/org/openapitools/client/model/DeliveryResponse.java
 src/main/java/org/openapitools/client/model/DeliverySendRequest.java
@@ -419,6 +426,11 @@ src/main/java/org/openapitools/client/model/DocumentCreateRequest.java
 src/main/java/org/openapitools/client/model/DocumentCustomFieldInput.java
 src/main/java/org/openapitools/client/model/DocumentDiscountInput.java
 src/main/java/org/openapitools/client/model/DocumentInvoiceDataInput.java
+src/main/java/org/openapitools/client/model/DocumentIssueOut.java
+src/main/java/org/openapitools/client/model/DocumentIssuePayee.java
+src/main/java/org/openapitools/client/model/DocumentIssueRequest.java
+src/main/java/org/openapitools/client/model/DocumentIssueResponse.java
+src/main/java/org/openapitools/client/model/DocumentIssueStep.java
 src/main/java/org/openapitools/client/model/DocumentLineItemInput.java
 src/main/java/org/openapitools/client/model/DocumentLineItemTaxInput.java
 src/main/java/org/openapitools/client/model/DocumentOut.java
@@ -670,6 +682,7 @@ src/test/java/org/openapitools/client/model/CustomerPatchTest.java
 src/test/java/org/openapitools/client/model/CustomerResponseTest.java
 src/test/java/org/openapitools/client/model/CustomersListResponseTest.java
 src/test/java/org/openapitools/client/model/DeliveriesListResponseTest.java
+src/test/java/org/openapitools/client/model/DeliveryEmailTest.java
 src/test/java/org/openapitools/client/model/DeliveryOutTest.java
 src/test/java/org/openapitools/client/model/DeliveryResponseTest.java
 src/test/java/org/openapitools/client/model/DeliverySendRequestTest.java
@@ -683,6 +696,11 @@ src/test/java/org/openapitools/client/model/DocumentCreateRequestTest.java
 src/test/java/org/openapitools/client/model/DocumentCustomFieldInputTest.java
 src/test/java/org/openapitools/client/model/DocumentDiscountInputTest.java
 src/test/java/org/openapitools/client/model/DocumentInvoiceDataInputTest.java
+src/test/java/org/openapitools/client/model/DocumentIssueOutTest.java
+src/test/java/org/openapitools/client/model/DocumentIssuePayeeTest.java
+src/test/java/org/openapitools/client/model/DocumentIssueRequestTest.java
+src/test/java/org/openapitools/client/model/DocumentIssueResponseTest.java
+src/test/java/org/openapitools/client/model/DocumentIssueStepTest.java
 src/test/java/org/openapitools/client/model/DocumentLineItemInputTest.java
 src/test/java/org/openapitools/client/model/DocumentLineItemTaxInputTest.java
 src/test/java/org/openapitools/client/model/DocumentOutTest.java
