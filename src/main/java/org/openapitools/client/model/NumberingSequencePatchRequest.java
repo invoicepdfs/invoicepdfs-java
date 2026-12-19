@@ -49,7 +49,7 @@ import com.invoicepdfs.JSON;
 /**
  * NumberingSequencePatchRequest
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-19T18:28:29.744098244Z[Etc/UTC]", comments = "Generator version: 7.7.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-19T18:40:00.629374789Z[Etc/UTC]", comments = "Generator version: 7.7.0")
 public class NumberingSequencePatchRequest {
   public static final String SERIALIZED_NAME_NAME = "name";
   @SerializedName(SERIALIZED_NAME_NAME)
@@ -72,7 +72,7 @@ public class NumberingSequencePatchRequest {
   private Integer nextNumber;
 
   /**
-   * When the counter restarts at 1: &#x60;never&#x60;, &#x60;yearly&#x60; at the first number of each UTC calendar year, or &#x60;monthly&#x60; at the first number of each UTC month.
+   * When the counter returns to 1: &#x60;never&#x60;, &#x60;yearly&#x60; or &#x60;monthly&#x60;. A reset happens on the first number of a new year or month after a number was issued in an earlier one; it never overrides the &#x60;next_number&#x60; a sequence starts from.
    */
   @JsonAdapter(ResetEnum.Adapter.class)
   public enum ResetEnum {
@@ -216,7 +216,7 @@ public class NumberingSequencePatchRequest {
   }
 
   /**
-   * The counter the next number uses; moving it backwards can reissue a number already used. A &#x60;yearly&#x60; or &#x60;monthly&#x60; sequence that has not yet issued a number in the current period still restarts at 1 when it does.
+   * The counter value the next number is built from. The first number a sequence issues uses it as given, whatever &#x60;reset&#x60; is, so a sequence can continue another system&#39;s numbering (&#x60;1001&#x60;). Moving it backwards can reissue a number already used.
    * minimum: 1
    * @return nextNumber
    */
@@ -236,7 +236,7 @@ public class NumberingSequencePatchRequest {
   }
 
   /**
-   * When the counter restarts at 1: &#x60;never&#x60;, &#x60;yearly&#x60; at the first number of each UTC calendar year, or &#x60;monthly&#x60; at the first number of each UTC month.
+   * When the counter returns to 1: &#x60;never&#x60;, &#x60;yearly&#x60; or &#x60;monthly&#x60;. A reset happens on the first number of a new year or month after a number was issued in an earlier one; it never overrides the &#x60;next_number&#x60; a sequence starts from.
    * @return reset
    */
   @javax.annotation.Nullable
