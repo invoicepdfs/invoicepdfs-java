@@ -145,7 +145,7 @@ public class JobsApi {
 
     /**
      * Cancel Job
-     * Stop a job that has not finished.
+     * Stop a job that has not finished, and the work it tracks.  For a batch job this cancels the batch: items not yet started are cancelled, and an item already rendering completes. &#x60;409&#x60; once the job has finished.
      * @param jobId The job&#39;s &#x60;id&#x60;, as returned when the job was started. (required)
      * @return JobResponse
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -163,7 +163,7 @@ public class JobsApi {
 
     /**
      * Cancel Job
-     * Stop a job that has not finished.
+     * Stop a job that has not finished, and the work it tracks.  For a batch job this cancels the batch: items not yet started are cancelled, and an item already rendering completes. &#x60;409&#x60; once the job has finished.
      * @param jobId The job&#39;s &#x60;id&#x60;, as returned when the job was started. (required)
      * @return ApiResponse&lt;JobResponse&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -182,7 +182,7 @@ public class JobsApi {
 
     /**
      * Cancel Job (asynchronously)
-     * Stop a job that has not finished.
+     * Stop a job that has not finished, and the work it tracks.  For a batch job this cancels the batch: items not yet started are cancelled, and an item already rendering completes. &#x60;409&#x60; once the job has finished.
      * @param jobId The job&#39;s &#x60;id&#x60;, as returned when the job was started. (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -532,7 +532,7 @@ public class JobsApi {
 
     /**
      * Retry Job
-     * Return a &#x60;failed&#x60; or &#x60;cancelled&#x60; job to &#x60;queued&#x60;, clearing its progress and error.  &#x60;409&#x60; from any other status.
+     * Run again the items of a batch job that did not complete.  Items that completed keep their render and are not charged again; failed and cancelled items return to the queue, and the job to &#x60;queued&#x60;. Works on a &#x60;failed&#x60;, &#x60;cancelled&#x60; or &#x60;completed&#x60; job with failed items, and is admitted against the monthly quota like a new batch of that size (&#x60;429&#x60; if it does not fit).  &#x60;409&#x60; while the batch is still queued or running, while a cancelled batch is still finishing its current item, when every item completed, or for a job with no batch behind it (an import), which has nothing of its own to rerun.
      * @param jobId The job&#39;s &#x60;id&#x60;, as returned when the job was started. (required)
      * @return JobResponse
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -550,7 +550,7 @@ public class JobsApi {
 
     /**
      * Retry Job
-     * Return a &#x60;failed&#x60; or &#x60;cancelled&#x60; job to &#x60;queued&#x60;, clearing its progress and error.  &#x60;409&#x60; from any other status.
+     * Run again the items of a batch job that did not complete.  Items that completed keep their render and are not charged again; failed and cancelled items return to the queue, and the job to &#x60;queued&#x60;. Works on a &#x60;failed&#x60;, &#x60;cancelled&#x60; or &#x60;completed&#x60; job with failed items, and is admitted against the monthly quota like a new batch of that size (&#x60;429&#x60; if it does not fit).  &#x60;409&#x60; while the batch is still queued or running, while a cancelled batch is still finishing its current item, when every item completed, or for a job with no batch behind it (an import), which has nothing of its own to rerun.
      * @param jobId The job&#39;s &#x60;id&#x60;, as returned when the job was started. (required)
      * @return ApiResponse&lt;JobResponse&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -569,7 +569,7 @@ public class JobsApi {
 
     /**
      * Retry Job (asynchronously)
-     * Return a &#x60;failed&#x60; or &#x60;cancelled&#x60; job to &#x60;queued&#x60;, clearing its progress and error.  &#x60;409&#x60; from any other status.
+     * Run again the items of a batch job that did not complete.  Items that completed keep their render and are not charged again; failed and cancelled items return to the queue, and the job to &#x60;queued&#x60;. Works on a &#x60;failed&#x60;, &#x60;cancelled&#x60; or &#x60;completed&#x60; job with failed items, and is admitted against the monthly quota like a new batch of that size (&#x60;429&#x60; if it does not fit).  &#x60;409&#x60; while the batch is still queued or running, while a cancelled batch is still finishing its current item, when every item completed, or for a job with no batch behind it (an import), which has nothing of its own to rerun.
      * @param jobId The job&#39;s &#x60;id&#x60;, as returned when the job was started. (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call

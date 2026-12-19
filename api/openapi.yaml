@@ -98,7 +98,7 @@ paths:
       summary: Get Current User
       tags:
       - auth
-      x-visibility: internal
+      x-visibility: public
       x-accepts:
       - application/json
     patch:
@@ -4593,7 +4593,7 @@ paths:
       summary: List Logs
       tags:
       - logs
-      x-visibility: internal
+      x-visibility: public
       x-accepts:
       - application/json
   /api/v1/numbering-sequences:
@@ -5137,7 +5137,7 @@ paths:
       summary: List Jobs
       tags:
       - jobs
-      x-visibility: internal
+      x-visibility: public
       x-accepts:
       - application/json
   /api/v1/jobs/{job_id}:
@@ -5172,12 +5172,16 @@ paths:
       summary: Get Job
       tags:
       - jobs
-      x-visibility: internal
+      x-visibility: public
       x-accepts:
       - application/json
   /api/v1/jobs/{job_id}/cancel:
     post:
-      description: Stop a job that has not finished.
+      description: |-
+        Stop a job that has not finished, and the work it tracks.
+
+        For a batch job this cancels the batch: items not yet started are cancelled,
+        and an item already rendering completes. `409` once the job has finished.
       operationId: cancel_job
       parameters:
       - description: "The job's `id`, as returned when the job was started."
@@ -5207,15 +5211,23 @@ paths:
       summary: Cancel Job
       tags:
       - jobs
-      x-visibility: internal
+      x-visibility: public
       x-accepts:
       - application/json
   /api/v1/jobs/{job_id}/retry:
     post:
       description: |-
-        Return a `failed` or `cancelled` job to `queued`, clearing its progress and error.
+        Run again the items of a batch job that did not complete.
 
-        `409` from any other status.
+        Items that completed keep their render and are not charged again; failed and
+        cancelled items return to the queue, and the job to `queued`. Works on a
+        `failed`, `cancelled` or `completed` job with failed items, and is admitted
+        against the monthly quota like a new batch of that size (`429` if it does
+        not fit).
+
+        `409` while the batch is still queued or running, while a cancelled batch is
+        still finishing its current item, when every item completed, or for a job
+        with no batch behind it (an import), which has nothing of its own to rerun.
       operationId: retry_job
       parameters:
       - description: "The job's `id`, as returned when the job was started."
@@ -5245,7 +5257,7 @@ paths:
       summary: Retry Job
       tags:
       - jobs
-      x-visibility: internal
+      x-visibility: public
       x-accepts:
       - application/json
   /api/v1/imports:
@@ -15934,7 +15946,5 @@ components:
 x-internal-tags:
 - auth
 - billing
-- jobs
-- logs
 - workspaces
 

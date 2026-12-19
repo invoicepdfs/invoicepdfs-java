@@ -51,7 +51,7 @@ import com.invoicepdfs.JSON;
 /**
  * InvoiceLineItemTaxInput
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-19T08:05:17.568953823Z[Etc/UTC]", comments = "Generator version: 7.7.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-19T08:06:57.193582223Z[Etc/UTC]", comments = "Generator version: 7.7.0")
 public class InvoiceLineItemTaxInput {
   public static final String SERIALIZED_NAME_TAX_RATE_ID = "tax_rate_id";
   @SerializedName(SERIALIZED_NAME_TAX_RATE_ID)
