@@ -52,7 +52,7 @@ import com.invoicepdfs.JSON;
 /**
  * DeliverySendRequest
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-18T17:47:06.104282446Z[Etc/UTC]", comments = "Generator version: 7.7.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-19T08:05:17.568953823Z[Etc/UTC]", comments = "Generator version: 7.7.0")
 public class DeliverySendRequest {
   public static final String SERIALIZED_NAME_TO = "to";
   @SerializedName(SERIALIZED_NAME_TO)
@@ -95,7 +95,7 @@ public class DeliverySendRequest {
   }
 
   /**
-   * Recipient email addresses. Not taken from the customer record, so pass the customer&#39;s email here.
+   * Recipient email addresses. Not taken from the customer record, so pass the customer&#39;s email here. &#x60;to&#x60;, &#x60;cc&#x60; and &#x60;bcc&#x60; together hold at most 10 addresses.
    * @return to
    */
   @javax.annotation.Nonnull

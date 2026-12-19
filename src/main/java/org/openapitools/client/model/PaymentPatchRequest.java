@@ -51,7 +51,7 @@ import com.invoicepdfs.JSON;
 /**
  * PaymentPatchRequest
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-18T17:47:06.104282446Z[Etc/UTC]", comments = "Generator version: 7.7.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-19T08:05:17.568953823Z[Etc/UTC]", comments = "Generator version: 7.7.0")
 public class PaymentPatchRequest {
   public static final String SERIALIZED_NAME_AMOUNT = "amount";
   @SerializedName(SERIALIZED_NAME_AMOUNT)
