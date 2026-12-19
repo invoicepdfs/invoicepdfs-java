@@ -52,7 +52,7 @@ import com.invoicepdfs.JSON;
 /**
  * BatchItemInput
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-19T18:40:00.629374789Z[Etc/UTC]", comments = "Generator version: 7.7.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-19T21:45:29.446520186Z[Etc/UTC]", comments = "Generator version: 7.7.0")
 public class BatchItemInput {
   public static final String SERIALIZED_NAME_EXTERNAL_ID = "external_id";
   @SerializedName(SERIALIZED_NAME_EXTERNAL_ID)
@@ -171,7 +171,7 @@ public class BatchItemInput {
   }
 
   /**
-   * Document data payload
+   * The whole document inline, the same object &#x60;data&#x60; is when rendering one document: &#x60;invoice_number&#x60;, &#x60;issue_date&#x60;, &#x60;currency&#x60;, the &#x60;seller&#x60; and &#x60;buyer&#x60;, and &#x60;line_items&#x60;. Checked when the batch is submitted; an invalid item refuses the whole batch with 422.
    * @return data
    */
   @javax.annotation.Nonnull

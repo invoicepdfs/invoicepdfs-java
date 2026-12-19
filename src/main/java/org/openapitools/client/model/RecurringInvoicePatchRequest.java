@@ -52,7 +52,7 @@ import com.invoicepdfs.JSON;
 /**
  * RecurringInvoicePatchRequest
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-19T18:40:00.629374789Z[Etc/UTC]", comments = "Generator version: 7.7.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-19T21:45:29.446520186Z[Etc/UTC]", comments = "Generator version: 7.7.0")
 public class RecurringInvoicePatchRequest {
   public static final String SERIALIZED_NAME_FREQUENCY = "frequency";
   @SerializedName(SERIALIZED_NAME_FREQUENCY)
@@ -91,7 +91,7 @@ public class RecurringInvoicePatchRequest {
   }
 
   /**
-   * How often an invoice is issued: &#x60;daily&#x60;, &#x60;weekly&#x60;, &#x60;monthly&#x60;, &#x60;quarterly&#x60; or &#x60;yearly&#x60;. The occurrence already scheduled is not moved; the new rhythm counts from it.
+   * How often an invoice is issued: &#x60;daily&#x60;, &#x60;weekly&#x60;, &#x60;monthly&#x60;, &#x60;quarterly&#x60; or &#x60;yearly&#x60;. Changing it moves &#x60;next_occurrence_date&#x60; to the next date on the new rhythm, counted from the last invoice issued and never before today. A schedule that has issued nothing keeps its start date.
    * @return frequency
    */
   @javax.annotation.Nullable
@@ -110,7 +110,7 @@ public class RecurringInvoicePatchRequest {
   }
 
   /**
-   * Issue every N periods of the frequency: 2 with &#x60;monthly&#x60; is every other month. Counts from the occurrence already scheduled, which is not moved.
+   * Issue every N periods of the frequency: 2 with &#x60;monthly&#x60; is every other month. Changing it moves &#x60;next_occurrence_date&#x60; as a new &#x60;frequency&#x60; does.
    * minimum: 1
    * @return interval
    */

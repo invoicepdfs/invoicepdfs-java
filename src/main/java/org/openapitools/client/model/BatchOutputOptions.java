@@ -49,7 +49,7 @@ import com.invoicepdfs.JSON;
 /**
  * BatchOutputOptions
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-19T18:40:00.629374789Z[Etc/UTC]", comments = "Generator version: 7.7.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-19T21:45:29.446520186Z[Etc/UTC]", comments = "Generator version: 7.7.0")
 public class BatchOutputOptions {
   /**
    * Gets or Sets format
@@ -191,7 +191,7 @@ public class BatchOutputOptions {
   }
 
   /**
-   * Get combine
+   * Must be false: combining the PDFs into one file is not supported, and true is refused with 422. Each item is its own PDF in the batch&#39;s ZIP.
    * @return combine
    */
   @javax.annotation.Nullable

@@ -50,7 +50,7 @@ import com.invoicepdfs.JSON;
 /**
  * InvoiceAttachmentCreateRequest
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-19T18:40:00.629374789Z[Etc/UTC]", comments = "Generator version: 7.7.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-19T21:45:29.446520186Z[Etc/UTC]", comments = "Generator version: 7.7.0")
 public class InvoiceAttachmentCreateRequest {
   public static final String SERIALIZED_NAME_FILE_ID = "file_id";
   @SerializedName(SERIALIZED_NAME_FILE_ID)
@@ -69,7 +69,7 @@ public class InvoiceAttachmentCreateRequest {
   }
 
   /**
-   * The &#x60;id&#x60; of a file already uploaded to this account (starts &#x60;fil_&#x60;). The attachment is a record kept with the document; the file is not added to its PDF or to emails.
+   * The &#x60;id&#x60; of a file already uploaded to this account (starts &#x60;fil_&#x60;). The file is attached to every email the document is sent in, after the PDF, as it is when the email goes out. It is not added to the PDF itself. A document&#39;s attachments may total at most 20 MB, or sending it is refused with 422.
    * @return fileId
    */
   @javax.annotation.Nonnull

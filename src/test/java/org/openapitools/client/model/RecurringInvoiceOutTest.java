@@ -22,6 +22,7 @@ import java.io.IOException;
 import java.time.LocalDate;
 import java.util.Arrays;
 import org.openapitools.client.model.RecurringInvoiceStatus;
+import org.openapitools.jackson.nullable.JsonNullable;
 import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 
@@ -53,6 +54,14 @@ public class RecurringInvoiceOutTest {
     @Test
     public void statusTest() {
         // TODO: test status
+    }
+
+    /**
+     * Test the property 'statusReason'
+     */
+    @Test
+    public void statusReasonTest() {
+        // TODO: test statusReason
     }
 
     /**

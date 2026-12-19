@@ -41,7 +41,7 @@ public class NumberingSequencesApiTest {
     /**
      * Consume Sequence Number
      *
-     * Consume and return the next number, incrementing the counter.  The sequence row is locked while the number is taken, so concurrent calls each get a different number.
+     * Consume and return the next number, incrementing the counter.  The sequence row is locked while the number is taken, so concurrent calls each get a different number. A number a document already holds is skipped, as when a document is numbered automatically, so the number returned is free to use.
      *
      * @throws ApiException if the Api call fails
      */

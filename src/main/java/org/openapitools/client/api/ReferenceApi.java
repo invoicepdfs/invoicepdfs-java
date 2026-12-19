@@ -254,7 +254,7 @@ public class ReferenceApi {
 
     /**
      * List Currencies
-     * The currency codes a document may be issued in.  ISO 4217, with the minor-unit count each one uses — the amounts in this API are integers in the currency&#39;s smallest unit, so that figure is what says where the decimal point goes.
+     * The currency codes a document may be issued in.  ISO 4217, with each code&#39;s minor-unit count. Amounts in this API are decimal strings in the major unit (&#x60;\&quot;150.00\&quot;&#x60;), and totals are calculated to two decimal places whatever the currency, so the count is reference only.
      * @return CurrenciesListResponse
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -270,7 +270,7 @@ public class ReferenceApi {
 
     /**
      * List Currencies
-     * The currency codes a document may be issued in.  ISO 4217, with the minor-unit count each one uses — the amounts in this API are integers in the currency&#39;s smallest unit, so that figure is what says where the decimal point goes.
+     * The currency codes a document may be issued in.  ISO 4217, with each code&#39;s minor-unit count. Amounts in this API are decimal strings in the major unit (&#x60;\&quot;150.00\&quot;&#x60;), and totals are calculated to two decimal places whatever the currency, so the count is reference only.
      * @return ApiResponse&lt;CurrenciesListResponse&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -287,7 +287,7 @@ public class ReferenceApi {
 
     /**
      * List Currencies (asynchronously)
-     * The currency codes a document may be issued in.  ISO 4217, with the minor-unit count each one uses — the amounts in this API are integers in the currency&#39;s smallest unit, so that figure is what says where the decimal point goes.
+     * The currency codes a document may be issued in.  ISO 4217, with each code&#39;s minor-unit count. Amounts in this API are decimal strings in the major unit (&#x60;\&quot;150.00\&quot;&#x60;), and totals are calculated to two decimal places whatever the currency, so the count is reference only.
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object

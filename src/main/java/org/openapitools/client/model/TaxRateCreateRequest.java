@@ -51,7 +51,7 @@ import com.invoicepdfs.JSON;
 /**
  * TaxRateCreateRequest
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-19T18:40:00.629374789Z[Etc/UTC]", comments = "Generator version: 7.7.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-19T21:45:29.446520186Z[Etc/UTC]", comments = "Generator version: 7.7.0")
 public class TaxRateCreateRequest {
   public static final String SERIALIZED_NAME_NAME = "name";
   @SerializedName(SERIALIZED_NAME_NAME)
@@ -101,7 +101,7 @@ public class TaxRateCreateRequest {
   }
 
   /**
-   * The rate as a percent in a decimal string: &#x60;20&#x60; is 20% and &#x60;8.375&#x60; is 8.375%, never &#x60;0.2&#x60;. A line that states its own rate uses that instead.
+   * The rate as a percent in a decimal string: &#x60;20&#x60; is 20% and &#x60;8.375&#x60; is 8.375%, never &#x60;0.2&#x60;. Must be a finite number, zero or more, or it is refused with 422 here, by the same rule a document&#39;s calculation applies. A line that states its own rate uses that instead.
    * @return rate
    */
   @javax.annotation.Nonnull

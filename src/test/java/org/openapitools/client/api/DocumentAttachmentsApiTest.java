@@ -38,7 +38,7 @@ public class DocumentAttachmentsApiTest {
     /**
      * Create Document Attachment
      *
-     * Attach an already-uploaded file to a document.  Takes the &#x60;file_id&#x60; from &#x60;upload_file&#x60; rather than the bytes, so one upload can be attached to several documents.
+     * Attach an already-uploaded file to a document.  Takes the &#x60;file_id&#x60; from &#x60;upload_file&#x60; rather than the bytes, so one upload can be attached to several documents. The file goes out with every email the document is sent in (&#x60;send_document&#x60;, &#x60;issue_document&#x60;), after its PDF; it is not merged into the PDF. Up to 20 MB of attachments per document can be emailed.
      *
      * @throws ApiException if the Api call fails
      */

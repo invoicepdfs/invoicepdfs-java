@@ -23,6 +23,7 @@ import java.io.IOException;
 import java.time.LocalDate;
 import java.util.Arrays;
 import org.openapitools.client.model.RecurringInvoiceStatus;
+import org.openapitools.jackson.nullable.JsonNullable;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
@@ -51,7 +52,7 @@ import com.invoicepdfs.JSON;
 /**
  * RecurringInvoiceOut
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-19T18:40:00.629374789Z[Etc/UTC]", comments = "Generator version: 7.7.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-19T21:45:29.446520186Z[Etc/UTC]", comments = "Generator version: 7.7.0")
 public class RecurringInvoiceOut {
   public static final String SERIALIZED_NAME_ID = "id";
   @SerializedName(SERIALIZED_NAME_ID)
@@ -60,6 +61,10 @@ public class RecurringInvoiceOut {
   public static final String SERIALIZED_NAME_STATUS = "status";
   @SerializedName(SERIALIZED_NAME_STATUS)
   private RecurringInvoiceStatus status;
+
+  public static final String SERIALIZED_NAME_STATUS_REASON = "status_reason";
+  @SerializedName(SERIALIZED_NAME_STATUS_REASON)
+  private String statusReason;
 
   public static final String SERIALIZED_NAME_BUSINESS_PROFILE_ID = "business_profile_id";
   @SerializedName(SERIALIZED_NAME_BUSINESS_PROFILE_ID)
@@ -147,6 +152,25 @@ public class RecurringInvoiceOut {
 
   public void setStatus(RecurringInvoiceStatus status) {
     this.status = status;
+  }
+
+
+  public RecurringInvoiceOut statusReason(String statusReason) {
+    this.statusReason = statusReason;
+    return this;
+  }
+
+  /**
+   * Get statusReason
+   * @return statusReason
+   */
+  @javax.annotation.Nullable
+  public String getStatusReason() {
+    return statusReason;
+  }
+
+  public void setStatusReason(String statusReason) {
+    this.statusReason = statusReason;
   }
 
 
@@ -390,6 +414,7 @@ public class RecurringInvoiceOut {
     RecurringInvoiceOut recurringInvoiceOut = (RecurringInvoiceOut) o;
     return Objects.equals(this.id, recurringInvoiceOut.id) &&
         Objects.equals(this.status, recurringInvoiceOut.status) &&
+        Objects.equals(this.statusReason, recurringInvoiceOut.statusReason) &&
         Objects.equals(this.businessProfileId, recurringInvoiceOut.businessProfileId) &&
         Objects.equals(this.customerId, recurringInvoiceOut.customerId) &&
         Objects.equals(this.frequency, recurringInvoiceOut.frequency) &&
@@ -404,9 +429,20 @@ public class RecurringInvoiceOut {
         Objects.equals(this.updatedAt, recurringInvoiceOut.updatedAt);
   }
 
+  private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
+    return a == b || (a != null && b != null && a.isPresent() && b.isPresent() && Objects.deepEquals(a.get(), b.get()));
+  }
+
   @Override
   public int hashCode() {
-    return Objects.hash(id, status, businessProfileId, customerId, frequency, interval, nextOccurrenceDate, endDate, occurrencesCreated, maxOccurrences, numberingSequenceId, autoFinalize, createdAt, updatedAt);
+    return Objects.hash(id, status, statusReason, businessProfileId, customerId, frequency, interval, nextOccurrenceDate, endDate, occurrencesCreated, maxOccurrences, numberingSequenceId, autoFinalize, createdAt, updatedAt);
+  }
+
+  private static <T> int hashCodeNullable(JsonNullable<T> a) {
+    if (a == null) {
+      return 1;
+    }
+    return a.isPresent() ? Arrays.deepHashCode(new Object[]{a.get()}) : 31;
   }
 
   @Override
@@ -415,6 +451,7 @@ public class RecurringInvoiceOut {
     sb.append("class RecurringInvoiceOut {\n");
     sb.append("    id: ").append(toIndentedString(id)).append("\n");
     sb.append("    status: ").append(toIndentedString(status)).append("\n");
+    sb.append("    statusReason: ").append(toIndentedString(statusReason)).append("\n");
     sb.append("    businessProfileId: ").append(toIndentedString(businessProfileId)).append("\n");
     sb.append("    customerId: ").append(toIndentedString(customerId)).append("\n");
     sb.append("    frequency: ").append(toIndentedString(frequency)).append("\n");
@@ -451,6 +488,7 @@ public class RecurringInvoiceOut {
     openapiFields = new HashSet<String>();
     openapiFields.add("id");
     openapiFields.add("status");
+    openapiFields.add("status_reason");
     openapiFields.add("business_profile_id");
     openapiFields.add("customer_id");
     openapiFields.add("frequency");
@@ -515,6 +553,9 @@ public class RecurringInvoiceOut {
       }
       // validate the required field `status`
       RecurringInvoiceStatus.validateJsonElement(jsonObj.get("status"));
+      if ((jsonObj.get("status_reason") != null && !jsonObj.get("status_reason").isJsonNull()) && !jsonObj.get("status_reason").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format("Expected the field `status_reason` to be a primitive type in the JSON string but got `%s`", jsonObj.get("status_reason").toString()));
+      }
       if (!jsonObj.get("business_profile_id").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format("Expected the field `business_profile_id` to be a primitive type in the JSON string but got `%s`", jsonObj.get("business_profile_id").toString()));
       }

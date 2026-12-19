@@ -52,7 +52,7 @@ import com.invoicepdfs.JSON;
 /**
  * DeliverySendRequest
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-19T18:40:00.629374789Z[Etc/UTC]", comments = "Generator version: 7.7.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-19T21:45:29.446520186Z[Etc/UTC]", comments = "Generator version: 7.7.0")
 public class DeliverySendRequest {
   public static final String SERIALIZED_NAME_TO = "to";
   @SerializedName(SERIALIZED_NAME_TO)
@@ -206,7 +206,7 @@ public class DeliverySendRequest {
   }
 
   /**
-   * Attach the document&#39;s most recent render as a PDF. True needs a render to exist already; false sends the email without one.
+   * Attach the document&#39;s final PDF: the newest render since it was finalized, or one made now. false sends the email without it. Files attached to the document go with the email either way.
    * @return attachPdf
    */
   @javax.annotation.Nullable

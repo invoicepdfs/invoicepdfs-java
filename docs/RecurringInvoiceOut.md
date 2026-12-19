@@ -9,6 +9,7 @@
 |------------ | ------------- | ------------- | -------------|
 |**id** | **String** |  |  |
 |**status** | **RecurringInvoiceStatus** |  |  |
+|**statusReason** | **String** |  |  [optional] |
 |**businessProfileId** | **String** |  |  |
 |**customerId** | **String** |  |  |
 |**frequency** | **String** |  |  |
