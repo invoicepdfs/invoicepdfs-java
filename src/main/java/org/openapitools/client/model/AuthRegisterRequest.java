@@ -50,7 +50,7 @@ import com.invoicepdfs.JSON;
 /**
  * AuthRegisterRequest
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-19T15:40:34.045451727Z[Etc/UTC]", comments = "Generator version: 7.7.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-19T17:50:11.101168337Z[Etc/UTC]", comments = "Generator version: 7.7.0")
 public class AuthRegisterRequest {
   public static final String SERIALIZED_NAME_ID_TOKEN = "id_token";
   @SerializedName(SERIALIZED_NAME_ID_TOKEN)
