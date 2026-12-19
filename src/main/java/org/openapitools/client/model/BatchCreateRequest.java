@@ -54,10 +54,10 @@ import com.invoicepdfs.JSON;
 /**
  * BatchCreateRequest
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-19T18:03:07.114878167Z[Etc/UTC]", comments = "Generator version: 7.7.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-19T18:28:29.744098244Z[Etc/UTC]", comments = "Generator version: 7.7.0")
 public class BatchCreateRequest {
   /**
-   * Gets or Sets operation
+   * What to do with each item: &#x60;render&#x60;, the only value, makes one PDF per item.
    */
   @JsonAdapter(OperationEnum.Adapter.class)
   public enum OperationEnum {
@@ -135,7 +135,7 @@ public class BatchCreateRequest {
   }
 
   /**
-   * Get operation
+   * What to do with each item: &#x60;render&#x60;, the only value, makes one PDF per item.
    * @return operation
    */
   @javax.annotation.Nullable
@@ -162,7 +162,7 @@ public class BatchCreateRequest {
   }
 
   /**
-   * Get items
+   * The documents to render, 1 to 500. Each one that renders becomes one PDF in the batch&#39;s ZIP, named after its &#x60;external_id&#x60;, or its item id when it has none.
    * @return items
    */
   @javax.annotation.Nonnull
@@ -181,7 +181,7 @@ public class BatchCreateRequest {
   }
 
   /**
-   * Get templateId
+   * The template every item renders with: a built-in id such as &#x60;tpl_modern&#x60; (the default) or one of your &#x60;ctpl_&#x60; templates. An unknown id refuses the whole batch.
    * @return templateId
    */
   @javax.annotation.Nullable

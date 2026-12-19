@@ -50,7 +50,7 @@ import com.invoicepdfs.JSON;
 /**
  * InvoiceAttachmentCreateRequest
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-19T18:03:07.114878167Z[Etc/UTC]", comments = "Generator version: 7.7.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-19T18:28:29.744098244Z[Etc/UTC]", comments = "Generator version: 7.7.0")
 public class InvoiceAttachmentCreateRequest {
   public static final String SERIALIZED_NAME_FILE_ID = "file_id";
   @SerializedName(SERIALIZED_NAME_FILE_ID)
@@ -69,7 +69,7 @@ public class InvoiceAttachmentCreateRequest {
   }
 
   /**
-   * Get fileId
+   * The &#x60;id&#x60; of a file already uploaded to this account (starts &#x60;fil_&#x60;). The attachment is a record kept with the document; the file is not added to its PDF or to emails.
    * @return fileId
    */
   @javax.annotation.Nonnull

@@ -49,7 +49,7 @@ import com.invoicepdfs.JSON;
 /**
  * NumberingSequencePatchRequest
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-19T18:03:07.114878167Z[Etc/UTC]", comments = "Generator version: 7.7.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-19T18:28:29.744098244Z[Etc/UTC]", comments = "Generator version: 7.7.0")
 public class NumberingSequencePatchRequest {
   public static final String SERIALIZED_NAME_NAME = "name";
   @SerializedName(SERIALIZED_NAME_NAME)
@@ -72,7 +72,7 @@ public class NumberingSequencePatchRequest {
   private Integer nextNumber;
 
   /**
-   * Gets or Sets reset
+   * When the counter restarts at 1: &#x60;never&#x60;, &#x60;yearly&#x60; at the first number of each UTC calendar year, or &#x60;monthly&#x60; at the first number of each UTC month.
    */
   @JsonAdapter(ResetEnum.Adapter.class)
   public enum ResetEnum {
@@ -138,7 +138,7 @@ public class NumberingSequencePatchRequest {
   }
 
   /**
-   * Get name
+   * A label for the sequence, shown when sequences are listed; it is not part of the numbers.
    * @return name
    */
   @javax.annotation.Nullable
@@ -157,7 +157,7 @@ public class NumberingSequencePatchRequest {
   }
 
   /**
-   * Get prefix
+   * Text at the start of every number, before the date part and counter, such as &#x60;INV-&#x60;.
    * @return prefix
    */
   @javax.annotation.Nullable
@@ -176,7 +176,7 @@ public class NumberingSequencePatchRequest {
   }
 
   /**
-   * Get datePattern
+   * Text between the prefix and the counter, in which &#x60;{YYYY}&#x60;, &#x60;{YY}&#x60; and &#x60;{MM}&#x60; (braces optional) become the UTC year or month the number is issued in; empty for no date part.
    * @return datePattern
    */
   @javax.annotation.Nullable
@@ -195,7 +195,7 @@ public class NumberingSequencePatchRequest {
   }
 
   /**
-   * Get padding
+   * The counter&#39;s minimum number of digits, padded with leading zeros: 5 prints 13 as &#x60;00013&#x60;.
    * minimum: 1
    * maximum: 10
    * @return padding
@@ -216,7 +216,7 @@ public class NumberingSequencePatchRequest {
   }
 
   /**
-   * Get nextNumber
+   * The counter the next number uses; moving it backwards can reissue a number already used. A &#x60;yearly&#x60; or &#x60;monthly&#x60; sequence that has not yet issued a number in the current period still restarts at 1 when it does.
    * minimum: 1
    * @return nextNumber
    */
@@ -236,7 +236,7 @@ public class NumberingSequencePatchRequest {
   }
 
   /**
-   * Get reset
+   * When the counter restarts at 1: &#x60;never&#x60;, &#x60;yearly&#x60; at the first number of each UTC calendar year, or &#x60;monthly&#x60; at the first number of each UTC month.
    * @return reset
    */
   @javax.annotation.Nullable

@@ -52,7 +52,7 @@ import com.invoicepdfs.JSON;
 /**
  * RecurringInvoicePatchRequest
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-19T18:03:07.114878167Z[Etc/UTC]", comments = "Generator version: 7.7.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-19T18:28:29.744098244Z[Etc/UTC]", comments = "Generator version: 7.7.0")
 public class RecurringInvoicePatchRequest {
   public static final String SERIALIZED_NAME_FREQUENCY = "frequency";
   @SerializedName(SERIALIZED_NAME_FREQUENCY)
@@ -91,7 +91,7 @@ public class RecurringInvoicePatchRequest {
   }
 
   /**
-   * Get frequency
+   * How often an invoice is issued: &#x60;daily&#x60;, &#x60;weekly&#x60;, &#x60;monthly&#x60;, &#x60;quarterly&#x60; or &#x60;yearly&#x60;. The occurrence already scheduled is not moved; the new rhythm counts from it.
    * @return frequency
    */
   @javax.annotation.Nullable
@@ -110,7 +110,7 @@ public class RecurringInvoicePatchRequest {
   }
 
   /**
-   * Get interval
+   * Issue every N periods of the frequency: 2 with &#x60;monthly&#x60; is every other month. Counts from the occurrence already scheduled, which is not moved.
    * minimum: 1
    * @return interval
    */
@@ -188,7 +188,7 @@ public class RecurringInvoicePatchRequest {
   }
 
   /**
-   * Get autoFinalize
+   * true creates each generated invoice as &#x60;finalized&#x60; rather than &#x60;draft&#x60;. Nothing is emailed either way.
    * @return autoFinalize
    */
   @javax.annotation.Nullable

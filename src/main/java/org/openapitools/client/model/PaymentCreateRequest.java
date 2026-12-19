@@ -51,7 +51,7 @@ import com.invoicepdfs.JSON;
 /**
  * PaymentCreateRequest
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-19T18:03:07.114878167Z[Etc/UTC]", comments = "Generator version: 7.7.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-19T18:28:29.744098244Z[Etc/UTC]", comments = "Generator version: 7.7.0")
 public class PaymentCreateRequest {
   public static final String SERIALIZED_NAME_AMOUNT = "amount";
   @SerializedName(SERIALIZED_NAME_AMOUNT)
@@ -82,7 +82,7 @@ public class PaymentCreateRequest {
   }
 
   /**
-   * Get amount
+   * The amount received, as a decimal string in major units such as &#x60;53.10&#x60;. Its currency is always the invoice&#39;s, so none is sent.
    * @return amount
    */
   @javax.annotation.Nonnull
@@ -101,7 +101,7 @@ public class PaymentCreateRequest {
   }
 
   /**
-   * Get paidAt
+   * When the payment was received, as an ISO 8601 date-time. Send it in UTC: a UTC offset is dropped rather than converted.
    * @return paidAt
    */
   @javax.annotation.Nonnull

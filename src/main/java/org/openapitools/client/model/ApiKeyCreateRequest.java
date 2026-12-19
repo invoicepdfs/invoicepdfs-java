@@ -49,7 +49,7 @@ import com.invoicepdfs.JSON;
 /**
  * ApiKeyCreateRequest
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-19T18:03:07.114878167Z[Etc/UTC]", comments = "Generator version: 7.7.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-19T18:28:29.744098244Z[Etc/UTC]", comments = "Generator version: 7.7.0")
 public class ApiKeyCreateRequest {
   public static final String SERIALIZED_NAME_NAME = "name";
   @SerializedName(SERIALIZED_NAME_NAME)
@@ -64,7 +64,7 @@ public class ApiKeyCreateRequest {
   }
 
   /**
-   * Get name
+   * A label to tell keys apart in lists, up to 128 characters; it grants nothing. Defaults to &#x60;default&#x60;.
    * @return name
    */
   @javax.annotation.Nullable

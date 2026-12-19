@@ -51,7 +51,7 @@ import com.invoicepdfs.JSON;
 /**
  * TaxRatePatchRequest
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-19T18:03:07.114878167Z[Etc/UTC]", comments = "Generator version: 7.7.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-19T18:28:29.744098244Z[Etc/UTC]", comments = "Generator version: 7.7.0")
 public class TaxRatePatchRequest {
   public static final String SERIALIZED_NAME_NAME = "name";
   @SerializedName(SERIALIZED_NAME_NAME)
@@ -86,7 +86,7 @@ public class TaxRatePatchRequest {
   }
 
   /**
-   * Get name
+   * The tax name a document line takes from this rate unless the line gives its own, such as &#x60;UK VAT 20%&#x60;.
    * @return name
    */
   @javax.annotation.Nullable
@@ -105,7 +105,7 @@ public class TaxRatePatchRequest {
   }
 
   /**
-   * Get rate
+   * The rate as a percent in a decimal string: &#x60;20&#x60; is 20% and &#x60;8.375&#x60; is 8.375%, never &#x60;0.2&#x60;. A line that states its own rate uses that instead.
    * @return rate
    */
   @javax.annotation.Nullable
@@ -124,7 +124,7 @@ public class TaxRatePatchRequest {
   }
 
   /**
-   * Get inclusive
+   * Whether the rate is already inside the unit price (true) or added on top of it (false). A line that states its own rate decides this itself.
    * @return inclusive
    */
   @javax.annotation.Nullable
@@ -162,7 +162,7 @@ public class TaxRatePatchRequest {
   }
 
   /**
-   * Get isActive
+   * false retires the rate: a document line that references it is then refused with 409. Documents already stored are unaffected.
    * @return isActive
    */
   @javax.annotation.Nullable
