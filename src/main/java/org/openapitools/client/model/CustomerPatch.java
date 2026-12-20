@@ -54,7 +54,7 @@ import com.invoicepdfs.JSON;
 /**
  * CustomerPatch
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-20T00:07:44.802226976Z[Etc/UTC]", comments = "Generator version: 7.7.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-20T02:17:08.025888596Z[Etc/UTC]", comments = "Generator version: 7.7.0")
 public class CustomerPatch {
   public static final String SERIALIZED_NAME_NAME = "name";
   @SerializedName(SERIALIZED_NAME_NAME)
