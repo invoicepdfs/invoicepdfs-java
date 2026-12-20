@@ -53,7 +53,7 @@ import com.invoicepdfs.JSON;
 /**
  * DeliveryOut
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-19T23:52:23.220026318Z[Etc/UTC]", comments = "Generator version: 7.7.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-20T00:07:44.802226976Z[Etc/UTC]", comments = "Generator version: 7.7.0")
 public class DeliveryOut {
   public static final String SERIALIZED_NAME_ID = "id";
   @SerializedName(SERIALIZED_NAME_ID)
@@ -98,6 +98,10 @@ public class DeliveryOut {
   public static final String SERIALIZED_NAME_SENT_AT = "sent_at";
   @SerializedName(SERIALIZED_NAME_SENT_AT)
   private String sentAt;
+
+  public static final String SERIALIZED_NAME_ERROR_MESSAGE = "error_message";
+  @SerializedName(SERIALIZED_NAME_ERROR_MESSAGE)
+  private String errorMessage;
 
   public DeliveryOut() {
   }
@@ -335,6 +339,25 @@ public class DeliveryOut {
   }
 
 
+  public DeliveryOut errorMessage(String errorMessage) {
+    this.errorMessage = errorMessage;
+    return this;
+  }
+
+  /**
+   * Get errorMessage
+   * @return errorMessage
+   */
+  @javax.annotation.Nullable
+  public String getErrorMessage() {
+    return errorMessage;
+  }
+
+  public void setErrorMessage(String errorMessage) {
+    this.errorMessage = errorMessage;
+  }
+
+
 
   @Override
   public boolean equals(Object o) {
@@ -355,7 +378,8 @@ public class DeliveryOut {
         Objects.equals(this.attachPdf, deliveryOut.attachPdf) &&
         Objects.equals(this.status, deliveryOut.status) &&
         Objects.equals(this.createdAt, deliveryOut.createdAt) &&
-        Objects.equals(this.sentAt, deliveryOut.sentAt);
+        Objects.equals(this.sentAt, deliveryOut.sentAt) &&
+        Objects.equals(this.errorMessage, deliveryOut.errorMessage);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -364,7 +388,7 @@ public class DeliveryOut {
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, invoiceId, to, cc, bcc, subject, message, attachPdf, status, createdAt, sentAt);
+    return Objects.hash(id, invoiceId, to, cc, bcc, subject, message, attachPdf, status, createdAt, sentAt, errorMessage);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -389,6 +413,7 @@ public class DeliveryOut {
     sb.append("    status: ").append(toIndentedString(status)).append("\n");
     sb.append("    createdAt: ").append(toIndentedString(createdAt)).append("\n");
     sb.append("    sentAt: ").append(toIndentedString(sentAt)).append("\n");
+    sb.append("    errorMessage: ").append(toIndentedString(errorMessage)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -422,6 +447,7 @@ public class DeliveryOut {
     openapiFields.add("status");
     openapiFields.add("created_at");
     openapiFields.add("sent_at");
+    openapiFields.add("error_message");
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>();
@@ -501,6 +527,9 @@ public class DeliveryOut {
       }
       if ((jsonObj.get("sent_at") != null && !jsonObj.get("sent_at").isJsonNull()) && !jsonObj.get("sent_at").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format("Expected the field `sent_at` to be a primitive type in the JSON string but got `%s`", jsonObj.get("sent_at").toString()));
+      }
+      if ((jsonObj.get("error_message") != null && !jsonObj.get("error_message").isJsonNull()) && !jsonObj.get("error_message").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format("Expected the field `error_message` to be a primitive type in the JSON string but got `%s`", jsonObj.get("error_message").toString()));
       }
   }
 

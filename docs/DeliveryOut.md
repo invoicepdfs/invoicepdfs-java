@@ -18,6 +18,7 @@
 |**status** | **DeliveryStatus** |  |  |
 |**createdAt** | **String** |  |  |
 |**sentAt** | **String** |  |  [optional] |
+|**errorMessage** | **String** |  |  [optional] |
 
 
 

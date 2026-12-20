@@ -129,4 +129,12 @@ public class DeliveryOutTest {
         // TODO: test sentAt
     }
 
+    /**
+     * Test the property 'errorMessage'
+     */
+    @Test
+    public void errorMessageTest() {
+        // TODO: test errorMessage
+    }
+
 }

@@ -29,6 +29,7 @@
 | Name | Value |
 |---- | -----|
 | DONE | &quot;done&quot; |
+| PENDING | &quot;pending&quot; |
 | SKIPPED | &quot;skipped&quot; |
 
 
