@@ -52,7 +52,7 @@ import com.invoicepdfs.JSON;
 /**
  * Who an email goes to and what it says. &#x60;send_document&#x60; and &#x60;issue_document&#x60; both take it, so both are held to the same limits.
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-20T02:17:08.025888596Z[Etc/UTC]", comments = "Generator version: 7.7.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-21T01:59:51.700234569Z[Etc/UTC]", comments = "Generator version: 7.7.0")
 public class DeliveryEmail {
   public static final String SERIALIZED_NAME_TO = "to";
   @SerializedName(SERIALIZED_NAME_TO)
