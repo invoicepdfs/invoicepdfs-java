@@ -50,7 +50,7 @@ import com.invoicepdfs.JSON;
 /**
  * BatchResponse
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-21T03:10:54.918580410Z[Etc/UTC]", comments = "Generator version: 7.7.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-21T05:05:16.017944602Z[Etc/UTC]", comments = "Generator version: 7.7.0")
 public class BatchResponse {
   public static final String SERIALIZED_NAME_DATA = "data";
   @SerializedName(SERIALIZED_NAME_DATA)
