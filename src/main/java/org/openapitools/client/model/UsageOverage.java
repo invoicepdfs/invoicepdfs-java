@@ -50,7 +50,7 @@ import com.invoicepdfs.JSON;
 /**
  * Renders past the quota this period, and what they cost.
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-21T05:05:16.017944602Z[Etc/UTC]", comments = "Generator version: 7.7.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-21T20:12:51.577156129Z[Etc/UTC]", comments = "Generator version: 7.7.0")
 public class UsageOverage {
   public static final String SERIALIZED_NAME_ENABLED = "enabled";
   @SerializedName(SERIALIZED_NAME_ENABLED)
