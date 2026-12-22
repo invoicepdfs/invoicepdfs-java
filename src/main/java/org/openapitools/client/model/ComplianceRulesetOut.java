@@ -50,7 +50,7 @@ import com.invoicepdfs.JSON;
 /**
  * One ruleset the document was held to, and whether it actually ran.
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-21T20:12:51.577156129Z[Etc/UTC]", comments = "Generator version: 7.7.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-22T01:04:36.576037640Z[Etc/UTC]", comments = "Generator version: 7.7.0")
 public class ComplianceRulesetOut {
   public static final String SERIALIZED_NAME_ID = "id";
   @SerializedName(SERIALIZED_NAME_ID)
