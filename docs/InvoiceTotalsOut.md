@@ -16,6 +16,9 @@
 |**total** | [**MoneyOut**](MoneyOut.md) |  |  |
 |**recomputedTotal** | [**MoneyOut**](MoneyOut.md) |  |  [optional] |
 |**totalsDrift** | [**MoneyOut**](MoneyOut.md) |  |  [optional] |
+|**printedDiscountTotal** | [**MoneyOut**](MoneyOut.md) |  |  [optional] |
+|**exclusiveTaxTotal** | [**MoneyOut**](MoneyOut.md) |  |  [optional] |
+|**inclusiveTaxTotal** | [**MoneyOut**](MoneyOut.md) |  |  [optional] |
 
 
 

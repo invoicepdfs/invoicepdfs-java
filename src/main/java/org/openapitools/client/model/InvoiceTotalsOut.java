@@ -51,7 +51,7 @@ import com.invoicepdfs.JSON;
 /**
  * InvoiceTotalsOut
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-22T01:04:36.576037640Z[Etc/UTC]", comments = "Generator version: 7.7.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-22T19:07:43.267902507Z[Etc/UTC]", comments = "Generator version: 7.7.0")
 public class InvoiceTotalsOut {
   public static final String SERIALIZED_NAME_GROSS_SUBTOTAL = "gross_subtotal";
   @SerializedName(SERIALIZED_NAME_GROSS_SUBTOTAL)
@@ -88,6 +88,18 @@ public class InvoiceTotalsOut {
   public static final String SERIALIZED_NAME_TOTALS_DRIFT = "totals_drift";
   @SerializedName(SERIALIZED_NAME_TOTALS_DRIFT)
   private MoneyOut totalsDrift;
+
+  public static final String SERIALIZED_NAME_PRINTED_DISCOUNT_TOTAL = "printed_discount_total";
+  @SerializedName(SERIALIZED_NAME_PRINTED_DISCOUNT_TOTAL)
+  private MoneyOut printedDiscountTotal;
+
+  public static final String SERIALIZED_NAME_EXCLUSIVE_TAX_TOTAL = "exclusive_tax_total";
+  @SerializedName(SERIALIZED_NAME_EXCLUSIVE_TAX_TOTAL)
+  private MoneyOut exclusiveTaxTotal;
+
+  public static final String SERIALIZED_NAME_INCLUSIVE_TAX_TOTAL = "inclusive_tax_total";
+  @SerializedName(SERIALIZED_NAME_INCLUSIVE_TAX_TOTAL)
+  private MoneyOut inclusiveTaxTotal;
 
   public InvoiceTotalsOut() {
   }
@@ -263,6 +275,63 @@ public class InvoiceTotalsOut {
   }
 
 
+  public InvoiceTotalsOut printedDiscountTotal(MoneyOut printedDiscountTotal) {
+    this.printedDiscountTotal = printedDiscountTotal;
+    return this;
+  }
+
+  /**
+   * Get printedDiscountTotal
+   * @return printedDiscountTotal
+   */
+  @javax.annotation.Nullable
+  public MoneyOut getPrintedDiscountTotal() {
+    return printedDiscountTotal;
+  }
+
+  public void setPrintedDiscountTotal(MoneyOut printedDiscountTotal) {
+    this.printedDiscountTotal = printedDiscountTotal;
+  }
+
+
+  public InvoiceTotalsOut exclusiveTaxTotal(MoneyOut exclusiveTaxTotal) {
+    this.exclusiveTaxTotal = exclusiveTaxTotal;
+    return this;
+  }
+
+  /**
+   * Get exclusiveTaxTotal
+   * @return exclusiveTaxTotal
+   */
+  @javax.annotation.Nullable
+  public MoneyOut getExclusiveTaxTotal() {
+    return exclusiveTaxTotal;
+  }
+
+  public void setExclusiveTaxTotal(MoneyOut exclusiveTaxTotal) {
+    this.exclusiveTaxTotal = exclusiveTaxTotal;
+  }
+
+
+  public InvoiceTotalsOut inclusiveTaxTotal(MoneyOut inclusiveTaxTotal) {
+    this.inclusiveTaxTotal = inclusiveTaxTotal;
+    return this;
+  }
+
+  /**
+   * Get inclusiveTaxTotal
+   * @return inclusiveTaxTotal
+   */
+  @javax.annotation.Nullable
+  public MoneyOut getInclusiveTaxTotal() {
+    return inclusiveTaxTotal;
+  }
+
+  public void setInclusiveTaxTotal(MoneyOut inclusiveTaxTotal) {
+    this.inclusiveTaxTotal = inclusiveTaxTotal;
+  }
+
+
 
   @Override
   public boolean equals(Object o) {
@@ -281,7 +350,10 @@ public class InvoiceTotalsOut {
         Objects.equals(this.shippingTotal, invoiceTotalsOut.shippingTotal) &&
         Objects.equals(this.total, invoiceTotalsOut.total) &&
         Objects.equals(this.recomputedTotal, invoiceTotalsOut.recomputedTotal) &&
-        Objects.equals(this.totalsDrift, invoiceTotalsOut.totalsDrift);
+        Objects.equals(this.totalsDrift, invoiceTotalsOut.totalsDrift) &&
+        Objects.equals(this.printedDiscountTotal, invoiceTotalsOut.printedDiscountTotal) &&
+        Objects.equals(this.exclusiveTaxTotal, invoiceTotalsOut.exclusiveTaxTotal) &&
+        Objects.equals(this.inclusiveTaxTotal, invoiceTotalsOut.inclusiveTaxTotal);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -290,7 +362,7 @@ public class InvoiceTotalsOut {
 
   @Override
   public int hashCode() {
-    return Objects.hash(grossSubtotal, subtotal, discountTotal, documentDiscountTotal, taxTotal, shippingTotal, total, recomputedTotal, totalsDrift);
+    return Objects.hash(grossSubtotal, subtotal, discountTotal, documentDiscountTotal, taxTotal, shippingTotal, total, recomputedTotal, totalsDrift, printedDiscountTotal, exclusiveTaxTotal, inclusiveTaxTotal);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -313,6 +385,9 @@ public class InvoiceTotalsOut {
     sb.append("    total: ").append(toIndentedString(total)).append("\n");
     sb.append("    recomputedTotal: ").append(toIndentedString(recomputedTotal)).append("\n");
     sb.append("    totalsDrift: ").append(toIndentedString(totalsDrift)).append("\n");
+    sb.append("    printedDiscountTotal: ").append(toIndentedString(printedDiscountTotal)).append("\n");
+    sb.append("    exclusiveTaxTotal: ").append(toIndentedString(exclusiveTaxTotal)).append("\n");
+    sb.append("    inclusiveTaxTotal: ").append(toIndentedString(inclusiveTaxTotal)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -344,6 +419,9 @@ public class InvoiceTotalsOut {
     openapiFields.add("total");
     openapiFields.add("recomputed_total");
     openapiFields.add("totals_drift");
+    openapiFields.add("printed_discount_total");
+    openapiFields.add("exclusive_tax_total");
+    openapiFields.add("inclusive_tax_total");
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>();
@@ -407,6 +485,18 @@ public class InvoiceTotalsOut {
       // validate the optional field `totals_drift`
       if (jsonObj.get("totals_drift") != null && !jsonObj.get("totals_drift").isJsonNull()) {
         MoneyOut.validateJsonElement(jsonObj.get("totals_drift"));
+      }
+      // validate the optional field `printed_discount_total`
+      if (jsonObj.get("printed_discount_total") != null && !jsonObj.get("printed_discount_total").isJsonNull()) {
+        MoneyOut.validateJsonElement(jsonObj.get("printed_discount_total"));
+      }
+      // validate the optional field `exclusive_tax_total`
+      if (jsonObj.get("exclusive_tax_total") != null && !jsonObj.get("exclusive_tax_total").isJsonNull()) {
+        MoneyOut.validateJsonElement(jsonObj.get("exclusive_tax_total"));
+      }
+      // validate the optional field `inclusive_tax_total`
+      if (jsonObj.get("inclusive_tax_total") != null && !jsonObj.get("inclusive_tax_total").isJsonNull()) {
+        MoneyOut.validateJsonElement(jsonObj.get("inclusive_tax_total"));
       }
   }
 

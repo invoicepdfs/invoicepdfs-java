@@ -111,4 +111,28 @@ public class InvoiceTotalsOutTest {
         // TODO: test totalsDrift
     }
 
+    /**
+     * Test the property 'printedDiscountTotal'
+     */
+    @Test
+    public void printedDiscountTotalTest() {
+        // TODO: test printedDiscountTotal
+    }
+
+    /**
+     * Test the property 'exclusiveTaxTotal'
+     */
+    @Test
+    public void exclusiveTaxTotalTest() {
+        // TODO: test exclusiveTaxTotal
+    }
+
+    /**
+     * Test the property 'inclusiveTaxTotal'
+     */
+    @Test
+    public void inclusiveTaxTotalTest() {
+        // TODO: test inclusiveTaxTotal
+    }
+
 }

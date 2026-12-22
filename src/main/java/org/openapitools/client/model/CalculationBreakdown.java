@@ -22,6 +22,7 @@ import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
 import java.util.Arrays;
 import org.openapitools.client.model.Money;
+import org.openapitools.jackson.nullable.JsonNullable;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
@@ -50,7 +51,7 @@ import com.invoicepdfs.JSON;
 /**
  * CalculationBreakdown
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-22T01:04:36.576037640Z[Etc/UTC]", comments = "Generator version: 7.7.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-22T19:07:43.267902507Z[Etc/UTC]", comments = "Generator version: 7.7.0")
 public class CalculationBreakdown {
   public static final String SERIALIZED_NAME_SUBTOTAL = "subtotal";
   @SerializedName(SERIALIZED_NAME_SUBTOTAL)
@@ -75,6 +76,22 @@ public class CalculationBreakdown {
   public static final String SERIALIZED_NAME_TOTAL = "total";
   @SerializedName(SERIALIZED_NAME_TOTAL)
   private Money total;
+
+  public static final String SERIALIZED_NAME_GROSS_SUBTOTAL = "gross_subtotal";
+  @SerializedName(SERIALIZED_NAME_GROSS_SUBTOTAL)
+  private Money grossSubtotal;
+
+  public static final String SERIALIZED_NAME_PRINTED_DISCOUNT_TOTAL = "printed_discount_total";
+  @SerializedName(SERIALIZED_NAME_PRINTED_DISCOUNT_TOTAL)
+  private Money printedDiscountTotal;
+
+  public static final String SERIALIZED_NAME_EXCLUSIVE_TAX_TOTAL = "exclusive_tax_total";
+  @SerializedName(SERIALIZED_NAME_EXCLUSIVE_TAX_TOTAL)
+  private Money exclusiveTaxTotal;
+
+  public static final String SERIALIZED_NAME_INCLUSIVE_TAX_TOTAL = "inclusive_tax_total";
+  @SerializedName(SERIALIZED_NAME_INCLUSIVE_TAX_TOTAL)
+  private Money inclusiveTaxTotal;
 
   public CalculationBreakdown() {
   }
@@ -193,6 +210,82 @@ public class CalculationBreakdown {
   }
 
 
+  public CalculationBreakdown grossSubtotal(Money grossSubtotal) {
+    this.grossSubtotal = grossSubtotal;
+    return this;
+  }
+
+  /**
+   * Get grossSubtotal
+   * @return grossSubtotal
+   */
+  @javax.annotation.Nullable
+  public Money getGrossSubtotal() {
+    return grossSubtotal;
+  }
+
+  public void setGrossSubtotal(Money grossSubtotal) {
+    this.grossSubtotal = grossSubtotal;
+  }
+
+
+  public CalculationBreakdown printedDiscountTotal(Money printedDiscountTotal) {
+    this.printedDiscountTotal = printedDiscountTotal;
+    return this;
+  }
+
+  /**
+   * Get printedDiscountTotal
+   * @return printedDiscountTotal
+   */
+  @javax.annotation.Nullable
+  public Money getPrintedDiscountTotal() {
+    return printedDiscountTotal;
+  }
+
+  public void setPrintedDiscountTotal(Money printedDiscountTotal) {
+    this.printedDiscountTotal = printedDiscountTotal;
+  }
+
+
+  public CalculationBreakdown exclusiveTaxTotal(Money exclusiveTaxTotal) {
+    this.exclusiveTaxTotal = exclusiveTaxTotal;
+    return this;
+  }
+
+  /**
+   * Get exclusiveTaxTotal
+   * @return exclusiveTaxTotal
+   */
+  @javax.annotation.Nullable
+  public Money getExclusiveTaxTotal() {
+    return exclusiveTaxTotal;
+  }
+
+  public void setExclusiveTaxTotal(Money exclusiveTaxTotal) {
+    this.exclusiveTaxTotal = exclusiveTaxTotal;
+  }
+
+
+  public CalculationBreakdown inclusiveTaxTotal(Money inclusiveTaxTotal) {
+    this.inclusiveTaxTotal = inclusiveTaxTotal;
+    return this;
+  }
+
+  /**
+   * Get inclusiveTaxTotal
+   * @return inclusiveTaxTotal
+   */
+  @javax.annotation.Nullable
+  public Money getInclusiveTaxTotal() {
+    return inclusiveTaxTotal;
+  }
+
+  public void setInclusiveTaxTotal(Money inclusiveTaxTotal) {
+    this.inclusiveTaxTotal = inclusiveTaxTotal;
+  }
+
+
 
   @Override
   public boolean equals(Object o) {
@@ -208,12 +301,27 @@ public class CalculationBreakdown {
         Objects.equals(this.documentDiscountTotal, calculationBreakdown.documentDiscountTotal) &&
         Objects.equals(this.taxTotal, calculationBreakdown.taxTotal) &&
         Objects.equals(this.shippingTotal, calculationBreakdown.shippingTotal) &&
-        Objects.equals(this.total, calculationBreakdown.total);
+        Objects.equals(this.total, calculationBreakdown.total) &&
+        Objects.equals(this.grossSubtotal, calculationBreakdown.grossSubtotal) &&
+        Objects.equals(this.printedDiscountTotal, calculationBreakdown.printedDiscountTotal) &&
+        Objects.equals(this.exclusiveTaxTotal, calculationBreakdown.exclusiveTaxTotal) &&
+        Objects.equals(this.inclusiveTaxTotal, calculationBreakdown.inclusiveTaxTotal);
+  }
+
+  private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
+    return a == b || (a != null && b != null && a.isPresent() && b.isPresent() && Objects.deepEquals(a.get(), b.get()));
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(subtotal, discountTotal, documentDiscountTotal, taxTotal, shippingTotal, total);
+    return Objects.hash(subtotal, discountTotal, documentDiscountTotal, taxTotal, shippingTotal, total, grossSubtotal, printedDiscountTotal, exclusiveTaxTotal, inclusiveTaxTotal);
+  }
+
+  private static <T> int hashCodeNullable(JsonNullable<T> a) {
+    if (a == null) {
+      return 1;
+    }
+    return a.isPresent() ? Arrays.deepHashCode(new Object[]{a.get()}) : 31;
   }
 
   @Override
@@ -226,6 +334,10 @@ public class CalculationBreakdown {
     sb.append("    taxTotal: ").append(toIndentedString(taxTotal)).append("\n");
     sb.append("    shippingTotal: ").append(toIndentedString(shippingTotal)).append("\n");
     sb.append("    total: ").append(toIndentedString(total)).append("\n");
+    sb.append("    grossSubtotal: ").append(toIndentedString(grossSubtotal)).append("\n");
+    sb.append("    printedDiscountTotal: ").append(toIndentedString(printedDiscountTotal)).append("\n");
+    sb.append("    exclusiveTaxTotal: ").append(toIndentedString(exclusiveTaxTotal)).append("\n");
+    sb.append("    inclusiveTaxTotal: ").append(toIndentedString(inclusiveTaxTotal)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -254,6 +366,10 @@ public class CalculationBreakdown {
     openapiFields.add("tax_total");
     openapiFields.add("shipping_total");
     openapiFields.add("total");
+    openapiFields.add("gross_subtotal");
+    openapiFields.add("printed_discount_total");
+    openapiFields.add("exclusive_tax_total");
+    openapiFields.add("inclusive_tax_total");
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>();
@@ -306,6 +422,22 @@ public class CalculationBreakdown {
       Money.validateJsonElement(jsonObj.get("shipping_total"));
       // validate the required field `total`
       Money.validateJsonElement(jsonObj.get("total"));
+      // validate the optional field `gross_subtotal`
+      if (jsonObj.get("gross_subtotal") != null && !jsonObj.get("gross_subtotal").isJsonNull()) {
+        Money.validateJsonElement(jsonObj.get("gross_subtotal"));
+      }
+      // validate the optional field `printed_discount_total`
+      if (jsonObj.get("printed_discount_total") != null && !jsonObj.get("printed_discount_total").isJsonNull()) {
+        Money.validateJsonElement(jsonObj.get("printed_discount_total"));
+      }
+      // validate the optional field `exclusive_tax_total`
+      if (jsonObj.get("exclusive_tax_total") != null && !jsonObj.get("exclusive_tax_total").isJsonNull()) {
+        Money.validateJsonElement(jsonObj.get("exclusive_tax_total"));
+      }
+      // validate the optional field `inclusive_tax_total`
+      if (jsonObj.get("inclusive_tax_total") != null && !jsonObj.get("inclusive_tax_total").isJsonNull()) {
+        Money.validateJsonElement(jsonObj.get("inclusive_tax_total"));
+      }
   }
 
   public static class CustomTypeAdapterFactory implements TypeAdapterFactory {

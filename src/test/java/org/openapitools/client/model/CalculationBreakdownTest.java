@@ -21,6 +21,7 @@ import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
 import java.util.Arrays;
 import org.openapitools.client.model.Money;
+import org.openapitools.jackson.nullable.JsonNullable;
 import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 
@@ -84,6 +85,38 @@ public class CalculationBreakdownTest {
     @Test
     public void totalTest() {
         // TODO: test total
+    }
+
+    /**
+     * Test the property 'grossSubtotal'
+     */
+    @Test
+    public void grossSubtotalTest() {
+        // TODO: test grossSubtotal
+    }
+
+    /**
+     * Test the property 'printedDiscountTotal'
+     */
+    @Test
+    public void printedDiscountTotalTest() {
+        // TODO: test printedDiscountTotal
+    }
+
+    /**
+     * Test the property 'exclusiveTaxTotal'
+     */
+    @Test
+    public void exclusiveTaxTotalTest() {
+        // TODO: test exclusiveTaxTotal
+    }
+
+    /**
+     * Test the property 'inclusiveTaxTotal'
+     */
+    @Test
+    public void inclusiveTaxTotalTest() {
+        // TODO: test inclusiveTaxTotal
     }
 
 }

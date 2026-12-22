@@ -13,6 +13,10 @@
 |**taxTotal** | [**Money**](Money.md) |  |  |
 |**shippingTotal** | [**Money**](Money.md) |  |  |
 |**total** | [**Money**](Money.md) |  |  |
+|**grossSubtotal** | [**Money**](Money.md) |  |  [optional] |
+|**printedDiscountTotal** | [**Money**](Money.md) |  |  [optional] |
+|**exclusiveTaxTotal** | [**Money**](Money.md) |  |  [optional] |
+|**inclusiveTaxTotal** | [**Money**](Money.md) |  |  [optional] |
 
 
 
