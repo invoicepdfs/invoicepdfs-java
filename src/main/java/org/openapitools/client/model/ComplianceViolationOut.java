@@ -49,7 +49,7 @@ import com.invoicepdfs.JSON;
 /**
  * ComplianceViolationOut
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-23T02:07:09.230837115Z[Etc/UTC]", comments = "Generator version: 7.7.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-23T02:29:16.373955558Z[Etc/UTC]", comments = "Generator version: 7.7.0")
 public class ComplianceViolationOut {
   public static final String SERIALIZED_NAME_RULE = "rule";
   @SerializedName(SERIALIZED_NAME_RULE)
