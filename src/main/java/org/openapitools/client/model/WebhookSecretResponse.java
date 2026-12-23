@@ -50,7 +50,7 @@ import com.invoicepdfs.JSON;
 /**
  * WebhookSecretResponse
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-22T19:07:43.267902507Z[Etc/UTC]", comments = "Generator version: 7.7.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-23T01:59:16.925256657Z[Etc/UTC]", comments = "Generator version: 7.7.0")
 public class WebhookSecretResponse {
   public static final String SERIALIZED_NAME_DATA = "data";
   @SerializedName(SERIALIZED_NAME_DATA)
