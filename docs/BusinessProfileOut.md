@@ -14,7 +14,7 @@
 |**phone** | **String** |  |  [optional] |
 |**website** | **String** |  |  [optional] |
 |**taxId** | **String** |  |  [optional] |
-|**address** | [**PostalAddress**](PostalAddress.md) |  |  [optional] |
+|**address** | [**StoredPostalAddress**](StoredPostalAddress.md) |  |  [optional] |
 |**bankAccount** | [**InvoiceBankAccountInput**](InvoiceBankAccountInput.md) |  |  [optional] |
 |**electronicAddress** | [**ElectronicAddress**](ElectronicAddress.md) |  |  [optional] |
 |**defaultCurrency** | **String** |  |  [optional] |

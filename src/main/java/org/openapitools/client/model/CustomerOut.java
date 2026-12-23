@@ -24,7 +24,7 @@ import java.util.Arrays;
 import java.util.HashMap;
 import java.util.Map;
 import org.openapitools.client.model.ElectronicAddress;
-import org.openapitools.client.model.PostalAddress;
+import org.openapitools.client.model.StoredPostalAddress;
 import org.openapitools.jackson.nullable.JsonNullable;
 
 import com.google.gson.Gson;
@@ -54,7 +54,7 @@ import com.invoicepdfs.JSON;
 /**
  * CustomerOut
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-23T03:32:25.324044745Z[Etc/UTC]", comments = "Generator version: 7.7.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-23T17:40:21.951106775Z[Etc/UTC]", comments = "Generator version: 7.7.0")
 public class CustomerOut {
   public static final String SERIALIZED_NAME_NAME = "name";
   @SerializedName(SERIALIZED_NAME_NAME)
@@ -78,11 +78,11 @@ public class CustomerOut {
 
   public static final String SERIALIZED_NAME_BILLING_ADDRESS = "billing_address";
   @SerializedName(SERIALIZED_NAME_BILLING_ADDRESS)
-  private PostalAddress billingAddress;
+  private StoredPostalAddress billingAddress;
 
   public static final String SERIALIZED_NAME_SHIPPING_ADDRESS = "shipping_address";
   @SerializedName(SERIALIZED_NAME_SHIPPING_ADDRESS)
-  private PostalAddress shippingAddress;
+  private StoredPostalAddress shippingAddress;
 
   public static final String SERIALIZED_NAME_ELECTRONIC_ADDRESS = "electronic_address";
   @SerializedName(SERIALIZED_NAME_ELECTRONIC_ADDRESS)
@@ -202,7 +202,7 @@ public class CustomerOut {
   }
 
 
-  public CustomerOut billingAddress(PostalAddress billingAddress) {
+  public CustomerOut billingAddress(StoredPostalAddress billingAddress) {
     this.billingAddress = billingAddress;
     return this;
   }
@@ -212,16 +212,16 @@ public class CustomerOut {
    * @return billingAddress
    */
   @javax.annotation.Nullable
-  public PostalAddress getBillingAddress() {
+  public StoredPostalAddress getBillingAddress() {
     return billingAddress;
   }
 
-  public void setBillingAddress(PostalAddress billingAddress) {
+  public void setBillingAddress(StoredPostalAddress billingAddress) {
     this.billingAddress = billingAddress;
   }
 
 
-  public CustomerOut shippingAddress(PostalAddress shippingAddress) {
+  public CustomerOut shippingAddress(StoredPostalAddress shippingAddress) {
     this.shippingAddress = shippingAddress;
     return this;
   }
@@ -231,11 +231,11 @@ public class CustomerOut {
    * @return shippingAddress
    */
   @javax.annotation.Nullable
-  public PostalAddress getShippingAddress() {
+  public StoredPostalAddress getShippingAddress() {
     return shippingAddress;
   }
 
-  public void setShippingAddress(PostalAddress shippingAddress) {
+  public void setShippingAddress(StoredPostalAddress shippingAddress) {
     this.shippingAddress = shippingAddress;
   }
 
@@ -487,11 +487,11 @@ public class CustomerOut {
       }
       // validate the optional field `billing_address`
       if (jsonObj.get("billing_address") != null && !jsonObj.get("billing_address").isJsonNull()) {
-        PostalAddress.validateJsonElement(jsonObj.get("billing_address"));
+        StoredPostalAddress.validateJsonElement(jsonObj.get("billing_address"));
       }
       // validate the optional field `shipping_address`
       if (jsonObj.get("shipping_address") != null && !jsonObj.get("shipping_address").isJsonNull()) {
-        PostalAddress.validateJsonElement(jsonObj.get("shipping_address"));
+        StoredPostalAddress.validateJsonElement(jsonObj.get("shipping_address"));
       }
       // validate the optional field `electronic_address`
       if (jsonObj.get("electronic_address") != null && !jsonObj.get("electronic_address").isJsonNull()) {

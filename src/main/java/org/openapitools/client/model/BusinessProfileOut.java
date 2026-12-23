@@ -23,7 +23,7 @@ import java.io.IOException;
 import java.util.Arrays;
 import org.openapitools.client.model.ElectronicAddress;
 import org.openapitools.client.model.InvoiceBankAccountInput;
-import org.openapitools.client.model.PostalAddress;
+import org.openapitools.client.model.StoredPostalAddress;
 import org.openapitools.jackson.nullable.JsonNullable;
 
 import com.google.gson.Gson;
@@ -53,7 +53,7 @@ import com.invoicepdfs.JSON;
 /**
  * BusinessProfileOut
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-23T03:32:25.324044745Z[Etc/UTC]", comments = "Generator version: 7.7.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-23T17:40:21.951106775Z[Etc/UTC]", comments = "Generator version: 7.7.0")
 public class BusinessProfileOut {
   public static final String SERIALIZED_NAME_LEGAL_NAME = "legal_name";
   @SerializedName(SERIALIZED_NAME_LEGAL_NAME)
@@ -85,7 +85,7 @@ public class BusinessProfileOut {
 
   public static final String SERIALIZED_NAME_ADDRESS = "address";
   @SerializedName(SERIALIZED_NAME_ADDRESS)
-  private PostalAddress address;
+  private StoredPostalAddress address;
 
   public static final String SERIALIZED_NAME_BANK_ACCOUNT = "bank_account";
   @SerializedName(SERIALIZED_NAME_BANK_ACCOUNT)
@@ -259,7 +259,7 @@ public class BusinessProfileOut {
   }
 
 
-  public BusinessProfileOut address(PostalAddress address) {
+  public BusinessProfileOut address(StoredPostalAddress address) {
     this.address = address;
     return this;
   }
@@ -269,11 +269,11 @@ public class BusinessProfileOut {
    * @return address
    */
   @javax.annotation.Nullable
-  public PostalAddress getAddress() {
+  public StoredPostalAddress getAddress() {
     return address;
   }
 
-  public void setAddress(PostalAddress address) {
+  public void setAddress(StoredPostalAddress address) {
     this.address = address;
   }
 
@@ -614,7 +614,7 @@ public class BusinessProfileOut {
       }
       // validate the optional field `address`
       if (jsonObj.get("address") != null && !jsonObj.get("address").isJsonNull()) {
-        PostalAddress.validateJsonElement(jsonObj.get("address"));
+        StoredPostalAddress.validateJsonElement(jsonObj.get("address"));
       }
       // validate the optional field `bank_account`
       if (jsonObj.get("bank_account") != null && !jsonObj.get("bank_account").isJsonNull()) {

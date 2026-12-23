@@ -141,7 +141,7 @@ public class ReferenceApi {
 
     /**
      * List Countries
-     * The country codes accepted anywhere an address is given.  ISO 3166-1 alpha-2.
+     * The country codes accepted anywhere an address is given.  All 249 ISO 3166-1 alpha-2 codes, with their ISO short names. Any other value in an address&#39;s &#x60;country&#x60; is refused with a 422.
      * @return CountriesListResponse
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -157,7 +157,7 @@ public class ReferenceApi {
 
     /**
      * List Countries
-     * The country codes accepted anywhere an address is given.  ISO 3166-1 alpha-2.
+     * The country codes accepted anywhere an address is given.  All 249 ISO 3166-1 alpha-2 codes, with their ISO short names. Any other value in an address&#39;s &#x60;country&#x60; is refused with a 422.
      * @return ApiResponse&lt;CountriesListResponse&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -174,7 +174,7 @@ public class ReferenceApi {
 
     /**
      * List Countries (asynchronously)
-     * The country codes accepted anywhere an address is given.  ISO 3166-1 alpha-2.
+     * The country codes accepted anywhere an address is given.  All 249 ISO 3166-1 alpha-2 codes, with their ISO short names. Any other value in an address&#39;s &#x60;country&#x60; is refused with a 422.
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object

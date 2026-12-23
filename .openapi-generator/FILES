@@ -210,6 +210,7 @@ docs/StatsCounts.md
 docs/StatsOverview.md
 docs/StatsRecentInvoice.md
 docs/StatsResponse.md
+docs/StoredPostalAddress.md
 docs/TaxCategory.md
 docs/TaxRateCreateRequest.md
 docs/TaxRateOut.md
@@ -498,6 +499,7 @@ src/main/java/org/openapitools/client/model/StatsCounts.java
 src/main/java/org/openapitools/client/model/StatsOverview.java
 src/main/java/org/openapitools/client/model/StatsRecentInvoice.java
 src/main/java/org/openapitools/client/model/StatsResponse.java
+src/main/java/org/openapitools/client/model/StoredPostalAddress.java
 src/main/java/org/openapitools/client/model/TaxCategory.java
 src/main/java/org/openapitools/client/model/TaxRateCreateRequest.java
 src/main/java/org/openapitools/client/model/TaxRateOut.java
@@ -754,6 +756,7 @@ src/test/java/org/openapitools/client/model/StatsCountsTest.java
 src/test/java/org/openapitools/client/model/StatsOverviewTest.java
 src/test/java/org/openapitools/client/model/StatsRecentInvoiceTest.java
 src/test/java/org/openapitools/client/model/StatsResponseTest.java
+src/test/java/org/openapitools/client/model/StoredPostalAddressTest.java
 src/test/java/org/openapitools/client/model/TaxCategoryTest.java
 src/test/java/org/openapitools/client/model/TaxRateCreateRequestTest.java
 src/test/java/org/openapitools/client/model/TaxRateOutTest.java

@@ -40,7 +40,7 @@ public class ReferenceApiTest {
     /**
      * List Countries
      *
-     * The country codes accepted anywhere an address is given.  ISO 3166-1 alpha-2.
+     * The country codes accepted anywhere an address is given.  All 249 ISO 3166-1 alpha-2 codes, with their ISO short names. Any other value in an address&#39;s &#x60;country&#x60; is refused with a 422.
      *
      * @throws ApiException if the Api call fails
      */

@@ -22,7 +22,7 @@ import java.io.IOException;
 import java.util.Arrays;
 import org.openapitools.client.model.ElectronicAddress;
 import org.openapitools.client.model.InvoiceBankAccountInput;
-import org.openapitools.client.model.PostalAddress;
+import org.openapitools.client.model.StoredPostalAddress;
 import org.openapitools.jackson.nullable.JsonNullable;
 import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;

@@ -55,7 +55,7 @@ import com.invoicepdfs.JSON;
 /**
  * StatsOverview
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-23T03:32:25.324044745Z[Etc/UTC]", comments = "Generator version: 7.7.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-23T17:40:21.951106775Z[Etc/UTC]", comments = "Generator version: 7.7.0")
 public class StatsOverview {
   public static final String SERIALIZED_NAME_COUNTS = "counts";
   @SerializedName(SERIALIZED_NAME_COUNTS)
