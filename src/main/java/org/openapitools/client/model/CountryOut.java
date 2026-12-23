@@ -49,7 +49,7 @@ import com.invoicepdfs.JSON;
 /**
  * CountryOut
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-23T17:40:21.951106775Z[Etc/UTC]", comments = "Generator version: 7.7.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-23T18:01:53.414752379Z[Etc/UTC]", comments = "Generator version: 7.7.0")
 public class CountryOut {
   public static final String SERIALIZED_NAME_CODE = "code";
   @SerializedName(SERIALIZED_NAME_CODE)
