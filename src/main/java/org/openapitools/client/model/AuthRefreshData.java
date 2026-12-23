@@ -49,7 +49,7 @@ import com.invoicepdfs.JSON;
 /**
  * AuthRefreshData
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-23T01:59:16.925256657Z[Etc/UTC]", comments = "Generator version: 7.7.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-23T02:07:09.230837115Z[Etc/UTC]", comments = "Generator version: 7.7.0")
 public class AuthRefreshData {
   public static final String SERIALIZED_NAME_ID_TOKEN = "id_token";
   @SerializedName(SERIALIZED_NAME_ID_TOKEN)
