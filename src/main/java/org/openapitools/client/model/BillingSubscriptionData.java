@@ -50,7 +50,7 @@ import com.invoicepdfs.JSON;
 /**
  * BillingSubscriptionData
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-24T06:29:44.470295580Z[Etc/UTC]", comments = "Generator version: 7.7.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-24T21:16:58.542350593Z[Etc/UTC]", comments = "Generator version: 7.7.0")
 public class BillingSubscriptionData {
   public static final String SERIALIZED_NAME_SUBSCRIPTION_ID = "subscription_id";
   @SerializedName(SERIALIZED_NAME_SUBSCRIPTION_ID)

@@ -154,7 +154,7 @@ public class AuthApi {
 
     /**
      * Exchange Auth Token
-     * Exchange a Firebase ID token for account info.  Use this on login: the client authenticates with Firebase, sends the ID token here, and receives the InvoicePDFs account details. The Firebase token itself is used as the Bearer token for subsequent API calls.
+     * Exchange a Firebase ID token for account info.  Use this on login: the client authenticates with Firebase, sends the ID token here, and receives the InvoicePDFs account details. The Firebase token itself is used as the Bearer token for subsequent API calls. The token&#39;s email must be verified (403 &#x60;email_not_verified&#x60; otherwise).
      * @param authTokenRequest  (required)
      * @return AuthTokenResponse
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -172,7 +172,7 @@ public class AuthApi {
 
     /**
      * Exchange Auth Token
-     * Exchange a Firebase ID token for account info.  Use this on login: the client authenticates with Firebase, sends the ID token here, and receives the InvoicePDFs account details. The Firebase token itself is used as the Bearer token for subsequent API calls.
+     * Exchange a Firebase ID token for account info.  Use this on login: the client authenticates with Firebase, sends the ID token here, and receives the InvoicePDFs account details. The Firebase token itself is used as the Bearer token for subsequent API calls. The token&#39;s email must be verified (403 &#x60;email_not_verified&#x60; otherwise).
      * @param authTokenRequest  (required)
      * @return ApiResponse&lt;AuthTokenResponse&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -191,7 +191,7 @@ public class AuthApi {
 
     /**
      * Exchange Auth Token (asynchronously)
-     * Exchange a Firebase ID token for account info.  Use this on login: the client authenticates with Firebase, sends the ID token here, and receives the InvoicePDFs account details. The Firebase token itself is used as the Bearer token for subsequent API calls.
+     * Exchange a Firebase ID token for account info.  Use this on login: the client authenticates with Firebase, sends the ID token here, and receives the InvoicePDFs account details. The Firebase token itself is used as the Bearer token for subsequent API calls. The token&#39;s email must be verified (403 &#x60;email_not_verified&#x60; otherwise).
      * @param authTokenRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -634,7 +634,7 @@ public class AuthApi {
 
     /**
      * Register
-     * Register a new account using a Firebase ID token.  The client authenticates with Firebase (email/password, Google, etc.) and sends the resulting ID token here to create an InvoicePDFs account.
+     * Register a new account using a Firebase ID token.  The client authenticates with Firebase (email/password, Google, etc.) and sends the resulting ID token here to create an InvoicePDFs account. The token&#39;s email must be verified (403 &#x60;email_not_verified&#x60; otherwise), and the account is named from the token; &#x60;name&#x60; is ignored.
      * @param authRegisterRequest  (required)
      * @return AuthRegisterResponse
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -652,7 +652,7 @@ public class AuthApi {
 
     /**
      * Register
-     * Register a new account using a Firebase ID token.  The client authenticates with Firebase (email/password, Google, etc.) and sends the resulting ID token here to create an InvoicePDFs account.
+     * Register a new account using a Firebase ID token.  The client authenticates with Firebase (email/password, Google, etc.) and sends the resulting ID token here to create an InvoicePDFs account. The token&#39;s email must be verified (403 &#x60;email_not_verified&#x60; otherwise), and the account is named from the token; &#x60;name&#x60; is ignored.
      * @param authRegisterRequest  (required)
      * @return ApiResponse&lt;AuthRegisterResponse&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -671,7 +671,7 @@ public class AuthApi {
 
     /**
      * Register (asynchronously)
-     * Register a new account using a Firebase ID token.  The client authenticates with Firebase (email/password, Google, etc.) and sends the resulting ID token here to create an InvoicePDFs account.
+     * Register a new account using a Firebase ID token.  The client authenticates with Firebase (email/password, Google, etc.) and sends the resulting ID token here to create an InvoicePDFs account. The token&#39;s email must be verified (403 &#x60;email_not_verified&#x60; otherwise), and the account is named from the token; &#x60;name&#x60; is ignored.
      * @param authRegisterRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
