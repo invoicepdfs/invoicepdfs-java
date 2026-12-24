@@ -50,7 +50,7 @@ import com.invoicepdfs.JSON;
 /**
  * BrandingProfileCreateRequest
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-24T21:16:58.542350593Z[Etc/UTC]", comments = "Generator version: 7.7.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-24T22:07:56.740908253Z[Etc/UTC]", comments = "Generator version: 7.7.0")
 public class BrandingProfileCreateRequest {
   public static final String SERIALIZED_NAME_NAME = "name";
   @SerializedName(SERIALIZED_NAME_NAME)
