@@ -49,7 +49,7 @@ import com.invoicepdfs.JSON;
 /**
  * ApiKeyCreateRequest
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-23T19:07:32.184144786Z[Etc/UTC]", comments = "Generator version: 7.7.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-24T06:23:38.235253278Z[Etc/UTC]", comments = "Generator version: 7.7.0")
 public class ApiKeyCreateRequest {
   public static final String SERIALIZED_NAME_NAME = "name";
   @SerializedName(SERIALIZED_NAME_NAME)
