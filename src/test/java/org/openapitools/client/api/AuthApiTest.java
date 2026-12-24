@@ -141,7 +141,7 @@ public class AuthApiTest {
     /**
      * Update Current User
      *
-     * Update the authenticated account&#39;s name or email.
+     * Update the authenticated account&#39;s name.  The email is the sign-in address: a request that carries &#x60;email&#x60; is refused whole with 422, and nothing in it is applied.
      *
      * @throws ApiException if the Api call fails
      */

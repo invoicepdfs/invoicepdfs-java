@@ -21,6 +21,7 @@ import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
 import java.util.Arrays;
+import org.openapitools.jackson.nullable.JsonNullable;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
@@ -49,7 +50,7 @@ import com.invoicepdfs.JSON;
 /**
  * AuthMeAccount
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-24T22:07:56.740908253Z[Etc/UTC]", comments = "Generator version: 7.7.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-24T22:27:13.838344727Z[Etc/UTC]", comments = "Generator version: 7.7.0")
 public class AuthMeAccount {
   public static final String SERIALIZED_NAME_ID = "id";
   @SerializedName(SERIALIZED_NAME_ID)
@@ -58,6 +59,18 @@ public class AuthMeAccount {
   public static final String SERIALIZED_NAME_NAME = "name";
   @SerializedName(SERIALIZED_NAME_NAME)
   private String name;
+
+  public static final String SERIALIZED_NAME_EMAIL = "email";
+  @SerializedName(SERIALIZED_NAME_EMAIL)
+  private String email;
+
+  public static final String SERIALIZED_NAME_EMAIL_VERIFIED = "email_verified";
+  @SerializedName(SERIALIZED_NAME_EMAIL_VERIFIED)
+  private Boolean emailVerified = false;
+
+  public static final String SERIALIZED_NAME_CREATED_AT = "created_at";
+  @SerializedName(SERIALIZED_NAME_CREATED_AT)
+  private String createdAt;
 
   public static final String SERIALIZED_NAME_PLAN_ID = "plan_id";
   @SerializedName(SERIALIZED_NAME_PLAN_ID)
@@ -105,6 +118,63 @@ public class AuthMeAccount {
 
   public void setName(String name) {
     this.name = name;
+  }
+
+
+  public AuthMeAccount email(String email) {
+    this.email = email;
+    return this;
+  }
+
+  /**
+   * Get email
+   * @return email
+   */
+  @javax.annotation.Nullable
+  public String getEmail() {
+    return email;
+  }
+
+  public void setEmail(String email) {
+    this.email = email;
+  }
+
+
+  public AuthMeAccount emailVerified(Boolean emailVerified) {
+    this.emailVerified = emailVerified;
+    return this;
+  }
+
+  /**
+   * Whether a Google or password sign-in has shown this account&#39;s email verified.
+   * @return emailVerified
+   */
+  @javax.annotation.Nullable
+  public Boolean getEmailVerified() {
+    return emailVerified;
+  }
+
+  public void setEmailVerified(Boolean emailVerified) {
+    this.emailVerified = emailVerified;
+  }
+
+
+  public AuthMeAccount createdAt(String createdAt) {
+    this.createdAt = createdAt;
+    return this;
+  }
+
+  /**
+   * Get createdAt
+   * @return createdAt
+   */
+  @javax.annotation.Nonnull
+  public String getCreatedAt() {
+    return createdAt;
+  }
+
+  public void setCreatedAt(String createdAt) {
+    this.createdAt = createdAt;
   }
 
 
@@ -158,13 +228,27 @@ public class AuthMeAccount {
     AuthMeAccount authMeAccount = (AuthMeAccount) o;
     return Objects.equals(this.id, authMeAccount.id) &&
         Objects.equals(this.name, authMeAccount.name) &&
+        Objects.equals(this.email, authMeAccount.email) &&
+        Objects.equals(this.emailVerified, authMeAccount.emailVerified) &&
+        Objects.equals(this.createdAt, authMeAccount.createdAt) &&
         Objects.equals(this.planId, authMeAccount.planId) &&
         Objects.equals(this.planName, authMeAccount.planName);
   }
 
+  private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
+    return a == b || (a != null && b != null && a.isPresent() && b.isPresent() && Objects.deepEquals(a.get(), b.get()));
+  }
+
   @Override
   public int hashCode() {
-    return Objects.hash(id, name, planId, planName);
+    return Objects.hash(id, name, email, emailVerified, createdAt, planId, planName);
+  }
+
+  private static <T> int hashCodeNullable(JsonNullable<T> a) {
+    if (a == null) {
+      return 1;
+    }
+    return a.isPresent() ? Arrays.deepHashCode(new Object[]{a.get()}) : 31;
   }
 
   @Override
@@ -173,6 +257,9 @@ public class AuthMeAccount {
     sb.append("class AuthMeAccount {\n");
     sb.append("    id: ").append(toIndentedString(id)).append("\n");
     sb.append("    name: ").append(toIndentedString(name)).append("\n");
+    sb.append("    email: ").append(toIndentedString(email)).append("\n");
+    sb.append("    emailVerified: ").append(toIndentedString(emailVerified)).append("\n");
+    sb.append("    createdAt: ").append(toIndentedString(createdAt)).append("\n");
     sb.append("    planId: ").append(toIndentedString(planId)).append("\n");
     sb.append("    planName: ").append(toIndentedString(planName)).append("\n");
     sb.append("}");
@@ -199,6 +286,9 @@ public class AuthMeAccount {
     openapiFields = new HashSet<String>();
     openapiFields.add("id");
     openapiFields.add("name");
+    openapiFields.add("email");
+    openapiFields.add("email_verified");
+    openapiFields.add("created_at");
     openapiFields.add("plan_id");
     openapiFields.add("plan_name");
 
@@ -206,6 +296,7 @@ public class AuthMeAccount {
     openapiRequiredFields = new HashSet<String>();
     openapiRequiredFields.add("id");
     openapiRequiredFields.add("name");
+    openapiRequiredFields.add("created_at");
     openapiRequiredFields.add("plan_id");
     openapiRequiredFields.add("plan_name");
   }
@@ -243,6 +334,12 @@ public class AuthMeAccount {
       }
       if (!jsonObj.get("name").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format("Expected the field `name` to be a primitive type in the JSON string but got `%s`", jsonObj.get("name").toString()));
+      }
+      if ((jsonObj.get("email") != null && !jsonObj.get("email").isJsonNull()) && !jsonObj.get("email").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format("Expected the field `email` to be a primitive type in the JSON string but got `%s`", jsonObj.get("email").toString()));
+      }
+      if (!jsonObj.get("created_at").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format("Expected the field `created_at` to be a primitive type in the JSON string but got `%s`", jsonObj.get("created_at").toString()));
       }
       if (!jsonObj.get("plan_id").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format("Expected the field `plan_id` to be a primitive type in the JSON string but got `%s`", jsonObj.get("plan_id").toString()));

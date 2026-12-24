@@ -51,7 +51,7 @@ import com.invoicepdfs.JSON;
 /**
  * Finalize, render and (if &#x60;email&#x60; is given) email a document, in one call.
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-24T22:07:56.740908253Z[Etc/UTC]", comments = "Generator version: 7.7.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-24T22:27:13.838344727Z[Etc/UTC]", comments = "Generator version: 7.7.0")
 public class DocumentIssueRequest {
   public static final String SERIALIZED_NAME_EMAIL = "email";
   @SerializedName(SERIALIZED_NAME_EMAIL)
