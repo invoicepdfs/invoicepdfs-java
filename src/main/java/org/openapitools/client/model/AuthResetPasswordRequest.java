@@ -49,7 +49,7 @@ import com.invoicepdfs.JSON;
 /**
  * AuthResetPasswordRequest
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-25T22:24:21.973105794Z[Etc/UTC]", comments = "Generator version: 7.7.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-25T23:25:46.162753988Z[Etc/UTC]", comments = "Generator version: 7.7.0")
 public class AuthResetPasswordRequest {
   public static final String SERIALIZED_NAME_OOB_CODE = "oob_code";
   @SerializedName(SERIALIZED_NAME_OOB_CODE)

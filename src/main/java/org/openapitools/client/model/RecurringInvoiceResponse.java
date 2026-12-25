@@ -50,7 +50,7 @@ import com.invoicepdfs.JSON;
 /**
  * RecurringInvoiceResponse
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-25T22:24:21.973105794Z[Etc/UTC]", comments = "Generator version: 7.7.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-25T23:25:46.162753988Z[Etc/UTC]", comments = "Generator version: 7.7.0")
 public class RecurringInvoiceResponse {
   public static final String SERIALIZED_NAME_DATA = "data";
   @SerializedName(SERIALIZED_NAME_DATA)
