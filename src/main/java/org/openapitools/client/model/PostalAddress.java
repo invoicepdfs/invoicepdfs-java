@@ -50,7 +50,7 @@ import com.invoicepdfs.JSON;
 /**
  * PostalAddress
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-25T05:36:12.821531895Z[Etc/UTC]", comments = "Generator version: 7.7.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-25T07:22:51.614765345Z[Etc/UTC]", comments = "Generator version: 7.7.0")
 public class PostalAddress {
   public static final String SERIALIZED_NAME_LINE1 = "line1";
   @SerializedName(SERIALIZED_NAME_LINE1)

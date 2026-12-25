@@ -701,6 +701,7 @@ public class AuthApi {
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
         <tr><td> 200 </td><td> Successful Response </td><td>  -  </td></tr>
         <tr><td> 422 </td><td> Validation Error </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Too many reset requests from this client </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call requestPasswordResetCall(AuthForgotPasswordRequest authForgotPasswordRequest, final ApiCallback _callback) throws ApiException {
@@ -761,7 +762,7 @@ public class AuthApi {
 
     /**
      * Request Password Reset
-     * Send a password reset email via Firebase.
+     * Email a password reset link to the address, if it has an account.  The answer is the same &#x60;200&#x60; whether or not an account exists, so this cannot be used to find out which addresses are registered. Each client may ask 5 times per 10 minutes (&#x60;429&#x60; after that), and an address is sent at most one link a minute and 3 an hour; a request over that cap still gets the same &#x60;200&#x60; and sends nothing.
      * @param authForgotPasswordRequest  (required)
      * @return AuthMessageResponse
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -770,6 +771,7 @@ public class AuthApi {
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
         <tr><td> 200 </td><td> Successful Response </td><td>  -  </td></tr>
         <tr><td> 422 </td><td> Validation Error </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Too many reset requests from this client </td><td>  -  </td></tr>
      </table>
      */
     public AuthMessageResponse requestPasswordReset(AuthForgotPasswordRequest authForgotPasswordRequest) throws ApiException {
@@ -779,7 +781,7 @@ public class AuthApi {
 
     /**
      * Request Password Reset
-     * Send a password reset email via Firebase.
+     * Email a password reset link to the address, if it has an account.  The answer is the same &#x60;200&#x60; whether or not an account exists, so this cannot be used to find out which addresses are registered. Each client may ask 5 times per 10 minutes (&#x60;429&#x60; after that), and an address is sent at most one link a minute and 3 an hour; a request over that cap still gets the same &#x60;200&#x60; and sends nothing.
      * @param authForgotPasswordRequest  (required)
      * @return ApiResponse&lt;AuthMessageResponse&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -788,6 +790,7 @@ public class AuthApi {
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
         <tr><td> 200 </td><td> Successful Response </td><td>  -  </td></tr>
         <tr><td> 422 </td><td> Validation Error </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Too many reset requests from this client </td><td>  -  </td></tr>
      </table>
      */
     public ApiResponse<AuthMessageResponse> requestPasswordResetWithHttpInfo(AuthForgotPasswordRequest authForgotPasswordRequest) throws ApiException {
@@ -798,7 +801,7 @@ public class AuthApi {
 
     /**
      * Request Password Reset (asynchronously)
-     * Send a password reset email via Firebase.
+     * Email a password reset link to the address, if it has an account.  The answer is the same &#x60;200&#x60; whether or not an account exists, so this cannot be used to find out which addresses are registered. Each client may ask 5 times per 10 minutes (&#x60;429&#x60; after that), and an address is sent at most one link a minute and 3 an hour; a request over that cap still gets the same &#x60;200&#x60; and sends nothing.
      * @param authForgotPasswordRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -808,6 +811,7 @@ public class AuthApi {
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
         <tr><td> 200 </td><td> Successful Response </td><td>  -  </td></tr>
         <tr><td> 422 </td><td> Validation Error </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Too many reset requests from this client </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call requestPasswordResetAsync(AuthForgotPasswordRequest authForgotPasswordRequest, final ApiCallback<AuthMessageResponse> _callback) throws ApiException {
