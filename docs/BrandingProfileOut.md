@@ -17,6 +17,7 @@
 |**headerText** | **String** |  |  [optional] |
 |**footerText** | **String** |  |  |
 |**hideInvoicepdfsBranding** | **Boolean** |  |  |
+|**showHeaderTotal** | **Boolean** |  |  [optional] |
 |**createdAt** | **String** |  |  |
 |**updatedAt** | **String** |  |  |
 

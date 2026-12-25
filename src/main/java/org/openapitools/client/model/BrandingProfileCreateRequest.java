@@ -50,7 +50,7 @@ import com.invoicepdfs.JSON;
 /**
  * BrandingProfileCreateRequest
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-25T07:22:51.614765345Z[Etc/UTC]", comments = "Generator version: 7.7.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-25T21:45:35.239173058Z[Etc/UTC]", comments = "Generator version: 7.7.0")
 public class BrandingProfileCreateRequest {
   public static final String SERIALIZED_NAME_NAME = "name";
   @SerializedName(SERIALIZED_NAME_NAME)
@@ -79,6 +79,10 @@ public class BrandingProfileCreateRequest {
   public static final String SERIALIZED_NAME_HIDE_INVOICEPDFS_BRANDING = "hide_invoicepdfs_branding";
   @SerializedName(SERIALIZED_NAME_HIDE_INVOICEPDFS_BRANDING)
   private Boolean hideInvoicepdfsBranding = false;
+
+  public static final String SERIALIZED_NAME_SHOW_HEADER_TOTAL = "show_header_total";
+  @SerializedName(SERIALIZED_NAME_SHOW_HEADER_TOTAL)
+  private Boolean showHeaderTotal = true;
 
   public static final String SERIALIZED_NAME_IS_DEFAULT = "is_default";
   @SerializedName(SERIALIZED_NAME_IS_DEFAULT)
@@ -220,6 +224,25 @@ public class BrandingProfileCreateRequest {
   }
 
 
+  public BrandingProfileCreateRequest showHeaderTotal(Boolean showHeaderTotal) {
+    this.showHeaderTotal = showHeaderTotal;
+    return this;
+  }
+
+  /**
+   * Print the total in the header of the first page, beside the document number and dates. false leaves it out; the totals table after the line items always shows the total. Default true. Has no effect on a template without a header total, such as &#x60;tpl_refined&#x60;, or on a delivery note, which prints no amounts.
+   * @return showHeaderTotal
+   */
+  @javax.annotation.Nullable
+  public Boolean getShowHeaderTotal() {
+    return showHeaderTotal;
+  }
+
+  public void setShowHeaderTotal(Boolean showHeaderTotal) {
+    this.showHeaderTotal = showHeaderTotal;
+  }
+
+
   public BrandingProfileCreateRequest isDefault(Boolean isDefault) {
     this.isDefault = isDefault;
     return this;
@@ -256,6 +279,7 @@ public class BrandingProfileCreateRequest {
         Objects.equals(this.headerText, brandingProfileCreateRequest.headerText) &&
         Objects.equals(this.footerText, brandingProfileCreateRequest.footerText) &&
         Objects.equals(this.hideInvoicepdfsBranding, brandingProfileCreateRequest.hideInvoicepdfsBranding) &&
+        Objects.equals(this.showHeaderTotal, brandingProfileCreateRequest.showHeaderTotal) &&
         Objects.equals(this.isDefault, brandingProfileCreateRequest.isDefault);
   }
 
@@ -265,7 +289,7 @@ public class BrandingProfileCreateRequest {
 
   @Override
   public int hashCode() {
-    return Objects.hash(name, primaryColor, accentColor, fontFamily, headerText, footerText, hideInvoicepdfsBranding, isDefault);
+    return Objects.hash(name, primaryColor, accentColor, fontFamily, headerText, footerText, hideInvoicepdfsBranding, showHeaderTotal, isDefault);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -286,6 +310,7 @@ public class BrandingProfileCreateRequest {
     sb.append("    headerText: ").append(toIndentedString(headerText)).append("\n");
     sb.append("    footerText: ").append(toIndentedString(footerText)).append("\n");
     sb.append("    hideInvoicepdfsBranding: ").append(toIndentedString(hideInvoicepdfsBranding)).append("\n");
+    sb.append("    showHeaderTotal: ").append(toIndentedString(showHeaderTotal)).append("\n");
     sb.append("    isDefault: ").append(toIndentedString(isDefault)).append("\n");
     sb.append("}");
     return sb.toString();
@@ -316,6 +341,7 @@ public class BrandingProfileCreateRequest {
     openapiFields.add("header_text");
     openapiFields.add("footer_text");
     openapiFields.add("hide_invoicepdfs_branding");
+    openapiFields.add("show_header_total");
     openapiFields.add("is_default");
 
     // a set of required properties/fields (JSON key names)

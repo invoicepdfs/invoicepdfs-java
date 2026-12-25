@@ -94,4 +94,12 @@ public class InvoiceBrandingInputTest {
         // TODO: test hideInvoicepdfsBranding
     }
 
+    /**
+     * Test the property 'showHeaderTotal'
+     */
+    @Test
+    public void showHeaderTotalTest() {
+        // TODO: test showHeaderTotal
+    }
+
 }

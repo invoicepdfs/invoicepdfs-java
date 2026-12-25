@@ -119,6 +119,14 @@ public class BrandingProfileOutTest {
     }
 
     /**
+     * Test the property 'showHeaderTotal'
+     */
+    @Test
+    public void showHeaderTotalTest() {
+        // TODO: test showHeaderTotal
+    }
+
+    /**
      * Test the property 'createdAt'
      */
     @Test

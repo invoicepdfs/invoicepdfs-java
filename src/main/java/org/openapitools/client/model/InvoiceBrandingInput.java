@@ -50,7 +50,7 @@ import com.invoicepdfs.JSON;
 /**
  * InvoiceBrandingInput
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-25T07:22:51.614765345Z[Etc/UTC]", comments = "Generator version: 7.7.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-25T21:45:35.239173058Z[Etc/UTC]", comments = "Generator version: 7.7.0")
 public class InvoiceBrandingInput {
   public static final String SERIALIZED_NAME_LOGO_FILE_ID = "logo_file_id";
   @SerializedName(SERIALIZED_NAME_LOGO_FILE_ID)
@@ -79,6 +79,10 @@ public class InvoiceBrandingInput {
   public static final String SERIALIZED_NAME_HIDE_INVOICEPDFS_BRANDING = "hide_invoicepdfs_branding";
   @SerializedName(SERIALIZED_NAME_HIDE_INVOICEPDFS_BRANDING)
   private Boolean hideInvoicepdfsBranding = false;
+
+  public static final String SERIALIZED_NAME_SHOW_HEADER_TOTAL = "show_header_total";
+  @SerializedName(SERIALIZED_NAME_SHOW_HEADER_TOTAL)
+  private Boolean showHeaderTotal = true;
 
   public InvoiceBrandingInput() {
   }
@@ -216,6 +220,25 @@ public class InvoiceBrandingInput {
   }
 
 
+  public InvoiceBrandingInput showHeaderTotal(Boolean showHeaderTotal) {
+    this.showHeaderTotal = showHeaderTotal;
+    return this;
+  }
+
+  /**
+   * Print the total in the header of the first page, beside the document number and dates. false leaves it out; the totals table after the line items always shows the total. Default true. Has no effect on a template without a header total, such as &#x60;tpl_refined&#x60;, or on a delivery note, which prints no amounts.
+   * @return showHeaderTotal
+   */
+  @javax.annotation.Nullable
+  public Boolean getShowHeaderTotal() {
+    return showHeaderTotal;
+  }
+
+  public void setShowHeaderTotal(Boolean showHeaderTotal) {
+    this.showHeaderTotal = showHeaderTotal;
+  }
+
+
 
   @Override
   public boolean equals(Object o) {
@@ -232,7 +255,8 @@ public class InvoiceBrandingInput {
         Objects.equals(this.fontFamily, invoiceBrandingInput.fontFamily) &&
         Objects.equals(this.headerText, invoiceBrandingInput.headerText) &&
         Objects.equals(this.footerText, invoiceBrandingInput.footerText) &&
-        Objects.equals(this.hideInvoicepdfsBranding, invoiceBrandingInput.hideInvoicepdfsBranding);
+        Objects.equals(this.hideInvoicepdfsBranding, invoiceBrandingInput.hideInvoicepdfsBranding) &&
+        Objects.equals(this.showHeaderTotal, invoiceBrandingInput.showHeaderTotal);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -241,7 +265,7 @@ public class InvoiceBrandingInput {
 
   @Override
   public int hashCode() {
-    return Objects.hash(logoFileId, primaryColor, accentColor, fontFamily, headerText, footerText, hideInvoicepdfsBranding);
+    return Objects.hash(logoFileId, primaryColor, accentColor, fontFamily, headerText, footerText, hideInvoicepdfsBranding, showHeaderTotal);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -262,6 +286,7 @@ public class InvoiceBrandingInput {
     sb.append("    headerText: ").append(toIndentedString(headerText)).append("\n");
     sb.append("    footerText: ").append(toIndentedString(footerText)).append("\n");
     sb.append("    hideInvoicepdfsBranding: ").append(toIndentedString(hideInvoicepdfsBranding)).append("\n");
+    sb.append("    showHeaderTotal: ").append(toIndentedString(showHeaderTotal)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -291,6 +316,7 @@ public class InvoiceBrandingInput {
     openapiFields.add("header_text");
     openapiFields.add("footer_text");
     openapiFields.add("hide_invoicepdfs_branding");
+    openapiFields.add("show_header_total");
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>();

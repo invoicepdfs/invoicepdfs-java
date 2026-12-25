@@ -95,6 +95,14 @@ public class BrandingProfilePatchRequestTest {
     }
 
     /**
+     * Test the property 'showHeaderTotal'
+     */
+    @Test
+    public void showHeaderTotalTest() {
+        // TODO: test showHeaderTotal
+    }
+
+    /**
      * Test the property 'isDefault'
      */
     @Test

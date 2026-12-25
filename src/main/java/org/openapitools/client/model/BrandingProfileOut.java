@@ -50,7 +50,7 @@ import com.invoicepdfs.JSON;
 /**
  * BrandingProfileOut
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-25T07:22:51.614765345Z[Etc/UTC]", comments = "Generator version: 7.7.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-25T21:45:35.239173058Z[Etc/UTC]", comments = "Generator version: 7.7.0")
 public class BrandingProfileOut {
   public static final String SERIALIZED_NAME_ID = "id";
   @SerializedName(SERIALIZED_NAME_ID)
@@ -91,6 +91,10 @@ public class BrandingProfileOut {
   public static final String SERIALIZED_NAME_HIDE_INVOICEPDFS_BRANDING = "hide_invoicepdfs_branding";
   @SerializedName(SERIALIZED_NAME_HIDE_INVOICEPDFS_BRANDING)
   private Boolean hideInvoicepdfsBranding;
+
+  public static final String SERIALIZED_NAME_SHOW_HEADER_TOTAL = "show_header_total";
+  @SerializedName(SERIALIZED_NAME_SHOW_HEADER_TOTAL)
+  private Boolean showHeaderTotal = true;
 
   public static final String SERIALIZED_NAME_CREATED_AT = "created_at";
   @SerializedName(SERIALIZED_NAME_CREATED_AT)
@@ -293,6 +297,25 @@ public class BrandingProfileOut {
   }
 
 
+  public BrandingProfileOut showHeaderTotal(Boolean showHeaderTotal) {
+    this.showHeaderTotal = showHeaderTotal;
+    return this;
+  }
+
+  /**
+   * Get showHeaderTotal
+   * @return showHeaderTotal
+   */
+  @javax.annotation.Nullable
+  public Boolean getShowHeaderTotal() {
+    return showHeaderTotal;
+  }
+
+  public void setShowHeaderTotal(Boolean showHeaderTotal) {
+    this.showHeaderTotal = showHeaderTotal;
+  }
+
+
   public BrandingProfileOut createdAt(String createdAt) {
     this.createdAt = createdAt;
     return this;
@@ -351,6 +374,7 @@ public class BrandingProfileOut {
         Objects.equals(this.headerText, brandingProfileOut.headerText) &&
         Objects.equals(this.footerText, brandingProfileOut.footerText) &&
         Objects.equals(this.hideInvoicepdfsBranding, brandingProfileOut.hideInvoicepdfsBranding) &&
+        Objects.equals(this.showHeaderTotal, brandingProfileOut.showHeaderTotal) &&
         Objects.equals(this.createdAt, brandingProfileOut.createdAt) &&
         Objects.equals(this.updatedAt, brandingProfileOut.updatedAt);
   }
@@ -361,7 +385,7 @@ public class BrandingProfileOut {
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, name, isDefault, logoFileId, primaryColor, accentColor, fontFamily, headerText, footerText, hideInvoicepdfsBranding, createdAt, updatedAt);
+    return Objects.hash(id, name, isDefault, logoFileId, primaryColor, accentColor, fontFamily, headerText, footerText, hideInvoicepdfsBranding, showHeaderTotal, createdAt, updatedAt);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -385,6 +409,7 @@ public class BrandingProfileOut {
     sb.append("    headerText: ").append(toIndentedString(headerText)).append("\n");
     sb.append("    footerText: ").append(toIndentedString(footerText)).append("\n");
     sb.append("    hideInvoicepdfsBranding: ").append(toIndentedString(hideInvoicepdfsBranding)).append("\n");
+    sb.append("    showHeaderTotal: ").append(toIndentedString(showHeaderTotal)).append("\n");
     sb.append("    createdAt: ").append(toIndentedString(createdAt)).append("\n");
     sb.append("    updatedAt: ").append(toIndentedString(updatedAt)).append("\n");
     sb.append("}");
@@ -419,6 +444,7 @@ public class BrandingProfileOut {
     openapiFields.add("header_text");
     openapiFields.add("footer_text");
     openapiFields.add("hide_invoicepdfs_branding");
+    openapiFields.add("show_header_total");
     openapiFields.add("created_at");
     openapiFields.add("updated_at");
 
