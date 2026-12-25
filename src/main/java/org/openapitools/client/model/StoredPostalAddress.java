@@ -50,7 +50,7 @@ import com.invoicepdfs.JSON;
 /**
  * An address as saved. One stored before codes were enforced may carry a name.
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-25T00:33:22.710064074Z[Etc/UTC]", comments = "Generator version: 7.7.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-25T01:48:00.701430974Z[Etc/UTC]", comments = "Generator version: 7.7.0")
 public class StoredPostalAddress {
   public static final String SERIALIZED_NAME_LINE1 = "line1";
   @SerializedName(SERIALIZED_NAME_LINE1)
