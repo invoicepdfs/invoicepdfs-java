@@ -50,7 +50,7 @@ import com.invoicepdfs.JSON;
 /**
  * ApiErrorResponseError
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-25T23:25:46.162753988Z[Etc/UTC]", comments = "Generator version: 7.7.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-26T00:21:26.878517982Z[Etc/UTC]", comments = "Generator version: 7.7.0")
 public class ApiErrorResponseError {
   public static final String SERIALIZED_NAME_STATUS = "status";
   @SerializedName(SERIALIZED_NAME_STATUS)
