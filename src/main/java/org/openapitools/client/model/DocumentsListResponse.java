@@ -53,7 +53,7 @@ import com.invoicepdfs.JSON;
 /**
  * DocumentsListResponse
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-27T03:13:02.390309873Z[Etc/UTC]", comments = "Generator version: 7.7.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-27T03:30:57.973883736Z[Etc/UTC]", comments = "Generator version: 7.7.0")
 public class DocumentsListResponse {
   public static final String SERIALIZED_NAME_DATA = "data";
   @SerializedName(SERIALIZED_NAME_DATA)
