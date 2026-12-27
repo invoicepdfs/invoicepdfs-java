@@ -49,7 +49,7 @@ import com.invoicepdfs.JSON;
 /**
  * DocumentCustomFieldInput
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-27T10:06:14.705824277Z[Etc/UTC]", comments = "Generator version: 7.7.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-27T10:07:48.526917152Z[Etc/UTC]", comments = "Generator version: 7.7.0")
 public class DocumentCustomFieldInput {
   public static final String SERIALIZED_NAME_LABEL = "label";
   @SerializedName(SERIALIZED_NAME_LABEL)
