@@ -53,7 +53,7 @@ import com.invoicepdfs.JSON;
 /**
  * DocumentPaymentInput
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-27T10:05:20.603762384Z[Etc/UTC]", comments = "Generator version: 7.7.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-27T10:06:14.705824277Z[Etc/UTC]", comments = "Generator version: 7.7.0")
 public class DocumentPaymentInput {
   public static final String SERIALIZED_NAME_BANK_ACCOUNT = "bank_account";
   @SerializedName(SERIALIZED_NAME_BANK_ACCOUNT)
