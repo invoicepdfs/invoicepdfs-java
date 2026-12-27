@@ -50,7 +50,7 @@ import com.invoicepdfs.JSON;
 /**
  * DocumentIssueStep
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-27T10:02:24.794753080Z[Etc/UTC]", comments = "Generator version: 7.7.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-27T10:05:20.603762384Z[Etc/UTC]", comments = "Generator version: 7.7.0")
 public class DocumentIssueStep {
   /**
    * Gets or Sets step
