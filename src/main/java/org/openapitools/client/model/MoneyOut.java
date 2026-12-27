@@ -49,7 +49,7 @@ import com.invoicepdfs.JSON;
 /**
  * MoneyOut
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-27T03:30:57.973883736Z[Etc/UTC]", comments = "Generator version: 7.7.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-27T03:48:58.609047766Z[Etc/UTC]", comments = "Generator version: 7.7.0")
 public class MoneyOut {
   public static final String SERIALIZED_NAME_AMOUNT = "amount";
   @SerializedName(SERIALIZED_NAME_AMOUNT)
