@@ -52,7 +52,7 @@ import com.invoicepdfs.JSON;
 /**
  * RecurringInvoicePatchRequest
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-29T05:13:17.040449437Z[Etc/UTC]", comments = "Generator version: 7.7.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-29T05:14:53.022948754Z[Etc/UTC]", comments = "Generator version: 7.7.0")
 public class RecurringInvoicePatchRequest {
   public static final String SERIALIZED_NAME_FREQUENCY = "frequency";
   @SerializedName(SERIALIZED_NAME_FREQUENCY)
