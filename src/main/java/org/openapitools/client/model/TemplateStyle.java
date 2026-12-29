@@ -52,7 +52,7 @@ import com.invoicepdfs.JSON;
 /**
  * Layout settings. A setting left out keeps the template&#39;s own.
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-29T06:11:35.531557440Z[Etc/UTC]", comments = "Generator version: 7.7.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-29T12:36:50.204199111Z[Etc/UTC]", comments = "Generator version: 7.7.0")
 public class TemplateStyle {
   public static final String SERIALIZED_NAME_HEADING_FONT = "heading_font";
   @SerializedName(SERIALIZED_NAME_HEADING_FONT)

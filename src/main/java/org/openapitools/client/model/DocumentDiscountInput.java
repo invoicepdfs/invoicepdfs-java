@@ -50,7 +50,7 @@ import com.invoicepdfs.JSON;
 /**
  * DocumentDiscountInput
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-29T06:11:35.531557440Z[Etc/UTC]", comments = "Generator version: 7.7.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-29T12:36:50.204199111Z[Etc/UTC]", comments = "Generator version: 7.7.0")
 public class DocumentDiscountInput {
   /**
    * Gets or Sets type
