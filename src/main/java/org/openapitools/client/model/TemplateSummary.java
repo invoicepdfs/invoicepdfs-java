@@ -20,7 +20,9 @@ import com.google.gson.annotations.SerializedName;
 import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
+import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.List;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
@@ -49,7 +51,7 @@ import com.invoicepdfs.JSON;
 /**
  * TemplateSummary
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-28T06:40:58.083560388Z[Etc/UTC]", comments = "Generator version: 7.7.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-29T04:05:05.296115212Z[Etc/UTC]", comments = "Generator version: 7.7.0")
 public class TemplateSummary {
   public static final String SERIALIZED_NAME_TEMPLATE_ID = "template_id";
   @SerializedName(SERIALIZED_NAME_TEMPLATE_ID)
@@ -58,6 +60,152 @@ public class TemplateSummary {
   public static final String SERIALIZED_NAME_NAME = "name";
   @SerializedName(SERIALIZED_NAME_NAME)
   private String name;
+
+  public static final String SERIALIZED_NAME_DESCRIPTION = "description";
+  @SerializedName(SERIALIZED_NAME_DESCRIPTION)
+  private String description;
+
+  /**
+   * &#x60;basic&#x60; is plain on white paper; &#x60;colorful&#x60; has tinted paper or filled areas.
+   */
+  @JsonAdapter(CategoryEnum.Adapter.class)
+  public enum CategoryEnum {
+    BASIC("basic"),
+    
+    COLORFUL("colorful");
+
+    private String value;
+
+    CategoryEnum(String value) {
+      this.value = value;
+    }
+
+    public String getValue() {
+      return value;
+    }
+
+    @Override
+    public String toString() {
+      return String.valueOf(value);
+    }
+
+    public static CategoryEnum fromValue(String value) {
+      for (CategoryEnum b : CategoryEnum.values()) {
+        if (b.value.equals(value)) {
+          return b;
+        }
+      }
+      throw new IllegalArgumentException("Unexpected value '" + value + "'");
+    }
+
+    public static class Adapter extends TypeAdapter<CategoryEnum> {
+      @Override
+      public void write(final JsonWriter jsonWriter, final CategoryEnum enumeration) throws IOException {
+        jsonWriter.value(enumeration.getValue());
+      }
+
+      @Override
+      public CategoryEnum read(final JsonReader jsonReader) throws IOException {
+        String value =  jsonReader.nextString();
+        return CategoryEnum.fromValue(value);
+      }
+    }
+
+    public static void validateJsonElement(JsonElement jsonElement) throws IOException {
+      String value = jsonElement.getAsString();
+      CategoryEnum.fromValue(value);
+    }
+  }
+
+  public static final String SERIALIZED_NAME_CATEGORY = "category";
+  @SerializedName(SERIALIZED_NAME_CATEGORY)
+  private CategoryEnum category;
+
+  /**
+   * Gets or Sets colors
+   */
+  @JsonAdapter(ColorsEnum.Adapter.class)
+  public enum ColorsEnum {
+    BLACK("black"),
+    
+    GREY("grey"),
+    
+    BROWN("brown"),
+    
+    BLUE("blue"),
+    
+    TEAL("teal"),
+    
+    GREEN("green"),
+    
+    RED("red"),
+    
+    ORANGE("orange"),
+    
+    PURPLE("purple"),
+    
+    YELLOW("yellow"),
+    
+    PINK("pink");
+
+    private String value;
+
+    ColorsEnum(String value) {
+      this.value = value;
+    }
+
+    public String getValue() {
+      return value;
+    }
+
+    @Override
+    public String toString() {
+      return String.valueOf(value);
+    }
+
+    public static ColorsEnum fromValue(String value) {
+      for (ColorsEnum b : ColorsEnum.values()) {
+        if (b.value.equals(value)) {
+          return b;
+        }
+      }
+      throw new IllegalArgumentException("Unexpected value '" + value + "'");
+    }
+
+    public static class Adapter extends TypeAdapter<ColorsEnum> {
+      @Override
+      public void write(final JsonWriter jsonWriter, final ColorsEnum enumeration) throws IOException {
+        jsonWriter.value(enumeration.getValue());
+      }
+
+      @Override
+      public ColorsEnum read(final JsonReader jsonReader) throws IOException {
+        String value =  jsonReader.nextString();
+        return ColorsEnum.fromValue(value);
+      }
+    }
+
+    public static void validateJsonElement(JsonElement jsonElement) throws IOException {
+      String value = jsonElement.getAsString();
+      ColorsEnum.fromValue(value);
+    }
+  }
+
+  public static final String SERIALIZED_NAME_COLORS = "colors";
+  @SerializedName(SERIALIZED_NAME_COLORS)
+  private List<ColorsEnum> colors = new ArrayList<>();
+
+  public static final String SERIALIZED_NAME_TAGS = "tags";
+  @SerializedName(SERIALIZED_NAME_TAGS)
+  private List<String> tags = new ArrayList<>();
+
+  public static final String SERIALIZED_NAME_PREVIEW_URL = "preview_url";
+  @SerializedName(SERIALIZED_NAME_PREVIEW_URL)
+  private String previewUrl;
+
+  public static final String SERIALIZED_NAME_THUMBNAIL_URL = "thumbnail_url";
+  @SerializedName(SERIALIZED_NAME_THUMBNAIL_URL)
+  private String thumbnailUrl;
 
   /**
    * Gets or Sets documentType
@@ -154,6 +302,136 @@ public class TemplateSummary {
   }
 
 
+  public TemplateSummary description(String description) {
+    this.description = description;
+    return this;
+  }
+
+  /**
+   * What the design looks like, in one line.
+   * @return description
+   */
+  @javax.annotation.Nonnull
+  public String getDescription() {
+    return description;
+  }
+
+  public void setDescription(String description) {
+    this.description = description;
+  }
+
+
+  public TemplateSummary category(CategoryEnum category) {
+    this.category = category;
+    return this;
+  }
+
+  /**
+   * &#x60;basic&#x60; is plain on white paper; &#x60;colorful&#x60; has tinted paper or filled areas.
+   * @return category
+   */
+  @javax.annotation.Nonnull
+  public CategoryEnum getCategory() {
+    return category;
+  }
+
+  public void setCategory(CategoryEnum category) {
+    this.category = category;
+  }
+
+
+  public TemplateSummary colors(List<ColorsEnum> colors) {
+    this.colors = colors;
+    return this;
+  }
+
+  public TemplateSummary addColorsItem(ColorsEnum colorsItem) {
+    if (this.colors == null) {
+      this.colors = new ArrayList<>();
+    }
+    this.colors.add(colorsItem);
+    return this;
+  }
+
+  /**
+   * The colours it shows, the main one first.
+   * @return colors
+   */
+  @javax.annotation.Nonnull
+  public List<ColorsEnum> getColors() {
+    return colors;
+  }
+
+  public void setColors(List<ColorsEnum> colors) {
+    this.colors = colors;
+  }
+
+
+  public TemplateSummary tags(List<String> tags) {
+    this.tags = tags;
+    return this;
+  }
+
+  public TemplateSummary addTagsItem(String tagsItem) {
+    if (this.tags == null) {
+      this.tags = new ArrayList<>();
+    }
+    this.tags.add(tagsItem);
+    return this;
+  }
+
+  /**
+   * Its typeface and layout, such as &#x60;serif&#x60;, &#x60;striped rows&#x60; or &#x60;side column&#x60;.
+   * @return tags
+   */
+  @javax.annotation.Nonnull
+  public List<String> getTags() {
+    return tags;
+  }
+
+  public void setTags(List<String> tags) {
+    this.tags = tags;
+  }
+
+
+  public TemplateSummary previewUrl(String previewUrl) {
+    this.previewUrl = previewUrl;
+    return this;
+  }
+
+  /**
+   * A picture of a sample invoice in this design (WebP, 1000 pixels wide). Public.
+   * @return previewUrl
+   */
+  @javax.annotation.Nonnull
+  public String getPreviewUrl() {
+    return previewUrl;
+  }
+
+  public void setPreviewUrl(String previewUrl) {
+    this.previewUrl = previewUrl;
+  }
+
+
+  public TemplateSummary thumbnailUrl(String thumbnailUrl) {
+    this.thumbnailUrl = thumbnailUrl;
+    return this;
+  }
+
+  /**
+   * The same picture, 400 pixels wide. Public.
+   * @return thumbnailUrl
+   */
+  @javax.annotation.Nonnull
+  public String getThumbnailUrl() {
+    return thumbnailUrl;
+  }
+
+  public void setThumbnailUrl(String thumbnailUrl) {
+    this.thumbnailUrl = thumbnailUrl;
+  }
+
+
   public TemplateSummary documentType(DocumentTypeEnum documentType) {
     this.documentType = documentType;
     return this;
@@ -185,12 +463,18 @@ public class TemplateSummary {
     TemplateSummary templateSummary = (TemplateSummary) o;
     return Objects.equals(this.templateId, templateSummary.templateId) &&
         Objects.equals(this.name, templateSummary.name) &&
+        Objects.equals(this.description, templateSummary.description) &&
+        Objects.equals(this.category, templateSummary.category) &&
+        Objects.equals(this.colors, templateSummary.colors) &&
+        Objects.equals(this.tags, templateSummary.tags) &&
+        Objects.equals(this.previewUrl, templateSummary.previewUrl) &&
+        Objects.equals(this.thumbnailUrl, templateSummary.thumbnailUrl) &&
         Objects.equals(this.documentType, templateSummary.documentType);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(templateId, name, documentType);
+    return Objects.hash(templateId, name, description, category, colors, tags, previewUrl, thumbnailUrl, documentType);
   }
 
   @Override
@@ -199,6 +483,12 @@ public class TemplateSummary {
     sb.append("class TemplateSummary {\n");
     sb.append("    templateId: ").append(toIndentedString(templateId)).append("\n");
     sb.append("    name: ").append(toIndentedString(name)).append("\n");
+    sb.append("    description: ").append(toIndentedString(description)).append("\n");
+    sb.append("    category: ").append(toIndentedString(category)).append("\n");
+    sb.append("    colors: ").append(toIndentedString(colors)).append("\n");
+    sb.append("    tags: ").append(toIndentedString(tags)).append("\n");
+    sb.append("    previewUrl: ").append(toIndentedString(previewUrl)).append("\n");
+    sb.append("    thumbnailUrl: ").append(toIndentedString(thumbnailUrl)).append("\n");
     sb.append("    documentType: ").append(toIndentedString(documentType)).append("\n");
     sb.append("}");
     return sb.toString();
@@ -224,12 +514,24 @@ public class TemplateSummary {
     openapiFields = new HashSet<String>();
     openapiFields.add("template_id");
     openapiFields.add("name");
+    openapiFields.add("description");
+    openapiFields.add("category");
+    openapiFields.add("colors");
+    openapiFields.add("tags");
+    openapiFields.add("preview_url");
+    openapiFields.add("thumbnail_url");
     openapiFields.add("document_type");
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>();
     openapiRequiredFields.add("template_id");
     openapiRequiredFields.add("name");
+    openapiRequiredFields.add("description");
+    openapiRequiredFields.add("category");
+    openapiRequiredFields.add("colors");
+    openapiRequiredFields.add("tags");
+    openapiRequiredFields.add("preview_url");
+    openapiRequiredFields.add("thumbnail_url");
   }
 
   /**
@@ -265,6 +567,32 @@ public class TemplateSummary {
       }
       if (!jsonObj.get("name").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format("Expected the field `name` to be a primitive type in the JSON string but got `%s`", jsonObj.get("name").toString()));
+      }
+      if (!jsonObj.get("description").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format("Expected the field `description` to be a primitive type in the JSON string but got `%s`", jsonObj.get("description").toString()));
+      }
+      if (!jsonObj.get("category").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format("Expected the field `category` to be a primitive type in the JSON string but got `%s`", jsonObj.get("category").toString()));
+      }
+      // validate the required field `category`
+      CategoryEnum.validateJsonElement(jsonObj.get("category"));
+      // ensure the required json array is present
+      if (jsonObj.get("colors") == null) {
+        throw new IllegalArgumentException("Expected the field `linkedContent` to be an array in the JSON string but got `null`");
+      } else if (!jsonObj.get("colors").isJsonArray()) {
+        throw new IllegalArgumentException(String.format("Expected the field `colors` to be an array in the JSON string but got `%s`", jsonObj.get("colors").toString()));
+      }
+      // ensure the required json array is present
+      if (jsonObj.get("tags") == null) {
+        throw new IllegalArgumentException("Expected the field `linkedContent` to be an array in the JSON string but got `null`");
+      } else if (!jsonObj.get("tags").isJsonArray()) {
+        throw new IllegalArgumentException(String.format("Expected the field `tags` to be an array in the JSON string but got `%s`", jsonObj.get("tags").toString()));
+      }
+      if (!jsonObj.get("preview_url").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format("Expected the field `preview_url` to be a primitive type in the JSON string but got `%s`", jsonObj.get("preview_url").toString()));
+      }
+      if (!jsonObj.get("thumbnail_url").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format("Expected the field `thumbnail_url` to be a primitive type in the JSON string but got `%s`", jsonObj.get("thumbnail_url").toString()));
       }
       if ((jsonObj.get("document_type") != null && !jsonObj.get("document_type").isJsonNull()) && !jsonObj.get("document_type").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format("Expected the field `document_type` to be a primitive type in the JSON string but got `%s`", jsonObj.get("document_type").toString()));

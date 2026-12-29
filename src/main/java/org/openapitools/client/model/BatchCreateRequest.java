@@ -54,7 +54,7 @@ import com.invoicepdfs.JSON;
 /**
  * BatchCreateRequest
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-28T06:40:58.083560388Z[Etc/UTC]", comments = "Generator version: 7.7.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-29T04:05:05.296115212Z[Etc/UTC]", comments = "Generator version: 7.7.0")
 public class BatchCreateRequest {
   /**
    * What to do with each item: &#x60;render&#x60;, the only value, makes one PDF per item.
@@ -116,7 +116,7 @@ public class BatchCreateRequest {
 
   public static final String SERIALIZED_NAME_TEMPLATE_ID = "template_id";
   @SerializedName(SERIALIZED_NAME_TEMPLATE_ID)
-  private String templateId = "tpl_modern";
+  private String templateId = "tpl_graphite";
 
   public static final String SERIALIZED_NAME_TEMPLATE_VERSION = "template_version";
   @SerializedName(SERIALIZED_NAME_TEMPLATE_VERSION)
@@ -181,7 +181,7 @@ public class BatchCreateRequest {
   }
 
   /**
-   * The template every item renders with: a built-in id such as &#x60;tpl_modern&#x60; (the default) or one of your &#x60;ctpl_&#x60; templates. An unknown id refuses the whole batch.
+   * The template every item renders with: a built-in id such as &#x60;tpl_graphite&#x60; (the default) or one of your &#x60;ctpl_&#x60; templates. One that does not exist prints with &#x60;tpl_graphite&#x60;, and &#x60;template_id&#x60; in the answer says so.
    * @return templateId
    */
   @javax.annotation.Nullable

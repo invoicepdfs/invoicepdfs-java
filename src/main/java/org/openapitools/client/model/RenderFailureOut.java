@@ -52,7 +52,7 @@ import com.invoicepdfs.JSON;
 /**
  * Why a render failed, in the same shape the synchronous path returns.  A synchronous render of a document EN 16931 would reject answers &#x60;422 compliance_failed&#x60; with every violation at once — a list of fields to go and fill in. A queued render has to be able to say the same thing: the caller who chose &#x60;async&#x60; did not choose a worse answer.
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-28T06:40:58.083560388Z[Etc/UTC]", comments = "Generator version: 7.7.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-29T04:05:05.296115212Z[Etc/UTC]", comments = "Generator version: 7.7.0")
 public class RenderFailureOut {
   public static final String SERIALIZED_NAME_CODE = "code";
   @SerializedName(SERIALIZED_NAME_CODE)

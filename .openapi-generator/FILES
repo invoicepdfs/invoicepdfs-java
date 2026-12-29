@@ -223,6 +223,7 @@ docs/TemplateCreateRequest.md
 docs/TemplateDetail.md
 docs/TemplateDetailResponse.md
 docs/TemplatePatchRequest.md
+docs/TemplateStyle.md
 docs/TemplateSummary.md
 docs/TemplateVersionCreateRequest.md
 docs/TemplateVersionOut.md
@@ -511,6 +512,7 @@ src/main/java/org/openapitools/client/model/TemplateCreateRequest.java
 src/main/java/org/openapitools/client/model/TemplateDetail.java
 src/main/java/org/openapitools/client/model/TemplateDetailResponse.java
 src/main/java/org/openapitools/client/model/TemplatePatchRequest.java
+src/main/java/org/openapitools/client/model/TemplateStyle.java
 src/main/java/org/openapitools/client/model/TemplateSummary.java
 src/main/java/org/openapitools/client/model/TemplateVersionCreateRequest.java
 src/main/java/org/openapitools/client/model/TemplateVersionOut.java
@@ -768,6 +770,7 @@ src/test/java/org/openapitools/client/model/TemplateCreateRequestTest.java
 src/test/java/org/openapitools/client/model/TemplateDetailResponseTest.java
 src/test/java/org/openapitools/client/model/TemplateDetailTest.java
 src/test/java/org/openapitools/client/model/TemplatePatchRequestTest.java
+src/test/java/org/openapitools/client/model/TemplateStyleTest.java
 src/test/java/org/openapitools/client/model/TemplateSummaryTest.java
 src/test/java/org/openapitools/client/model/TemplateVersionCreateRequestTest.java
 src/test/java/org/openapitools/client/model/TemplateVersionOutTest.java

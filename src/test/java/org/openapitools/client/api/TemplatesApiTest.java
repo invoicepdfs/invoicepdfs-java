@@ -85,7 +85,7 @@ public class TemplatesApiTest {
     /**
      * Get Builtin Template
      *
-     * One built-in template: its id, name and the options it accepts.
+     * One built-in template: what it looks like and every setting it uses.
      *
      * @throws ApiException if the Api call fails
      */
@@ -113,7 +113,7 @@ public class TemplatesApiTest {
     /**
      * Get Template
      *
-     * One built-in template: its id, name and the options it accepts.
+     * One built-in template: what it looks like and every setting it uses.  &#x60;data.config&#x60; holds the settings. To make a design of your own from it, call &#x60;create_template&#x60; with this &#x60;template_id&#x60; as &#x60;base_template_id&#x60; and only the settings to change in &#x60;config&#x60;.
      *
      * @throws ApiException if the Api call fails
      */
@@ -121,6 +121,20 @@ public class TemplatesApiTest {
     public void getTemplateTest() throws ApiException {
         String templateId = null;
         TemplateDetailResponse response = api.getTemplate(templateId);
+        // TODO: test validations
+    }
+
+    /**
+     * Get Template Preview
+     *
+     * See a built-in template: a picture of a sample invoice printed in it.  The picture is already made, so this is free: it uses no render. To see the design with your own data, use &#x60;preview_template&#x60;, which does.
+     *
+     * @throws ApiException if the Api call fails
+     */
+    @Test
+    public void getTemplatePreviewTest() throws ApiException {
+        String templateId = null;
+        File response = api.getTemplatePreview(templateId);
         // TODO: test validations
     }
 
@@ -142,13 +156,17 @@ public class TemplatesApiTest {
     /**
      * List Templates
      *
-     * List the built-in designs every account can render with.  Use it to find a valid template id before rendering — the &#x60;template_id&#x60; of &#x60;create_document_render&#x60; or &#x60;template.id&#x60; of &#x60;render_document&#x60;. Your own designs are listed separately by &#x60;list_custom_templates&#x60;.  Returns &#x60;data&#x60;, every built-in template with its &#x60;template_id&#x60; (such as &#x60;tpl_modern&#x60;) and &#x60;name&#x60;. There is no paging; the list is short.
+     * List the built-in designs every account can render with.  Use it to find a valid template id before rendering — the &#x60;template_id&#x60; of &#x60;create_document_render&#x60; or &#x60;template.id&#x60; of &#x60;render_document&#x60;. There are almost 200, so narrow them with &#x60;search&#x60;, &#x60;category&#x60; or &#x60;color&#x60;, and offer the user a few. &#x60;get_template_preview&#x60; shows what one looks like. Your own designs are listed separately by &#x60;list_custom_templates&#x60;.  Returns &#x60;data&#x60;, each design with its &#x60;template_id&#x60; (such as &#x60;tpl_graphite&#x60;), &#x60;name&#x60;, a one-line &#x60;description&#x60;, &#x60;colors&#x60;, &#x60;tags&#x60; and a public &#x60;preview_url&#x60; to show the user. &#x60;pagination.has_more&#x60; says whether &#x60;limit&#x60; left some out.
      *
      * @throws ApiException if the Api call fails
      */
     @Test
     public void listTemplatesTest() throws ApiException {
-        TemplatesListResponse response = api.listTemplates();
+        String search = null;
+        String category = null;
+        String color = null;
+        Integer limit = null;
+        TemplatesListResponse response = api.listTemplates(search, category, color, limit);
         // TODO: test validations
     }
 

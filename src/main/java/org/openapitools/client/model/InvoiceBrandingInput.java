@@ -21,6 +21,7 @@ import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
 import java.util.Arrays;
+import org.openapitools.client.model.TemplateStyle;
 import org.openapitools.jackson.nullable.JsonNullable;
 
 import com.google.gson.Gson;
@@ -50,7 +51,7 @@ import com.invoicepdfs.JSON;
 /**
  * InvoiceBrandingInput
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-28T06:40:58.083560388Z[Etc/UTC]", comments = "Generator version: 7.7.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-29T04:05:05.296115212Z[Etc/UTC]", comments = "Generator version: 7.7.0")
 public class InvoiceBrandingInput {
   public static final String SERIALIZED_NAME_LOGO_FILE_ID = "logo_file_id";
   @SerializedName(SERIALIZED_NAME_LOGO_FILE_ID)
@@ -83,6 +84,10 @@ public class InvoiceBrandingInput {
   public static final String SERIALIZED_NAME_SHOW_HEADER_TOTAL = "show_header_total";
   @SerializedName(SERIALIZED_NAME_SHOW_HEADER_TOTAL)
   private Boolean showHeaderTotal = true;
+
+  public static final String SERIALIZED_NAME_STYLE = "style";
+  @SerializedName(SERIALIZED_NAME_STYLE)
+  private TemplateStyle style;
 
   public InvoiceBrandingInput() {
   }
@@ -226,7 +231,7 @@ public class InvoiceBrandingInput {
   }
 
   /**
-   * Print the total in the header of the first page, beside the document number and dates. false leaves it out; the totals table after the line items always shows the total. Default true. Has no effect on a template without a header total, such as &#x60;tpl_refined&#x60;, or on a delivery note, which prints no amounts.
+   * Print the total in the header of the first page, beside the document number and dates. false leaves it out; the totals table after the line items always shows the total. Default true. Has no effect on a delivery note, which prints no amounts.
    * @return showHeaderTotal
    */
   @javax.annotation.Nullable
@@ -236,6 +241,25 @@ public class InvoiceBrandingInput {
 
   public void setShowHeaderTotal(Boolean showHeaderTotal) {
     this.showHeaderTotal = showHeaderTotal;
+  }
+
+
+  public InvoiceBrandingInput style(TemplateStyle style) {
+    this.style = style;
+    return this;
+  }
+
+  /**
+   * Get style
+   * @return style
+   */
+  @javax.annotation.Nullable
+  public TemplateStyle getStyle() {
+    return style;
+  }
+
+  public void setStyle(TemplateStyle style) {
+    this.style = style;
   }
 
 
@@ -256,7 +280,8 @@ public class InvoiceBrandingInput {
         Objects.equals(this.headerText, invoiceBrandingInput.headerText) &&
         Objects.equals(this.footerText, invoiceBrandingInput.footerText) &&
         Objects.equals(this.hideInvoicepdfsBranding, invoiceBrandingInput.hideInvoicepdfsBranding) &&
-        Objects.equals(this.showHeaderTotal, invoiceBrandingInput.showHeaderTotal);
+        Objects.equals(this.showHeaderTotal, invoiceBrandingInput.showHeaderTotal) &&
+        Objects.equals(this.style, invoiceBrandingInput.style);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -265,7 +290,7 @@ public class InvoiceBrandingInput {
 
   @Override
   public int hashCode() {
-    return Objects.hash(logoFileId, primaryColor, accentColor, fontFamily, headerText, footerText, hideInvoicepdfsBranding, showHeaderTotal);
+    return Objects.hash(logoFileId, primaryColor, accentColor, fontFamily, headerText, footerText, hideInvoicepdfsBranding, showHeaderTotal, style);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -287,6 +312,7 @@ public class InvoiceBrandingInput {
     sb.append("    footerText: ").append(toIndentedString(footerText)).append("\n");
     sb.append("    hideInvoicepdfsBranding: ").append(toIndentedString(hideInvoicepdfsBranding)).append("\n");
     sb.append("    showHeaderTotal: ").append(toIndentedString(showHeaderTotal)).append("\n");
+    sb.append("    style: ").append(toIndentedString(style)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -317,6 +343,7 @@ public class InvoiceBrandingInput {
     openapiFields.add("footer_text");
     openapiFields.add("hide_invoicepdfs_branding");
     openapiFields.add("show_header_total");
+    openapiFields.add("style");
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>();
@@ -360,6 +387,10 @@ public class InvoiceBrandingInput {
       }
       if ((jsonObj.get("footer_text") != null && !jsonObj.get("footer_text").isJsonNull()) && !jsonObj.get("footer_text").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format("Expected the field `footer_text` to be a primitive type in the JSON string but got `%s`", jsonObj.get("footer_text").toString()));
+      }
+      // validate the optional field `style`
+      if (jsonObj.get("style") != null && !jsonObj.get("style").isJsonNull()) {
+        TemplateStyle.validateJsonElement(jsonObj.get("style"));
       }
   }
 

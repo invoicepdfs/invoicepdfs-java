@@ -21,6 +21,7 @@ import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
 import java.util.Arrays;
+import org.openapitools.client.model.TemplateStyle;
 import org.openapitools.jackson.nullable.JsonNullable;
 
 import com.google.gson.Gson;
@@ -50,7 +51,7 @@ import com.invoicepdfs.JSON;
 /**
  * What a custom template is: a built-in design plus the brand to render it in.  A custom template is not a design of its own — it names one of the built-ins in &#x60;&#x60;base_template_id&#x60;&#x60; and carries the values below, which are the same ones &#x60;&#x60;data.branding&#x60;&#x60; carries. They are applied *underneath* a request&#39;s own branding, so a document that states a colour still wins and one template can serve several brands.  Typed rather than the free-form object it used to be: nothing read that object, so every key in it was equally correct and a caller could keep sending &#x60;&#x60;primary_colour&#x60;&#x60; forever without a word back. Unset here means \&quot;the template has no opinion\&quot; — unlike &#x60;&#x60;Branding&#x60;&#x60;, whose every field has a non-empty default and so cannot say that.
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-28T06:40:58.083560388Z[Etc/UTC]", comments = "Generator version: 7.7.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-29T04:05:05.296115212Z[Etc/UTC]", comments = "Generator version: 7.7.0")
 public class TemplateConfig {
   public static final String SERIALIZED_NAME_PRIMARY_COLOR = "primary_color";
   @SerializedName(SERIALIZED_NAME_PRIMARY_COLOR)
@@ -71,6 +72,10 @@ public class TemplateConfig {
   public static final String SERIALIZED_NAME_FOOTER_TEXT = "footer_text";
   @SerializedName(SERIALIZED_NAME_FOOTER_TEXT)
   private String footerText;
+
+  public static final String SERIALIZED_NAME_STYLE = "style";
+  @SerializedName(SERIALIZED_NAME_STYLE)
+  private TemplateStyle style;
 
   public TemplateConfig() {
   }
@@ -170,6 +175,25 @@ public class TemplateConfig {
   }
 
 
+  public TemplateConfig style(TemplateStyle style) {
+    this.style = style;
+    return this;
+  }
+
+  /**
+   * Get style
+   * @return style
+   */
+  @javax.annotation.Nullable
+  public TemplateStyle getStyle() {
+    return style;
+  }
+
+  public void setStyle(TemplateStyle style) {
+    this.style = style;
+  }
+
+
 
   @Override
   public boolean equals(Object o) {
@@ -184,7 +208,8 @@ public class TemplateConfig {
         Objects.equals(this.accentColor, templateConfig.accentColor) &&
         Objects.equals(this.fontFamily, templateConfig.fontFamily) &&
         Objects.equals(this.headerText, templateConfig.headerText) &&
-        Objects.equals(this.footerText, templateConfig.footerText);
+        Objects.equals(this.footerText, templateConfig.footerText) &&
+        Objects.equals(this.style, templateConfig.style);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -193,7 +218,7 @@ public class TemplateConfig {
 
   @Override
   public int hashCode() {
-    return Objects.hash(primaryColor, accentColor, fontFamily, headerText, footerText);
+    return Objects.hash(primaryColor, accentColor, fontFamily, headerText, footerText, style);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -212,6 +237,7 @@ public class TemplateConfig {
     sb.append("    fontFamily: ").append(toIndentedString(fontFamily)).append("\n");
     sb.append("    headerText: ").append(toIndentedString(headerText)).append("\n");
     sb.append("    footerText: ").append(toIndentedString(footerText)).append("\n");
+    sb.append("    style: ").append(toIndentedString(style)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -239,6 +265,7 @@ public class TemplateConfig {
     openapiFields.add("font_family");
     openapiFields.add("header_text");
     openapiFields.add("footer_text");
+    openapiFields.add("style");
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>();
@@ -279,6 +306,10 @@ public class TemplateConfig {
       }
       if ((jsonObj.get("footer_text") != null && !jsonObj.get("footer_text").isJsonNull()) && !jsonObj.get("footer_text").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format("Expected the field `footer_text` to be a primitive type in the JSON string but got `%s`", jsonObj.get("footer_text").toString()));
+      }
+      // validate the optional field `style`
+      if (jsonObj.get("style") != null && !jsonObj.get("style").isJsonNull()) {
+        TemplateStyle.validateJsonElement(jsonObj.get("style"));
       }
   }
 

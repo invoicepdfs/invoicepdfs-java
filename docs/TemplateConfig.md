@@ -13,6 +13,7 @@ What a custom template is: a built-in design plus the brand to render it in.  A 
 |**fontFamily** | **String** |  |  [optional] |
 |**headerText** | **String** |  |  [optional] |
 |**footerText** | **String** |  |  [optional] |
+|**style** | [**TemplateStyle**](TemplateStyle.md) |  |  [optional] |
 
 
 

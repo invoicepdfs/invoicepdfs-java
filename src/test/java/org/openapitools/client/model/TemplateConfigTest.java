@@ -20,6 +20,7 @@ import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
 import java.util.Arrays;
+import org.openapitools.client.model.TemplateStyle;
 import org.openapitools.jackson.nullable.JsonNullable;
 import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
@@ -76,6 +77,14 @@ public class TemplateConfigTest {
     @Test
     public void footerTextTest() {
         // TODO: test footerText
+    }
+
+    /**
+     * Test the property 'style'
+     */
+    @Test
+    public void styleTest() {
+        // TODO: test style
     }
 
 }

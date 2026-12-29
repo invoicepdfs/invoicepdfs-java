@@ -19,7 +19,9 @@ import com.google.gson.annotations.SerializedName;
 import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
+import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.List;
 import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 
@@ -51,6 +53,54 @@ public class TemplateSummaryTest {
     @Test
     public void nameTest() {
         // TODO: test name
+    }
+
+    /**
+     * Test the property 'description'
+     */
+    @Test
+    public void descriptionTest() {
+        // TODO: test description
+    }
+
+    /**
+     * Test the property 'category'
+     */
+    @Test
+    public void categoryTest() {
+        // TODO: test category
+    }
+
+    /**
+     * Test the property 'colors'
+     */
+    @Test
+    public void colorsTest() {
+        // TODO: test colors
+    }
+
+    /**
+     * Test the property 'tags'
+     */
+    @Test
+    public void tagsTest() {
+        // TODO: test tags
+    }
+
+    /**
+     * Test the property 'previewUrl'
+     */
+    @Test
+    public void previewUrlTest() {
+        // TODO: test previewUrl
+    }
+
+    /**
+     * Test the property 'thumbnailUrl'
+     */
+    @Test
+    public void thumbnailUrlTest() {
+        // TODO: test thumbnailUrl
     }
 
     /**
