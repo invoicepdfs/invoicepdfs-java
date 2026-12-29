@@ -92,7 +92,7 @@ public class Example {
 
 Delete Template
 
-Remove a custom template.  &#x60;409&#x60; if a document or a recurring schedule still names it.
+Remove a custom template.  &#x60;409&#x60; while a document already issued prints with it, so that document keeps its look. Drafts that use it change to the default template, and so does whatever a recurring schedule or batch that names it creates next.
 
 ### Example
 ```java
@@ -431,7 +431,7 @@ public class Example {
 
 Get Template Preview
 
-See a built-in template: a picture of a sample invoice printed in it.  The picture is already made, so this is free: it uses no render. To see the design with your own data, use &#x60;preview_template&#x60;, which does.
+See a template, built-in or your own: a picture of a sample invoice printed in it.  This is free: it uses no render. Look at a template of your own after creating or changing it, to check the result. To see a design with your own data, use &#x60;preview_template&#x60;, which does use a render.
 
 ### Example
 ```java
@@ -490,7 +490,7 @@ public class Example {
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-| **200** | The picture. &#x60;Content-Location&#x60; is a public link to it. |  -  |
+| **200** | The picture. For a built-in template, &#x60;Content-Location&#x60; is a public link to it. |  -  |
 | **422** | Validation Error |  -  |
 
 <a id="listCustomTemplates"></a>

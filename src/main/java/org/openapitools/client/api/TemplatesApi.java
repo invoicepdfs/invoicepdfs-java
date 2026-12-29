@@ -279,7 +279,7 @@ public class TemplatesApi {
 
     /**
      * Delete Template
-     * Remove a custom template.  &#x60;409&#x60; if a document or a recurring schedule still names it.
+     * Remove a custom template.  &#x60;409&#x60; while a document already issued prints with it, so that document keeps its look. Drafts that use it change to the default template, and so does whatever a recurring schedule or batch that names it creates next.
      * @param templateId The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_orbit&#x60;, or the &#x60;id&#x60; of a custom template you created. (required)
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -295,7 +295,7 @@ public class TemplatesApi {
 
     /**
      * Delete Template
-     * Remove a custom template.  &#x60;409&#x60; if a document or a recurring schedule still names it.
+     * Remove a custom template.  &#x60;409&#x60; while a document already issued prints with it, so that document keeps its look. Drafts that use it change to the default template, and so does whatever a recurring schedule or batch that names it creates next.
      * @param templateId The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_orbit&#x60;, or the &#x60;id&#x60; of a custom template you created. (required)
      * @return ApiResponse&lt;Void&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -313,7 +313,7 @@ public class TemplatesApi {
 
     /**
      * Delete Template (asynchronously)
-     * Remove a custom template.  &#x60;409&#x60; if a document or a recurring schedule still names it.
+     * Remove a custom template.  &#x60;409&#x60; while a document already issued prints with it, so that document keeps its look. Drafts that use it change to the default template, and so does whatever a recurring schedule or batch that names it creates next.
      * @param templateId The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_orbit&#x60;, or the &#x60;id&#x60; of a custom template you created. (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -848,7 +848,7 @@ public class TemplatesApi {
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The picture. &#x60;Content-Location&#x60; is a public link to it. </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The picture. For a built-in template, &#x60;Content-Location&#x60; is a public link to it. </td><td>  -  </td></tr>
         <tr><td> 422 </td><td> Validation Error </td><td>  -  </td></tr>
      </table>
      */
@@ -911,14 +911,14 @@ public class TemplatesApi {
 
     /**
      * Get Template Preview
-     * See a built-in template: a picture of a sample invoice printed in it.  The picture is already made, so this is free: it uses no render. To see the design with your own data, use &#x60;preview_template&#x60;, which does.
+     * See a template, built-in or your own: a picture of a sample invoice printed in it.  This is free: it uses no render. Look at a template of your own after creating or changing it, to check the result. To see a design with your own data, use &#x60;preview_template&#x60;, which does use a render.
      * @param templateId The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_orbit&#x60;, or the &#x60;id&#x60; of a custom template you created. (required)
      * @return File
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The picture. &#x60;Content-Location&#x60; is a public link to it. </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The picture. For a built-in template, &#x60;Content-Location&#x60; is a public link to it. </td><td>  -  </td></tr>
         <tr><td> 422 </td><td> Validation Error </td><td>  -  </td></tr>
      </table>
      */
@@ -929,14 +929,14 @@ public class TemplatesApi {
 
     /**
      * Get Template Preview
-     * See a built-in template: a picture of a sample invoice printed in it.  The picture is already made, so this is free: it uses no render. To see the design with your own data, use &#x60;preview_template&#x60;, which does.
+     * See a template, built-in or your own: a picture of a sample invoice printed in it.  This is free: it uses no render. Look at a template of your own after creating or changing it, to check the result. To see a design with your own data, use &#x60;preview_template&#x60;, which does use a render.
      * @param templateId The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_orbit&#x60;, or the &#x60;id&#x60; of a custom template you created. (required)
      * @return ApiResponse&lt;File&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The picture. &#x60;Content-Location&#x60; is a public link to it. </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The picture. For a built-in template, &#x60;Content-Location&#x60; is a public link to it. </td><td>  -  </td></tr>
         <tr><td> 422 </td><td> Validation Error </td><td>  -  </td></tr>
      </table>
      */
@@ -948,7 +948,7 @@ public class TemplatesApi {
 
     /**
      * Get Template Preview (asynchronously)
-     * See a built-in template: a picture of a sample invoice printed in it.  The picture is already made, so this is free: it uses no render. To see the design with your own data, use &#x60;preview_template&#x60;, which does.
+     * See a template, built-in or your own: a picture of a sample invoice printed in it.  This is free: it uses no render. Look at a template of your own after creating or changing it, to check the result. To see a design with your own data, use &#x60;preview_template&#x60;, which does use a render.
      * @param templateId The template&#39;s &#x60;id&#x60;: a built-in one such as &#x60;tpl_orbit&#x60;, or the &#x60;id&#x60; of a custom template you created. (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -956,7 +956,7 @@ public class TemplatesApi {
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The picture. &#x60;Content-Location&#x60; is a public link to it. </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The picture. For a built-in template, &#x60;Content-Location&#x60; is a public link to it. </td><td>  -  </td></tr>
         <tr><td> 422 </td><td> Validation Error </td><td>  -  </td></tr>
      </table>
      */

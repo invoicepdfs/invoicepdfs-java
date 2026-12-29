@@ -50,11 +50,11 @@ import com.invoicepdfs.JSON;
 /**
  * Render options for a document that is already stored.  For &#x60;&#x60;POST /documents/{id}/renders&#x60;&#x60;. The stateless &#x60;&#x60;POST /documents/render&#x60;&#x60; takes the whole document inline instead.
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-29T04:05:05.296115212Z[Etc/UTC]", comments = "Generator version: 7.7.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-29T05:13:17.040449437Z[Etc/UTC]", comments = "Generator version: 7.7.0")
 public class DocumentRenderOptions {
   public static final String SERIALIZED_NAME_TEMPLATE_ID = "template_id";
   @SerializedName(SERIALIZED_NAME_TEMPLATE_ID)
-  private String templateId = "tpl_graphite";
+  private String templateId;
 
   public static final String SERIALIZED_NAME_TEMPLATE_VERSION = "template_version";
   @SerializedName(SERIALIZED_NAME_TEMPLATE_VERSION)
@@ -133,7 +133,7 @@ public class DocumentRenderOptions {
   }
 
   /**
-   * Which design to print with: a built-in template such as &#x60;tpl_graphite&#x60; or &#x60;tpl_orbit&#x60;, or the &#x60;id&#x60; of a custom template. One that does not exist prints with &#x60;tpl_graphite&#x60;, and &#x60;template_id&#x60; in the answer says so.
+   * Get templateId
    * @return templateId
    */
   @javax.annotation.Nullable

@@ -30,6 +30,7 @@
 |**payment** | [**InvoicePaymentInput**](InvoicePaymentInput.md) |  |  [optional] |
 |**branding** | [**InvoiceBrandingInput**](InvoiceBrandingInput.md) |  |  [optional] |
 |**brandingProfileId** | **String** |  |  [optional] |
+|**templateId** | **String** |  |  [optional] |
 
 
 

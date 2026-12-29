@@ -2964,7 +2964,9 @@ paths:
       description: |-
         Remove a custom template.
 
-        `409` if a document or a recurring schedule still names it.
+        `409` while a document already issued prints with it, so that document keeps
+        its look. Drafts that use it change to the default template, and so does
+        whatever a recurring schedule or batch that names it creates next.
       operationId: delete_template
       parameters:
       - description: "The template's `id`: a built-in one such as `tpl_orbit`, or\
@@ -3192,10 +3194,11 @@ paths:
   /api/v1/templates/{template_id}/preview:
     get:
       description: |-
-        See a built-in template: a picture of a sample invoice printed in it.
+        See a template, built-in or your own: a picture of a sample invoice printed in it.
 
-        The picture is already made, so this is free: it uses no render. To see the
-        design with your own data, use `preview_template`, which does.
+        This is free: it uses no render. Look at a template of your own after
+        creating or changing it, to check the result. To see a design with your own
+        data, use `preview_template`, which does use a render.
       operationId: get_template_preview
       parameters:
       - description: "The template's `id`: a built-in one such as `tpl_orbit`, or\
@@ -3215,7 +3218,8 @@ paths:
               schema:
                 format: binary
                 type: string
-          description: The picture. `Content-Location` is a public link to it.
+          description: "The picture. For a built-in template, `Content-Location` is\
+            \ a public link to it."
         "422":
           content:
             application/json:
@@ -10274,6 +10278,7 @@ components:
             bank_name: bank_name
             routing_number: routing_number
             swift: swift
+        template_id: template_id
         customer_id: cus_01XYZ
         source_document_id: source_document_id
         ship_to:
@@ -10402,6 +10407,10 @@ components:
         branding:
           $ref: '#/components/schemas/InvoiceBrandingInput'
         branding_profile_id:
+          nullable: true
+          type: string
+        template_id:
+          maxLength: 64
           nullable: true
           type: string
       required:
@@ -10757,6 +10766,7 @@ components:
         document:
           finalized_at: finalized_at
           reason: reason
+          template_version: 0
           data:
             key: ""
           due_date: 2000-01-23
@@ -10804,6 +10814,7 @@ components:
           issue_date: 2000-01-23
           updated_at: updated_at
           currency: currency
+          template_id: template_id
           id: id
           customer_id: customer_id
           source_document_id: source_document_id
@@ -10945,7 +10956,7 @@ components:
         render:
           template_version: 1
           format: pdf
-          template_id: tpl_graphite
+          template_id: template_id
           expires_in: 364564
           page_size: LETTER
         email:
@@ -10998,6 +11009,7 @@ components:
           document:
             finalized_at: finalized_at
             reason: reason
+            template_version: 0
             data:
               key: ""
             due_date: 2000-01-23
@@ -11045,6 +11057,7 @@ components:
             issue_date: 2000-01-23
             updated_at: updated_at
             currency: currency
+            template_id: template_id
             id: id
             customer_id: customer_id
             source_document_id: source_document_id
@@ -11256,6 +11269,7 @@ components:
       example:
         finalized_at: finalized_at
         reason: reason
+        template_version: 0
         data:
           key: ""
         due_date: 2000-01-23
@@ -11303,6 +11317,7 @@ components:
         issue_date: 2000-01-23
         updated_at: updated_at
         currency: currency
+        template_id: template_id
         id: id
         customer_id: customer_id
         source_document_id: source_document_id
@@ -11355,6 +11370,13 @@ components:
         reason:
           nullable: true
           type: string
+        template_id:
+          description: The design it prints with.
+          title: Template Id
+          type: string
+        template_version:
+          nullable: true
+          type: integer
         data:
           additionalProperties: true
           title: Data
@@ -11381,6 +11403,7 @@ components:
       - issue_date
       - number
       - status
+      - template_id
       - totals
       - updated_at
       title: DocumentOut
@@ -11642,6 +11665,7 @@ components:
             bank_name: bank_name
             routing_number: routing_number
             swift: swift
+        template_id: template_id
         customer_id: customer_id
         source_document_id: source_document_id
         ship_to:
@@ -11739,6 +11763,10 @@ components:
           $ref: '#/components/schemas/InvoicePaymentInput'
         branding:
           $ref: '#/components/schemas/InvoiceBrandingInput'
+        template_id:
+          maxLength: 64
+          nullable: true
+          type: string
       title: DocumentPatchRequest
       type: object
     DocumentPaymentInput:
@@ -11783,17 +11811,12 @@ components:
       example:
         template_version: 1
         format: pdf
-        template_id: tpl_graphite
+        template_id: template_id
         expires_in: 364564
         page_size: LETTER
       properties:
         template_id:
-          default: tpl_graphite
-          description: "Which design to print with: a built-in template such as `tpl_graphite`\
-            \ or `tpl_orbit`, or the `id` of a custom template. One that does not\
-            \ exist prints with `tpl_graphite`, and `template_id` in the answer says\
-            \ so."
-          title: Template Id
+          nullable: true
           type: string
         template_version:
           minimum: 1
@@ -12072,6 +12095,7 @@ components:
         data:
           finalized_at: finalized_at
           reason: reason
+          template_version: 0
           data:
             key: ""
           due_date: 2000-01-23
@@ -12119,6 +12143,7 @@ components:
           issue_date: 2000-01-23
           updated_at: updated_at
           currency: currency
+          template_id: template_id
           id: id
           customer_id: customer_id
           source_document_id: source_document_id
@@ -12520,6 +12545,7 @@ components:
         data:
         - finalized_at: finalized_at
           reason: reason
+          template_version: 0
           data:
             key: ""
           due_date: 2000-01-23
@@ -12567,6 +12593,7 @@ components:
           issue_date: 2000-01-23
           updated_at: updated_at
           currency: currency
+          template_id: template_id
           id: id
           customer_id: customer_id
           source_document_id: source_document_id
@@ -12574,6 +12601,7 @@ components:
           status: draft
         - finalized_at: finalized_at
           reason: reason
+          template_version: 0
           data:
             key: ""
           due_date: 2000-01-23
@@ -12621,6 +12649,7 @@ components:
           issue_date: 2000-01-23
           updated_at: updated_at
           currency: currency
+          template_id: template_id
           id: id
           customer_id: customer_id
           source_document_id: source_document_id
@@ -13108,6 +13137,7 @@ components:
             bank_name: bank_name
             routing_number: routing_number
             swift: swift
+        template_id: template_id
         preceding_invoice_number: preceding_invoice_number
         customer_id: cus_01XYZ
         invoice_number: INV-2026-001
@@ -13207,6 +13237,10 @@ components:
           $ref: '#/components/schemas/InvoicePaymentInput'
         branding:
           $ref: '#/components/schemas/InvoiceBrandingInput'
+        template_id:
+          maxLength: 64
+          nullable: true
+          type: string
       required:
       - business_profile_id
       - currency
@@ -14494,6 +14528,7 @@ components:
               bank_name: bank_name
               routing_number: routing_number
               swift: swift
+          template_id: template_id
           preceding_invoice_number: preceding_invoice_number
           customer_id: cus_01XYZ
           invoice_number: INV-2026-001
@@ -14787,6 +14822,7 @@ components:
               bank_name: bank_name
               routing_number: routing_number
               swift: swift
+          template_id: template_id
           preceding_invoice_number: preceding_invoice_number
           customer_id: cus_01XYZ
           invoice_number: INV-2026-001

@@ -218,4 +218,12 @@ public class InvoiceDraftRequestTest {
         // TODO: test branding
     }
 
+    /**
+     * Test the property 'templateId'
+     */
+    @Test
+    public void templateIdTest() {
+        // TODO: test templateId
+    }
+
 }

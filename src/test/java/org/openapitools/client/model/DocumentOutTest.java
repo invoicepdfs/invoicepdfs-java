@@ -140,6 +140,22 @@ public class DocumentOutTest {
     }
 
     /**
+     * Test the property 'templateId'
+     */
+    @Test
+    public void templateIdTest() {
+        // TODO: test templateId
+    }
+
+    /**
+     * Test the property 'templateVersion'
+     */
+    @Test
+    public void templateVersionTest() {
+        // TODO: test templateVersion
+    }
+
+    /**
      * Test the property 'data'
      */
     @Test

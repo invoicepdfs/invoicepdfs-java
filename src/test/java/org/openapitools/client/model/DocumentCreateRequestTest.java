@@ -234,4 +234,12 @@ public class DocumentCreateRequestTest {
         // TODO: test brandingProfileId
     }
 
+    /**
+     * Test the property 'templateId'
+     */
+    @Test
+    public void templateIdTest() {
+        // TODO: test templateId
+    }
+
 }

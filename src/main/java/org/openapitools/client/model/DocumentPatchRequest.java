@@ -62,7 +62,7 @@ import com.invoicepdfs.JSON;
 /**
  * DocumentPatchRequest
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-29T04:05:05.296115212Z[Etc/UTC]", comments = "Generator version: 7.7.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-29T05:13:17.040449437Z[Etc/UTC]", comments = "Generator version: 7.7.0")
 public class DocumentPatchRequest {
   public static final String SERIALIZED_NAME_NUMBER = "number";
   @SerializedName(SERIALIZED_NAME_NUMBER)
@@ -215,6 +215,10 @@ public class DocumentPatchRequest {
   public static final String SERIALIZED_NAME_BRANDING = "branding";
   @SerializedName(SERIALIZED_NAME_BRANDING)
   private InvoiceBrandingInput branding;
+
+  public static final String SERIALIZED_NAME_TEMPLATE_ID = "template_id";
+  @SerializedName(SERIALIZED_NAME_TEMPLATE_ID)
+  private String templateId;
 
   public DocumentPatchRequest() {
   }
@@ -677,6 +681,25 @@ public class DocumentPatchRequest {
   }
 
 
+  public DocumentPatchRequest templateId(String templateId) {
+    this.templateId = templateId;
+    return this;
+  }
+
+  /**
+   * Get templateId
+   * @return templateId
+   */
+  @javax.annotation.Nullable
+  public String getTemplateId() {
+    return templateId;
+  }
+
+  public void setTemplateId(String templateId) {
+    this.templateId = templateId;
+  }
+
+
 
   @Override
   public boolean equals(Object o) {
@@ -708,7 +731,8 @@ public class DocumentPatchRequest {
         Objects.equals(this.terms, documentPatchRequest.terms) &&
         Objects.equals(this.customFields, documentPatchRequest.customFields) &&
         Objects.equals(this.payment, documentPatchRequest.payment) &&
-        Objects.equals(this.branding, documentPatchRequest.branding);
+        Objects.equals(this.branding, documentPatchRequest.branding) &&
+        Objects.equals(this.templateId, documentPatchRequest.templateId);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -717,7 +741,7 @@ public class DocumentPatchRequest {
 
   @Override
   public int hashCode() {
-    return Objects.hash(number, documentType, issueDate, dueDate, currency, locale, businessProfileId, customerId, sourceDocumentId, reason, shipTo, buyerReference, taxScheme, deliveryDate, lineItems, discounts, shipping, notes, terms, customFields, payment, branding);
+    return Objects.hash(number, documentType, issueDate, dueDate, currency, locale, businessProfileId, customerId, sourceDocumentId, reason, shipTo, buyerReference, taxScheme, deliveryDate, lineItems, discounts, shipping, notes, terms, customFields, payment, branding, templateId);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -753,6 +777,7 @@ public class DocumentPatchRequest {
     sb.append("    customFields: ").append(toIndentedString(customFields)).append("\n");
     sb.append("    payment: ").append(toIndentedString(payment)).append("\n");
     sb.append("    branding: ").append(toIndentedString(branding)).append("\n");
+    sb.append("    templateId: ").append(toIndentedString(templateId)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -797,6 +822,7 @@ public class DocumentPatchRequest {
     openapiFields.add("custom_fields");
     openapiFields.add("payment");
     openapiFields.add("branding");
+    openapiFields.add("template_id");
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>();
@@ -942,6 +968,9 @@ public class DocumentPatchRequest {
       // validate the optional field `branding`
       if (jsonObj.get("branding") != null && !jsonObj.get("branding").isJsonNull()) {
         InvoiceBrandingInput.validateJsonElement(jsonObj.get("branding"));
+      }
+      if ((jsonObj.get("template_id") != null && !jsonObj.get("template_id").isJsonNull()) && !jsonObj.get("template_id").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format("Expected the field `template_id` to be a primitive type in the JSON string but got `%s`", jsonObj.get("template_id").toString()));
       }
   }
 

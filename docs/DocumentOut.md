@@ -19,6 +19,8 @@
 |**customerId** | **String** |  |  |
 |**sourceDocumentId** | **String** |  |  [optional] |
 |**reason** | **String** |  |  [optional] |
+|**templateId** | **String** | The design it prints with. |  |
+|**templateVersion** | **Integer** |  |  [optional] |
 |**data** | **Map&lt;String, Object&gt;** |  |  |
 |**totals** | [**InvoiceTotalsOut**](InvoiceTotalsOut.md) |  |  |
 |**createdAt** | **String** |  |  |

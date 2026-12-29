@@ -55,7 +55,7 @@ import com.invoicepdfs.JSON;
 /**
  * DocumentOut
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-29T04:05:05.296115212Z[Etc/UTC]", comments = "Generator version: 7.7.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-29T05:13:17.040449437Z[Etc/UTC]", comments = "Generator version: 7.7.0")
 public class DocumentOut {
   public static final String SERIALIZED_NAME_ID = "id";
   @SerializedName(SERIALIZED_NAME_ID)
@@ -168,6 +168,14 @@ public class DocumentOut {
   public static final String SERIALIZED_NAME_REASON = "reason";
   @SerializedName(SERIALIZED_NAME_REASON)
   private String reason;
+
+  public static final String SERIALIZED_NAME_TEMPLATE_ID = "template_id";
+  @SerializedName(SERIALIZED_NAME_TEMPLATE_ID)
+  private String templateId;
+
+  public static final String SERIALIZED_NAME_TEMPLATE_VERSION = "template_version";
+  @SerializedName(SERIALIZED_NAME_TEMPLATE_VERSION)
+  private Integer templateVersion;
 
   public static final String SERIALIZED_NAME_DATA = "data";
   @SerializedName(SERIALIZED_NAME_DATA)
@@ -420,6 +428,44 @@ public class DocumentOut {
   }
 
 
+  public DocumentOut templateId(String templateId) {
+    this.templateId = templateId;
+    return this;
+  }
+
+  /**
+   * The design it prints with.
+   * @return templateId
+   */
+  @javax.annotation.Nonnull
+  public String getTemplateId() {
+    return templateId;
+  }
+
+  public void setTemplateId(String templateId) {
+    this.templateId = templateId;
+  }
+
+
+  public DocumentOut templateVersion(Integer templateVersion) {
+    this.templateVersion = templateVersion;
+    return this;
+  }
+
+  /**
+   * Get templateVersion
+   * @return templateVersion
+   */
+  @javax.annotation.Nullable
+  public Integer getTemplateVersion() {
+    return templateVersion;
+  }
+
+  public void setTemplateVersion(Integer templateVersion) {
+    this.templateVersion = templateVersion;
+  }
+
+
   public DocumentOut data(Map<String, Object> data) {
     this.data = data;
     return this;
@@ -545,6 +591,8 @@ public class DocumentOut {
         Objects.equals(this.customerId, documentOut.customerId) &&
         Objects.equals(this.sourceDocumentId, documentOut.sourceDocumentId) &&
         Objects.equals(this.reason, documentOut.reason) &&
+        Objects.equals(this.templateId, documentOut.templateId) &&
+        Objects.equals(this.templateVersion, documentOut.templateVersion) &&
         Objects.equals(this.data, documentOut.data) &&
         Objects.equals(this.totals, documentOut.totals) &&
         Objects.equals(this.createdAt, documentOut.createdAt) &&
@@ -558,7 +606,7 @@ public class DocumentOut {
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, documentType, number, status, issueDate, dueDate, currency, locale, businessProfileId, customerId, sourceDocumentId, reason, data, totals, createdAt, updatedAt, finalizedAt);
+    return Objects.hash(id, documentType, number, status, issueDate, dueDate, currency, locale, businessProfileId, customerId, sourceDocumentId, reason, templateId, templateVersion, data, totals, createdAt, updatedAt, finalizedAt);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -584,6 +632,8 @@ public class DocumentOut {
     sb.append("    customerId: ").append(toIndentedString(customerId)).append("\n");
     sb.append("    sourceDocumentId: ").append(toIndentedString(sourceDocumentId)).append("\n");
     sb.append("    reason: ").append(toIndentedString(reason)).append("\n");
+    sb.append("    templateId: ").append(toIndentedString(templateId)).append("\n");
+    sb.append("    templateVersion: ").append(toIndentedString(templateVersion)).append("\n");
     sb.append("    data: ").append(toIndentedString(data)).append("\n");
     sb.append("    totals: ").append(toIndentedString(totals)).append("\n");
     sb.append("    createdAt: ").append(toIndentedString(createdAt)).append("\n");
@@ -623,6 +673,8 @@ public class DocumentOut {
     openapiFields.add("customer_id");
     openapiFields.add("source_document_id");
     openapiFields.add("reason");
+    openapiFields.add("template_id");
+    openapiFields.add("template_version");
     openapiFields.add("data");
     openapiFields.add("totals");
     openapiFields.add("created_at");
@@ -639,6 +691,7 @@ public class DocumentOut {
     openapiRequiredFields.add("currency");
     openapiRequiredFields.add("business_profile_id");
     openapiRequiredFields.add("customer_id");
+    openapiRequiredFields.add("template_id");
     openapiRequiredFields.add("data");
     openapiRequiredFields.add("totals");
     openapiRequiredFields.add("created_at");
@@ -703,6 +756,9 @@ public class DocumentOut {
       }
       if ((jsonObj.get("reason") != null && !jsonObj.get("reason").isJsonNull()) && !jsonObj.get("reason").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format("Expected the field `reason` to be a primitive type in the JSON string but got `%s`", jsonObj.get("reason").toString()));
+      }
+      if (!jsonObj.get("template_id").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format("Expected the field `template_id` to be a primitive type in the JSON string but got `%s`", jsonObj.get("template_id").toString()));
       }
       // validate the required field `totals`
       InvoiceTotalsOut.validateJsonElement(jsonObj.get("totals"));
