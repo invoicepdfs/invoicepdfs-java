@@ -50,7 +50,7 @@ import com.invoicepdfs.JSON;
 /**
  * A webhook endpoint&#39;s new signing secret, from rotating it.
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-30T03:46:20.833803251Z[Etc/UTC]", comments = "Generator version: 7.7.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-30T04:50:23.694551298Z[Etc/UTC]", comments = "Generator version: 7.7.0")
 public class WebhookSecretOut {
   public static final String SERIALIZED_NAME_SECRET = "secret";
   @SerializedName(SERIALIZED_NAME_SECRET)
