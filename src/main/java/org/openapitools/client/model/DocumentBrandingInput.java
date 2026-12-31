@@ -51,7 +51,7 @@ import com.invoicepdfs.JSON;
 /**
  * DocumentBrandingInput
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-31T18:53:56.247340131Z[Etc/UTC]", comments = "Generator version: 7.7.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-31T20:03:14.097576482Z[Etc/UTC]", comments = "Generator version: 7.7.0")
 public class DocumentBrandingInput {
   public static final String SERIALIZED_NAME_LOGO_FILE_ID = "logo_file_id";
   @SerializedName(SERIALIZED_NAME_LOGO_FILE_ID)
@@ -68,6 +68,10 @@ public class DocumentBrandingInput {
   public static final String SERIALIZED_NAME_FONT_FAMILY = "font_family";
   @SerializedName(SERIALIZED_NAME_FONT_FAMILY)
   private String fontFamily;
+
+  public static final String SERIALIZED_NAME_HEADER_TEXT = "header_text";
+  @SerializedName(SERIALIZED_NAME_HEADER_TEXT)
+  private String headerText;
 
   public static final String SERIALIZED_NAME_FOOTER_TEXT = "footer_text";
   @SerializedName(SERIALIZED_NAME_FOOTER_TEXT)
@@ -164,6 +168,25 @@ public class DocumentBrandingInput {
   }
 
 
+  public DocumentBrandingInput headerText(String headerText) {
+    this.headerText = headerText;
+    return this;
+  }
+
+  /**
+   * Get headerText
+   * @return headerText
+   */
+  @javax.annotation.Nullable
+  public String getHeaderText() {
+    return headerText;
+  }
+
+  public void setHeaderText(String headerText) {
+    this.headerText = headerText;
+  }
+
+
   public DocumentBrandingInput footerText(String footerText) {
     this.footerText = footerText;
     return this;
@@ -254,6 +277,7 @@ public class DocumentBrandingInput {
         Objects.equals(this.primaryColor, documentBrandingInput.primaryColor) &&
         Objects.equals(this.accentColor, documentBrandingInput.accentColor) &&
         Objects.equals(this.fontFamily, documentBrandingInput.fontFamily) &&
+        Objects.equals(this.headerText, documentBrandingInput.headerText) &&
         Objects.equals(this.footerText, documentBrandingInput.footerText) &&
         Objects.equals(this.hideInvoicepdfsBranding, documentBrandingInput.hideInvoicepdfsBranding) &&
         Objects.equals(this.showHeaderTotal, documentBrandingInput.showHeaderTotal) &&
@@ -266,7 +290,7 @@ public class DocumentBrandingInput {
 
   @Override
   public int hashCode() {
-    return Objects.hash(logoFileId, primaryColor, accentColor, fontFamily, footerText, hideInvoicepdfsBranding, showHeaderTotal, style);
+    return Objects.hash(logoFileId, primaryColor, accentColor, fontFamily, headerText, footerText, hideInvoicepdfsBranding, showHeaderTotal, style);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -284,6 +308,7 @@ public class DocumentBrandingInput {
     sb.append("    primaryColor: ").append(toIndentedString(primaryColor)).append("\n");
     sb.append("    accentColor: ").append(toIndentedString(accentColor)).append("\n");
     sb.append("    fontFamily: ").append(toIndentedString(fontFamily)).append("\n");
+    sb.append("    headerText: ").append(toIndentedString(headerText)).append("\n");
     sb.append("    footerText: ").append(toIndentedString(footerText)).append("\n");
     sb.append("    hideInvoicepdfsBranding: ").append(toIndentedString(hideInvoicepdfsBranding)).append("\n");
     sb.append("    showHeaderTotal: ").append(toIndentedString(showHeaderTotal)).append("\n");
@@ -314,6 +339,7 @@ public class DocumentBrandingInput {
     openapiFields.add("primary_color");
     openapiFields.add("accent_color");
     openapiFields.add("font_family");
+    openapiFields.add("header_text");
     openapiFields.add("footer_text");
     openapiFields.add("hide_invoicepdfs_branding");
     openapiFields.add("show_header_total");
@@ -355,6 +381,9 @@ public class DocumentBrandingInput {
       }
       if ((jsonObj.get("font_family") != null && !jsonObj.get("font_family").isJsonNull()) && !jsonObj.get("font_family").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format("Expected the field `font_family` to be a primitive type in the JSON string but got `%s`", jsonObj.get("font_family").toString()));
+      }
+      if ((jsonObj.get("header_text") != null && !jsonObj.get("header_text").isJsonNull()) && !jsonObj.get("header_text").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format("Expected the field `header_text` to be a primitive type in the JSON string but got `%s`", jsonObj.get("header_text").toString()));
       }
       if ((jsonObj.get("footer_text") != null && !jsonObj.get("footer_text").isJsonNull()) && !jsonObj.get("footer_text").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format("Expected the field `footer_text` to be a primitive type in the JSON string but got `%s`", jsonObj.get("footer_text").toString()));

@@ -30,6 +30,8 @@ import org.openapitools.client.model.DocumentLineItemInput;
 import org.openapitools.client.model.DocumentPartyInput;
 import org.openapitools.client.model.DocumentPaymentInput;
 import org.openapitools.client.model.DocumentShippingInput;
+import org.openapitools.client.model.InvoiceNoteInput;
+import org.openapitools.client.model.InvoiceTermInput;
 import org.openapitools.jackson.nullable.JsonNullable;
 import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
@@ -166,6 +168,22 @@ public class DocumentInvoiceDataInputTest {
     @Test
     public void customFieldsTest() {
         // TODO: test customFields
+    }
+
+    /**
+     * Test the property 'notes'
+     */
+    @Test
+    public void notesTest() {
+        // TODO: test notes
+    }
+
+    /**
+     * Test the property 'terms'
+     */
+    @Test
+    public void termsTest() {
+        // TODO: test terms
     }
 
     /**

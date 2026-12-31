@@ -72,6 +72,14 @@ public class DocumentBrandingInputTest {
     }
 
     /**
+     * Test the property 'headerText'
+     */
+    @Test
+    public void headerTextTest() {
+        // TODO: test headerText
+    }
+
+    /**
      * Test the property 'footerText'
      */
     @Test

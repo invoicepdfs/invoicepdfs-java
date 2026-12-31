@@ -51,7 +51,7 @@ import com.invoicepdfs.JSON;
 /**
  * AuthMessageResponse
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-31T18:53:56.247340131Z[Etc/UTC]", comments = "Generator version: 7.7.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-31T20:03:14.097576482Z[Etc/UTC]", comments = "Generator version: 7.7.0")
 public class AuthMessageResponse {
   public static final String SERIALIZED_NAME_DATA = "data";
   @SerializedName(SERIALIZED_NAME_DATA)

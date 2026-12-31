@@ -31,6 +31,8 @@ import org.openapitools.client.model.DocumentLineItemInput;
 import org.openapitools.client.model.DocumentPartyInput;
 import org.openapitools.client.model.DocumentPaymentInput;
 import org.openapitools.client.model.DocumentShippingInput;
+import org.openapitools.client.model.InvoiceNoteInput;
+import org.openapitools.client.model.InvoiceTermInput;
 import org.openapitools.jackson.nullable.JsonNullable;
 
 import com.google.gson.Gson;
@@ -60,7 +62,7 @@ import com.invoicepdfs.JSON;
 /**
  * DocumentInvoiceDataInput
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-31T18:53:56.247340131Z[Etc/UTC]", comments = "Generator version: 7.7.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-31T20:03:14.097576482Z[Etc/UTC]", comments = "Generator version: 7.7.0")
 public class DocumentInvoiceDataInput {
   public static final String SERIALIZED_NAME_INVOICE_NUMBER = "invoice_number";
   @SerializedName(SERIALIZED_NAME_INVOICE_NUMBER)
@@ -121,6 +123,14 @@ public class DocumentInvoiceDataInput {
   public static final String SERIALIZED_NAME_CUSTOM_FIELDS = "custom_fields";
   @SerializedName(SERIALIZED_NAME_CUSTOM_FIELDS)
   private List<DocumentCustomFieldInput> customFields = new ArrayList<>();
+
+  public static final String SERIALIZED_NAME_NOTES = "notes";
+  @SerializedName(SERIALIZED_NAME_NOTES)
+  private List<InvoiceNoteInput> notes = new ArrayList<>();
+
+  public static final String SERIALIZED_NAME_TERMS = "terms";
+  @SerializedName(SERIALIZED_NAME_TERMS)
+  private List<InvoiceTermInput> terms = new ArrayList<>();
 
   public static final String SERIALIZED_NAME_PAYMENT = "payment";
   @SerializedName(SERIALIZED_NAME_PAYMENT)
@@ -442,6 +452,60 @@ public class DocumentInvoiceDataInput {
   }
 
 
+  public DocumentInvoiceDataInput notes(List<InvoiceNoteInput> notes) {
+    this.notes = notes;
+    return this;
+  }
+
+  public DocumentInvoiceDataInput addNotesItem(InvoiceNoteInput notesItem) {
+    if (this.notes == null) {
+      this.notes = new ArrayList<>();
+    }
+    this.notes.add(notesItem);
+    return this;
+  }
+
+  /**
+   * Printed under Notes.
+   * @return notes
+   */
+  @javax.annotation.Nullable
+  public List<InvoiceNoteInput> getNotes() {
+    return notes;
+  }
+
+  public void setNotes(List<InvoiceNoteInput> notes) {
+    this.notes = notes;
+  }
+
+
+  public DocumentInvoiceDataInput terms(List<InvoiceTermInput> terms) {
+    this.terms = terms;
+    return this;
+  }
+
+  public DocumentInvoiceDataInput addTermsItem(InvoiceTermInput termsItem) {
+    if (this.terms == null) {
+      this.terms = new ArrayList<>();
+    }
+    this.terms.add(termsItem);
+    return this;
+  }
+
+  /**
+   * Printed under Terms.
+   * @return terms
+   */
+  @javax.annotation.Nullable
+  public List<InvoiceTermInput> getTerms() {
+    return terms;
+  }
+
+  public void setTerms(List<InvoiceTermInput> terms) {
+    this.terms = terms;
+  }
+
+
   public DocumentInvoiceDataInput payment(DocumentPaymentInput payment) {
     this.payment = payment;
     return this;
@@ -505,6 +569,8 @@ public class DocumentInvoiceDataInput {
         Objects.equals(this.discounts, documentInvoiceDataInput.discounts) &&
         Objects.equals(this.shipping, documentInvoiceDataInput.shipping) &&
         Objects.equals(this.customFields, documentInvoiceDataInput.customFields) &&
+        Objects.equals(this.notes, documentInvoiceDataInput.notes) &&
+        Objects.equals(this.terms, documentInvoiceDataInput.terms) &&
         Objects.equals(this.payment, documentInvoiceDataInput.payment) &&
         Objects.equals(this.branding, documentInvoiceDataInput.branding);
   }
@@ -515,7 +581,7 @@ public class DocumentInvoiceDataInput {
 
   @Override
   public int hashCode() {
-    return Objects.hash(invoiceNumber, issueDate, dueDate, currency, seller, buyer, shipTo, taxScheme, deliveryDate, buyerReference, precedingInvoiceNumber, lineItems, discounts, shipping, customFields, payment, branding);
+    return Objects.hash(invoiceNumber, issueDate, dueDate, currency, seller, buyer, shipTo, taxScheme, deliveryDate, buyerReference, precedingInvoiceNumber, lineItems, discounts, shipping, customFields, notes, terms, payment, branding);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -544,6 +610,8 @@ public class DocumentInvoiceDataInput {
     sb.append("    discounts: ").append(toIndentedString(discounts)).append("\n");
     sb.append("    shipping: ").append(toIndentedString(shipping)).append("\n");
     sb.append("    customFields: ").append(toIndentedString(customFields)).append("\n");
+    sb.append("    notes: ").append(toIndentedString(notes)).append("\n");
+    sb.append("    terms: ").append(toIndentedString(terms)).append("\n");
     sb.append("    payment: ").append(toIndentedString(payment)).append("\n");
     sb.append("    branding: ").append(toIndentedString(branding)).append("\n");
     sb.append("}");
@@ -583,6 +651,8 @@ public class DocumentInvoiceDataInput {
     openapiFields.add("discounts");
     openapiFields.add("shipping");
     openapiFields.add("custom_fields");
+    openapiFields.add("notes");
+    openapiFields.add("terms");
     openapiFields.add("payment");
     openapiFields.add("branding");
 
@@ -686,6 +756,34 @@ public class DocumentInvoiceDataInput {
           // validate the optional field `custom_fields` (array)
           for (int i = 0; i < jsonArraycustomFields.size(); i++) {
             DocumentCustomFieldInput.validateJsonElement(jsonArraycustomFields.get(i));
+          };
+        }
+      }
+      if (jsonObj.get("notes") != null && !jsonObj.get("notes").isJsonNull()) {
+        JsonArray jsonArraynotes = jsonObj.getAsJsonArray("notes");
+        if (jsonArraynotes != null) {
+          // ensure the json data is an array
+          if (!jsonObj.get("notes").isJsonArray()) {
+            throw new IllegalArgumentException(String.format("Expected the field `notes` to be an array in the JSON string but got `%s`", jsonObj.get("notes").toString()));
+          }
+
+          // validate the optional field `notes` (array)
+          for (int i = 0; i < jsonArraynotes.size(); i++) {
+            InvoiceNoteInput.validateJsonElement(jsonArraynotes.get(i));
+          };
+        }
+      }
+      if (jsonObj.get("terms") != null && !jsonObj.get("terms").isJsonNull()) {
+        JsonArray jsonArrayterms = jsonObj.getAsJsonArray("terms");
+        if (jsonArrayterms != null) {
+          // ensure the json data is an array
+          if (!jsonObj.get("terms").isJsonArray()) {
+            throw new IllegalArgumentException(String.format("Expected the field `terms` to be an array in the JSON string but got `%s`", jsonObj.get("terms").toString()));
+          }
+
+          // validate the optional field `terms` (array)
+          for (int i = 0; i < jsonArrayterms.size(); i++) {
+            InvoiceTermInput.validateJsonElement(jsonArrayterms.get(i));
           };
         }
       }

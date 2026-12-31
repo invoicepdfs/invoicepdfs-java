@@ -55,7 +55,7 @@ import com.invoicepdfs.JSON;
 /**
  * DocumentOut
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-31T18:53:56.247340131Z[Etc/UTC]", comments = "Generator version: 7.7.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-31T20:03:14.097576482Z[Etc/UTC]", comments = "Generator version: 7.7.0")
 public class DocumentOut {
   public static final String SERIALIZED_NAME_ID = "id";
   @SerializedName(SERIALIZED_NAME_ID)
@@ -480,7 +480,7 @@ public class DocumentOut {
   }
 
   /**
-   * Get data
+   * The document&#39;s content, in the shape &#x60;data&#x60; takes on the stateless endpoints such as &#x60;POST /documents/calculate&#x60; and &#x60;POST /documents/validate-compliance&#x60;, so it can be sent to them as is. Its state is on the document itself: &#x60;status&#x60;, &#x60;locale&#x60;, &#x60;source_document_id&#x60;.
    * @return data
    */
   @javax.annotation.Nonnull

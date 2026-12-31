@@ -21,7 +21,7 @@
 |**reason** | **String** |  |  [optional] |
 |**templateId** | **String** | The design it prints with. |  |
 |**templateVersion** | **Integer** |  |  [optional] |
-|**data** | **Map&lt;String, Object&gt;** |  |  |
+|**data** | **Map&lt;String, Object&gt;** | The document&#39;s content, in the shape &#x60;data&#x60; takes on the stateless endpoints such as &#x60;POST /documents/calculate&#x60; and &#x60;POST /documents/validate-compliance&#x60;, so it can be sent to them as is. Its state is on the document itself: &#x60;status&#x60;, &#x60;locale&#x60;, &#x60;source_document_id&#x60;. |  |
 |**totals** | [**InvoiceTotalsOut**](InvoiceTotalsOut.md) |  |  |
 |**createdAt** | **String** |  |  |
 |**updatedAt** | **String** |  |  |
