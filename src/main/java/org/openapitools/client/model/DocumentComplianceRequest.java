@@ -50,7 +50,7 @@ import com.invoicepdfs.JSON;
 /**
  * DocumentComplianceRequest
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-31T02:43:47.508506497Z[Etc/UTC]", comments = "Generator version: 7.7.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-31T18:53:56.247340131Z[Etc/UTC]", comments = "Generator version: 7.7.0")
 public class DocumentComplianceRequest {
   /**
    * Which kind of document: &#x60;invoice&#x60;, &#x60;credit_note&#x60;, &#x60;debit_note&#x60;, &#x60;quote&#x60;, &#x60;receipt&#x60;, &#x60;proforma&#x60;, &#x60;purchase_order&#x60; or &#x60;delivery_note&#x60;. Types differ in title and labels, not in the shape of &#x60;data&#x60;.
@@ -120,6 +120,61 @@ public class DocumentComplianceRequest {
   @SerializedName(SERIALIZED_NAME_DOCUMENT_TYPE)
   private DocumentTypeEnum documentType = DocumentTypeEnum.INVOICE;
 
+  /**
+   * Accepted for compatibility and changes nothing: &#x60;1.0&#x60; is the only version.
+   */
+  @JsonAdapter(SchemaVersionEnum.Adapter.class)
+  public enum SchemaVersionEnum {
+    _1_0("1.0");
+
+    private String value;
+
+    SchemaVersionEnum(String value) {
+      this.value = value;
+    }
+
+    public String getValue() {
+      return value;
+    }
+
+    @Override
+    public String toString() {
+      return String.valueOf(value);
+    }
+
+    public static SchemaVersionEnum fromValue(String value) {
+      for (SchemaVersionEnum b : SchemaVersionEnum.values()) {
+        if (b.value.equals(value)) {
+          return b;
+        }
+      }
+      throw new IllegalArgumentException("Unexpected value '" + value + "'");
+    }
+
+    public static class Adapter extends TypeAdapter<SchemaVersionEnum> {
+      @Override
+      public void write(final JsonWriter jsonWriter, final SchemaVersionEnum enumeration) throws IOException {
+        jsonWriter.value(enumeration.getValue());
+      }
+
+      @Override
+      public SchemaVersionEnum read(final JsonReader jsonReader) throws IOException {
+        String value =  jsonReader.nextString();
+        return SchemaVersionEnum.fromValue(value);
+      }
+    }
+
+    public static void validateJsonElement(JsonElement jsonElement) throws IOException {
+      String value = jsonElement.getAsString();
+      SchemaVersionEnum.fromValue(value);
+    }
+  }
+
+  public static final String SERIALIZED_NAME_SCHEMA_VERSION = "schema_version";
+  @Deprecated
+  @SerializedName(SERIALIZED_NAME_SCHEMA_VERSION)
+  private SchemaVersionEnum schemaVersion = SchemaVersionEnum._1_0;
+
   public static final String SERIALIZED_NAME_DATA = "data";
   @SerializedName(SERIALIZED_NAME_DATA)
   private DocumentInvoiceDataInput data;
@@ -147,6 +202,29 @@ public class DocumentComplianceRequest {
 
   public void setDocumentType(DocumentTypeEnum documentType) {
     this.documentType = documentType;
+  }
+
+
+  @Deprecated
+  public DocumentComplianceRequest schemaVersion(SchemaVersionEnum schemaVersion) {
+    this.schemaVersion = schemaVersion;
+    return this;
+  }
+
+  /**
+   * Accepted for compatibility and changes nothing: &#x60;1.0&#x60; is the only version.
+   * @return schemaVersion
+   * @deprecated
+   */
+  @Deprecated
+  @javax.annotation.Nullable
+  public SchemaVersionEnum getSchemaVersion() {
+    return schemaVersion;
+  }
+
+  @Deprecated
+  public void setSchemaVersion(SchemaVersionEnum schemaVersion) {
+    this.schemaVersion = schemaVersion;
   }
 
 
@@ -199,13 +277,14 @@ public class DocumentComplianceRequest {
     }
     DocumentComplianceRequest documentComplianceRequest = (DocumentComplianceRequest) o;
     return Objects.equals(this.documentType, documentComplianceRequest.documentType) &&
+        Objects.equals(this.schemaVersion, documentComplianceRequest.schemaVersion) &&
         Objects.equals(this.data, documentComplianceRequest.data) &&
         Objects.equals(this.profile, documentComplianceRequest.profile);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(documentType, data, profile);
+    return Objects.hash(documentType, schemaVersion, data, profile);
   }
 
   @Override
@@ -213,6 +292,7 @@ public class DocumentComplianceRequest {
     StringBuilder sb = new StringBuilder();
     sb.append("class DocumentComplianceRequest {\n");
     sb.append("    documentType: ").append(toIndentedString(documentType)).append("\n");
+    sb.append("    schemaVersion: ").append(toIndentedString(schemaVersion)).append("\n");
     sb.append("    data: ").append(toIndentedString(data)).append("\n");
     sb.append("    profile: ").append(toIndentedString(profile)).append("\n");
     sb.append("}");
@@ -238,6 +318,7 @@ public class DocumentComplianceRequest {
     // a set of all properties/fields (JSON key names)
     openapiFields = new HashSet<String>();
     openapiFields.add("document_type");
+    openapiFields.add("schema_version");
     openapiFields.add("data");
     openapiFields.add("profile");
 
@@ -281,6 +362,13 @@ public class DocumentComplianceRequest {
       // validate the optional field `document_type`
       if (jsonObj.get("document_type") != null && !jsonObj.get("document_type").isJsonNull()) {
         DocumentTypeEnum.validateJsonElement(jsonObj.get("document_type"));
+      }
+      if ((jsonObj.get("schema_version") != null && !jsonObj.get("schema_version").isJsonNull()) && !jsonObj.get("schema_version").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format("Expected the field `schema_version` to be a primitive type in the JSON string but got `%s`", jsonObj.get("schema_version").toString()));
+      }
+      // validate the optional field `schema_version`
+      if (jsonObj.get("schema_version") != null && !jsonObj.get("schema_version").isJsonNull()) {
+        SchemaVersionEnum.validateJsonElement(jsonObj.get("schema_version"));
       }
       // validate the required field `data`
       DocumentInvoiceDataInput.validateJsonElement(jsonObj.get("data"));

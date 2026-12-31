@@ -7101,6 +7101,7 @@ components:
       title: AuthTokenResponse
       type: object
     BatchCreateRequest:
+      additionalProperties: false
       example:
         output:
           format: pdf
@@ -7168,6 +7169,7 @@ components:
       title: BatchCreateRequest
       type: object
     BatchItemInput:
+      additionalProperties: false
       example:
         data:
           key: ""
@@ -7338,6 +7340,7 @@ components:
       title: BatchOut
       type: object
     BatchOutputOptions:
+      additionalProperties: false
       example:
         format: pdf
         archive_format: zip
@@ -9522,6 +9525,7 @@ components:
       title: DeliveryStatus
       type: string
     DocumentBrandingInput:
+      additionalProperties: false
       example:
         accent_color: '#111827'
         hide_invoicepdfs_branding: false
@@ -9590,7 +9594,9 @@ components:
       title: DocumentBrandingInput
       type: object
     DocumentCalculateRequest:
+      additionalProperties: false
       example:
+        schema_version: "1.0"
         data:
           seller:
             contact_name: contact_name
@@ -9810,6 +9816,15 @@ components:
           - delivery_note
           title: Document Type
           type: string
+        schema_version:
+          default: "1.0"
+          deprecated: true
+          description: "Accepted for compatibility and changes nothing: `1.0` is the\
+            \ only version."
+          enum:
+          - "1.0"
+          title: Schema Version
+          type: string
         data:
           $ref: '#/components/schemas/DocumentInvoiceDataInput'
       required:
@@ -9861,7 +9876,9 @@ components:
       title: DocumentCalculateResponse
       type: object
     DocumentComplianceRequest:
+      additionalProperties: false
       example:
+        schema_version: "1.0"
         data:
           seller:
             contact_name: contact_name
@@ -10082,6 +10099,15 @@ components:
           - delivery_note
           title: Document Type
           type: string
+        schema_version:
+          default: "1.0"
+          deprecated: true
+          description: "Accepted for compatibility and changes nothing: `1.0` is the\
+            \ only version."
+          enum:
+          - "1.0"
+          title: Schema Version
+          type: string
         data:
           $ref: '#/components/schemas/DocumentInvoiceDataInput'
         profile:
@@ -10137,6 +10163,7 @@ components:
       title: DocumentComplianceResponse
       type: object
     DocumentCreateRequest:
+      additionalProperties: false
       example:
         reason: reason
         notes:
@@ -10422,6 +10449,7 @@ components:
       title: DocumentCreateRequest
       type: object
     DocumentCustomFieldInput:
+      additionalProperties: false
       example:
         label: PO Number
         value: PO-2026-001
@@ -10465,6 +10493,7 @@ components:
       title: DocumentDiscountInput
       type: object
     DocumentInvoiceDataInput:
+      additionalProperties: false
       example:
         seller:
           contact_name: contact_name
@@ -11409,6 +11438,7 @@ components:
       title: DocumentOut
       type: object
     DocumentOutputOptions:
+      additionalProperties: false
       example:
         mode: sync
         delivery: url
@@ -11462,6 +11492,7 @@ components:
       title: DocumentOutputOptions
       type: object
     DocumentPartyInput:
+      additionalProperties: false
       example:
         contact_name: contact_name
         website: website
@@ -11525,6 +11556,7 @@ components:
       title: DocumentPartyInput
       type: object
     DocumentPatchRequest:
+      additionalProperties: false
       example:
         reason: reason
         notes:
@@ -11770,6 +11802,7 @@ components:
       title: DocumentPatchRequest
       type: object
     DocumentPaymentInput:
+      additionalProperties: false
       example:
         instructions: instructions
         payment_url: payment_url
@@ -11851,7 +11884,9 @@ components:
       title: DocumentRenderOptions
       type: object
     DocumentRenderRequest:
+      additionalProperties: false
       example:
+        schema_version: "1.0"
         template:
           id: tpl_graphite
           version: 1
@@ -12079,6 +12114,15 @@ components:
           - delivery_note
           title: Document Type
           type: string
+        schema_version:
+          default: "1.0"
+          deprecated: true
+          description: "Accepted for compatibility and changes nothing: `1.0` is the\
+            \ only version."
+          enum:
+          - "1.0"
+          title: Schema Version
+          type: string
         data:
           $ref: '#/components/schemas/DocumentInvoiceDataInput'
         template:
@@ -12157,6 +12201,7 @@ components:
       title: DocumentResponse
       type: object
     DocumentShippingInput:
+      additionalProperties: false
       example:
         amount: "9.99"
         taxable: false
@@ -12190,6 +12235,7 @@ components:
       title: DocumentStatus
       type: string
     DocumentTemplateRef:
+      additionalProperties: false
       example:
         id: tpl_graphite
         version: 1
@@ -12297,7 +12343,9 @@ components:
       title: DocumentTypesListResponse
       type: object
     DocumentValidateRequest:
+      additionalProperties: false
       example:
+        schema_version: "1.0"
         data:
           seller:
             contact_name: contact_name
@@ -12517,6 +12565,15 @@ components:
           - delivery_note
           title: Document Type
           type: string
+        schema_version:
+          default: "1.0"
+          deprecated: true
+          description: "Accepted for compatibility and changes nothing: `1.0` is the\
+            \ only version."
+          enum:
+          - "1.0"
+          title: Schema Version
+          type: string
         data:
           $ref: '#/components/schemas/DocumentInvoiceDataInput'
       required:
@@ -12668,6 +12725,7 @@ components:
       title: DocumentsListResponse
       type: object
     ElectronicAddress:
+      additionalProperties: false
       description: |-
         BT-34 / BT-49 — where a document is routed on Peppol or DBNA.
 
@@ -12855,6 +12913,7 @@ components:
       title: InvoiceAttachmentsListResponse
       type: object
     InvoiceBankAccountInput:
+      additionalProperties: false
       example:
         account_number: account_number
         account_name: account_name
@@ -12884,6 +12943,7 @@ components:
       title: InvoiceBankAccountInput
       type: object
     InvoiceBrandingInput:
+      additionalProperties: false
       example:
         accent_color: '#111827'
         hide_invoicepdfs_branding: false
@@ -12956,6 +13016,7 @@ components:
       title: InvoiceBrandingInput
       type: object
     InvoiceCustomFieldInput:
+      additionalProperties: false
       example:
         label: PO Number
         value: PO-2026-001
@@ -12999,6 +13060,7 @@ components:
       title: InvoiceDiscountInput
       type: object
     InvoiceDraftRequest:
+      additionalProperties: false
       example:
         notes:
         - type: note
@@ -13351,6 +13413,7 @@ components:
       title: InvoiceLineItemTaxInput
       type: object
     InvoiceNoteInput:
+      additionalProperties: false
       example:
         type: note
         content: Thank you for your business!
@@ -13369,6 +13432,7 @@ components:
       title: InvoiceNoteInput
       type: object
     InvoicePaymentInput:
+      additionalProperties: false
       example:
         instructions: instructions
         payment_url: payment_url
@@ -13402,6 +13466,7 @@ components:
       title: InvoicePaymentInput
       type: object
     InvoiceShippingInput:
+      additionalProperties: false
       example:
         amount: "9.99"
         taxable: false
@@ -13424,6 +13489,7 @@ components:
       title: InvoiceShippingInput
       type: object
     InvoiceTermInput:
+      additionalProperties: false
       example:
         type: term
         content: Net 30 — payment due within 30 days of invoice date.
@@ -14316,6 +14382,7 @@ components:
       title: PaymentsListResponse
       type: object
     PostalAddress:
+      additionalProperties: false
       example:
         country: country
         city: city
@@ -14388,6 +14455,7 @@ components:
       title: ReadyResponse
       type: object
     RecurringInvoiceCreateRequest:
+      additionalProperties: false
       example:
         end_date: 2000-01-23
         invoice_template:
@@ -14682,6 +14750,7 @@ components:
       title: RecurringInvoiceOut
       type: object
     RecurringInvoicePatchRequest:
+      additionalProperties: false
       example:
         end_date: 2000-01-23
         invoice_template:

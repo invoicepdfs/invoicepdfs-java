@@ -47,6 +47,14 @@ public class DocumentComplianceRequestTest {
     }
 
     /**
+     * Test the property 'schemaVersion'
+     */
+    @Test
+    public void schemaVersionTest() {
+        // TODO: test schemaVersion
+    }
+
+    /**
      * Test the property 'data'
      */
     @Test
