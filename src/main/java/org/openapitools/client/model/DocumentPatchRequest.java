@@ -62,7 +62,7 @@ import com.invoicepdfs.JSON;
 /**
  * DocumentPatchRequest
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2027-01-01T01:39:13.180397298Z[Etc/UTC]", comments = "Generator version: 7.7.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2027-01-01T04:37:07.875926846Z[Etc/UTC]", comments = "Generator version: 7.7.0")
 public class DocumentPatchRequest {
   public static final String SERIALIZED_NAME_NUMBER = "number";
   @SerializedName(SERIALIZED_NAME_NUMBER)

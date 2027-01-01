@@ -54,7 +54,7 @@ import com.invoicepdfs.JSON;
 /**
  * ReadyResponse
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2027-01-01T01:39:13.180397298Z[Etc/UTC]", comments = "Generator version: 7.7.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2027-01-01T04:37:07.875926846Z[Etc/UTC]", comments = "Generator version: 7.7.0")
 public class ReadyResponse {
   /**
    * Gets or Sets status

@@ -50,7 +50,7 @@ import com.invoicepdfs.JSON;
 /**
  * BillingOverageData
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2027-01-01T01:39:13.180397298Z[Etc/UTC]", comments = "Generator version: 7.7.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2027-01-01T04:37:07.875926846Z[Etc/UTC]", comments = "Generator version: 7.7.0")
 public class BillingOverageData {
   public static final String SERIALIZED_NAME_OVERAGE_ENABLED = "overage_enabled";
   @SerializedName(SERIALIZED_NAME_OVERAGE_ENABLED)
