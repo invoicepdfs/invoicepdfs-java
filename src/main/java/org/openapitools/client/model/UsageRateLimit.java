@@ -49,7 +49,7 @@ import com.invoicepdfs.JSON;
 /**
  * UsageRateLimit
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2027-01-01T04:37:07.875926846Z[Etc/UTC]", comments = "Generator version: 7.7.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2027-01-01T05:41:36.222389892Z[Etc/UTC]", comments = "Generator version: 7.7.0")
 public class UsageRateLimit {
   public static final String SERIALIZED_NAME_REQUESTS_PER_SECOND = "requests_per_second";
   @SerializedName(SERIALIZED_NAME_REQUESTS_PER_SECOND)

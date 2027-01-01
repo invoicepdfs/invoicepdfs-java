@@ -50,7 +50,7 @@ import com.invoicepdfs.JSON;
 /**
  * AuthMeData
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2027-01-01T04:37:07.875926846Z[Etc/UTC]", comments = "Generator version: 7.7.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2027-01-01T05:41:36.222389892Z[Etc/UTC]", comments = "Generator version: 7.7.0")
 public class AuthMeData {
   public static final String SERIALIZED_NAME_ACCOUNT = "account";
   @SerializedName(SERIALIZED_NAME_ACCOUNT)
